@@ -6792,7 +6792,7 @@ ORDER.forEach(lv => {
 
 /* ---------- 保存 ---------- */
 const SET_KEY = "eitangoflash-settings-v1", REC_KEY = "eitangoflash-record-v1";
-const DEFAULTS = { mode:"flash", dir:"ej", range:"all", numType:"w", chunk:0, kind:"0", count:"10", ansSec:"2", nextSec:"2", limit:"0", voice:"on", sound:"on" };
+const DEFAULTS = { mode:"flash", dir:"ej", range:"all", numType:"w", chunk:0, kind:"0", count:"10", ansSec:"3", nextSec:"2", limit:"0", voice:"on", sound:"on" };
 const SEC = ["1","2","3","4","5"];
 const ALLOWED = { mode:["flash","quiz"], dir:["ej","je"], range:["all","num","kind"], numType:["w","p"], kind:KINDS.map((_, i) => String(i)),
   count:["10","20","30","50"], ansSec:SEC, nextSec:SEC, limit:["0","5","10"], voice:["on","off"], sound:["on","off"] };
@@ -6802,6 +6802,9 @@ const set = Object.assign({}, DEFAULTS);
 (() => {
   const o = load(SET_KEY);
   Object.keys(ALLOWED).forEach(k => { if(ALLOWED[k].includes(o[k])) set[k] = o[k]; });
+  // 前の版の「答えが出るまで2秒」は短すぎたので、一度だけ3秒に直す（あとで2秒を選び直せる）
+  if(o.ver !== 2 && set.ansSec === "2") set.ansSec = "3";
+  set.ver = 2;
   if(Number.isInteger(o.chunk) && o.chunk >= 0) set.chunk = o.chunk;
 })();
 // 記録：1単語 = [続けて正解した回数(0〜2), にがて(0/1), 覚えた(0/1)]
