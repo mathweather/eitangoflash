@@ -1,0 +1,7222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英単語アロハフラッシュ｜3級・準2級・2級の英単語と熟語</title>
+<meta name="description" content="3級・準2級・2級レベルの英単語と熟語を、フラッシュと4択で覚えるアプリ。英語の音声つき。覚えた単語が増えると、ハワイアンな島がにぎやかになります。">
+<style>
+:root{
+  --ink:#0f3a52; --ink2:#46697b; --sea:#0b86ad; --sea-d:#07617f; --lagoon:#dff6f7;
+  --sand:#fdebc0; --sand-d:#e6c98a; --coral:#d92e56; --coral-d:#a21b3d; --leaf:#157a55; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  color:var(--ink);
+  background:linear-gradient(#58c3ee 0,#a9e4f7 38vh,#e6f9fb 62vh,#fdf3d8 100%) fixed;
+  font-family:"UD デジタル 教科書体 N-B","UD Digi Kyokasho N-B","BIZ UDPGothic","Hiragino Maru Gothic ProN","Hiragino Sans","Meiryo","Noto Sans JP",sans-serif;
+  -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; line-height:1.45;
+}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.screen{display:none;min-height:100vh;min-height:100dvh;flex-direction:column;max-width:1100px;margin:0 auto;
+  padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.screen.active{display:flex}
+
+/* ボタン */
+.topbar{display:flex;align-items:center;gap:8px;min-height:46px}
+.spacer{flex:1}
+.small{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border:0;border-radius:14px;
+  background:rgba(255,255,255,.92);color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap;box-shadow:0 3px 0 rgba(7,97,127,.28)}
+.big{min-height:60px;padding:10px 26px;border:0;border-radius:20px;font-size:20px;background:var(--white);box-shadow:0 5px 0 rgba(7,97,127,.3)}
+.big.go{background:var(--coral);color:#fff;box-shadow:0 5px 0 var(--coral-d)}
+.big.nig{background:var(--sea-d);color:#fff;box-shadow:0 5px 0 #043e52;font-size:17px}
+.small:active,.big:active,.choice:active{transform:translateY(3px);box-shadow:none}
+
+/* 最初の画面 */
+h1{text-align:center;font-size:clamp(27px,7.4vw,52px);color:#fff;letter-spacing:.03em;margin:10px 0 12px;line-height:1.2;
+  text-shadow:0 2px 0 var(--sea-d),0 0 12px rgba(7,97,127,.75)}
+.islands{display:grid;gap:12px}
+.isle{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:24px;overflow:hidden;text-align:left;
+  background:rgba(255,255,255,.94);box-shadow:0 5px 0 rgba(7,97,127,.3);padding:8px}
+.isle:active{transform:translateY(3px);box-shadow:none}
+.isle .pic{flex:0 0 46%}
+.pic svg{display:block;width:100%;height:auto;border-radius:18px}
+.isle-name{font-size:22px;line-height:1.25}
+.isle-num{font-size:16px;margin-top:4px}
+.isle-next{font-size:14px;color:var(--ink2)}
+.foot{margin-top:auto;padding-top:16px;font-size:13px;text-align:center}
+.foot .plain{background:none;border:0;text-decoration:underline;min-height:44px;padding:4px 14px}
+details.about{background:rgba(255,255,255,.88);border-radius:14px;margin:8px auto;max-width:640px;text-align:left}
+details summary{cursor:pointer;min-height:44px;padding:11px 14px}
+details.about dl{padding:0 14px 12px}
+details.about dt{font-size:14px;margin-top:6px;color:var(--sea-d)}
+.copyright{font-size:12px;margin-top:8px;text-align:center}
+
+/* 設定 */
+.panel{background:rgba(255,255,255,.95);border-radius:24px;padding:14px;margin:10px auto 0;width:100%;max-width:720px;box-shadow:0 5px 0 rgba(7,97,127,.22)}
+.row{margin-bottom:12px}
+.row-label{font-size:14px;color:var(--ink2);margin-bottom:5px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{flex:1 1 auto;min-height:46px;padding:6px 10px;border:2px solid #b9dbe4;border-radius:14px;background:#fff;font-size:16px}
+.opts button[aria-pressed=true]{background:var(--sea-d);border-color:var(--sea-d);color:#fff}
+.sub{margin-top:8px;padding:10px;border-radius:14px;background:var(--lagoon)}
+.sub .opts button{font-size:15px}
+select{width:100%;min-height:48px;margin-top:8px;border:2px solid #b9dbe4;border-radius:14px;background:#fff;padding:6px 12px;font-size:17px}
+.note{font-size:14px;color:var(--ink2);margin-top:6px}
+.more{border-top:2px dashed #cfe6ec;margin-top:4px}
+.more summary{padding-left:2px;font-size:16px}
+.go-row{display:flex;flex-direction:column;align-items:center;gap:14px;margin:18px 0 8px}
+.go-row .big.go{min-width:min(300px,86vw);font-size:25px;min-height:68px}
+
+/* 出題 */
+#scr-play{height:100vh;height:100dvh;max-width:1300px}
+.progress{font-size:20px;color:var(--ink);background:rgba(255,255,255,.92);border-radius:14px;padding:6px 14px;white-space:nowrap}
+.timebar{height:10px;border-radius:5px;background:rgba(255,255,255,.7);margin-top:8px;overflow:hidden}
+.timebar i{display:block;height:100%;width:100%;background:var(--coral);transform-origin:left}
+.card{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fff;border-radius:28px;margin:10px 0;padding:12px;
+  text-align:center;box-shadow:0 6px 0 rgba(7,97,127,.22);overflow:hidden;position:relative}
+.pos{font-size:clamp(14px,1.9vw,24px);color:var(--sea-d);background:var(--lagoon);padding:2px 14px;border-radius:99px}
+.word{width:100%;line-height:1.2;overflow-wrap:break-word}
+.answer{width:100%;line-height:1.25;color:var(--coral);visibility:hidden;overflow-wrap:break-word}
+.answer.on{visibility:visible}
+.word,.answer,.choice span{text-wrap:balance}
+.word:lang(ja),.answer:lang(ja),.choice span:lang(ja){word-break:auto-phrase}
+.hear{min-height:44px;border:0;border-radius:99px;background:var(--lagoon);padding:6px 18px;font-size:16px}
+.hear.off{visibility:hidden}
+.judge{min-height:30px;font-size:19px;text-align:center}
+.judge.ok{color:var(--leaf)} .judge.ng{color:var(--coral)}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:10px;min-height:58px;border:0;border-radius:18px;background:#fff;padding:8px 14px;text-align:left;font-size:18px;line-height:1.3;box-shadow:0 4px 0 rgba(7,97,127,.3)}
+.choice b{flex:0 0 32px;height:32px;border-radius:50%;background:var(--sea-d);color:#fff;text-align:center;line-height:32px;font-size:17px}
+.choice span{min-width:0;overflow-wrap:break-word}
+.choice.right{background:#c9f2dc;box-shadow:inset 0 0 0 4px var(--leaf)}
+.choice.miss{background:#ffdbe2;box-shadow:inset 0 0 0 4px var(--coral)}
+.choice.dim{opacity:.55}
+.controls{display:flex;justify-content:center;padding-bottom:6px}
+.voice-note{font-size:13px;text-align:center;color:var(--ink);background:rgba(255,255,255,.85);border-radius:10px;padding:4px 10px;margin:6px auto 0}
+
+/* 終わり */
+.end{text-align:center}
+.end h2{font-size:clamp(26px,6vw,42px);margin:6px 0}
+.end .pic{width:min(420px,100%);margin:0 auto}
+.end .gain{font-size:20px;color:var(--coral);margin-top:6px}
+.end-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:16px 0}
+.list{background:rgba(255,255,255,.95);border-radius:20px;padding:6px 14px;margin:8px auto 0;width:100%;max-width:820px}
+.list h3{font-size:16px;color:var(--ink2);padding:8px 0 4px;font-weight:inherit}
+.item{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #d6e9ee}
+.item .mk{flex:0 0 26px;font-size:20px;text-align:center}
+.item .tx{flex:1;min-width:0;overflow-wrap:break-word}
+.item .en{font-size:18px} .item .ja{font-size:15px;color:var(--ink2)}
+.item button{flex:0 0 auto;min-height:44px;border:2px solid var(--sea-d);border-radius:12px;background:#fff;padding:4px 10px;font-size:14px}
+.item button[aria-pressed=true]{background:var(--sea-d);color:#fff}
+
+/* 確認の窓 */
+.modal{position:fixed;inset:0;background:rgba(5,45,62,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal>div{background:#fff;border-radius:22px;padding:22px;max-width:380px;text-align:center}
+.modal p{margin-bottom:16px;font-size:17px}
+.modal .end-btns{margin:0}
+
+.new{animation:glow 1.1s ease-in-out 5}
+@keyframes glow{50%{filter:drop-shadow(0 0 5px #ffd400) drop-shadow(0 0 9px #ffd400) brightness(1.15)}}
+
+@media (min-width:700px){
+  .islands{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:3vh}
+  .isle{flex-direction:column;text-align:center;padding:12px;gap:8px}
+  .isle .pic{flex:none;width:100%}
+  .isle-name{font-size:28px} .isle-num{font-size:19px} .isle-next{font-size:17px}
+  .row{display:flex;gap:14px} .row-label{flex:0 0 130px;font-size:17px;padding-top:11px} .row>.opts,.row>.col{flex:1}
+  .panel{padding:20px 24px}
+  .choices{grid-template-columns:1fr 1fr;gap:14px}
+  .choice{min-height:clamp(70px,13vh,130px);font-size:clamp(21px,2.7vw,36px);padding:10px 20px}
+  .choice b{flex-basis:44px;height:44px;line-height:44px;font-size:24px}
+  .hear{font-size:20px} .judge{font-size:26px;min-height:40px} .progress{font-size:24px}
+}
+@media (max-width:360px){.small{padding:6px 9px;font-size:13px}}
+@media (max-height:520px){.card{margin:6px 0;padding:6px;gap:3px}.choice{min-height:46px}.judge{min-height:24px;font-size:16px}
+  .choices{grid-template-columns:1fr 1fr;gap:8px}}
+@media (prefers-reduced-motion:reduce){.new{animation:none;filter:drop-shadow(0 0 5px #ffd400)}}
+</style>
+</head>
+<body>
+
+<!-- 最初の画面 -->
+<section class="screen active" id="scr-home">
+  <div class="topbar">
+    <a class="small" href="/">← 数学倉庫</a><div class="spacer"></div>
+    <button class="small js-sound" type="button"></button><button class="small js-fs" type="button">⛶ 全画面</button>
+  </div>
+  <h1>英単語<wbr>アロハフラッシュ</h1>
+  <div class="islands" id="islands"></div>
+  <div class="foot">
+    <button class="plain" id="btn-reset" type="button">記録を消す</button>
+    <p>級は目安です。日本英語検定協会の公認ではありません。</p>
+    <details class="about">
+      <summary>このアプリについて</summary>
+      <dl>
+        <dt>どんなアプリ？</dt><dd>3級・準2級・2級レベルの英単語と熟語を、英語の音声つきで覚える練習アプリです。</dd>
+        <dt>使い方</dt><dd>島（級）を選んでスタート。「フラッシュ」は答えが自動で出ます。「4択」で、別の回に続けて2回正解した単語は「覚えた」になり、島がにぎやかになります。間違えた単語は「にがて」に入ります。</dd>
+        <dt>授業での使い方の例</dt><dd>授業の最初の5分に「フラッシュ」を大きく映し、全員で声に出して答える。小テストの前に、番号の範囲を決めて練習する。</dd>
+        <dt>記録について</dt><dd>記録は、いま使っている機種の中だけに残ります。</dd>
+      </dl>
+    </details>
+    <p class="copyright">&copy; 2026 mathweather　無断転載・再配布禁止</p>
+  </div>
+</section>
+
+<!-- 設定 -->
+<section class="screen" id="scr-setup">
+  <div class="topbar">
+    <button class="small" id="btn-back" type="button">← 島をえらぶ</button><div class="spacer"></div>
+    <div class="progress" id="setup-name"></div>
+  </div>
+  <div class="panel">
+    <div class="row"><div class="row-label">モード</div><div class="opts" data-key="mode"><button type="button" data-val="flash">フラッシュ</button><button type="button" data-val="quiz">4択</button></div></div>
+    <div class="row"><div class="row-label">向き</div><div class="opts" data-key="dir"><button type="button" data-val="ej">英語 → 意味</button><button type="button" data-val="je">意味 → 英語</button></div></div>
+    <div class="row"><div class="row-label">範囲</div><div class="col">
+      <div class="opts" data-key="range"><button type="button" data-val="all">全部</button><button type="button" data-val="num">番号</button><button type="button" data-val="kind">品詞</button></div>
+      <div class="sub" id="sub-num"><div class="opts" data-key="numType"><button type="button" data-val="w">単語</button><button type="button" data-val="p">熟語・会話</button></div><select id="sel-chunk" aria-label="番号の範囲"></select></div>
+      <div class="sub" id="sub-kind"><div class="opts" data-key="kind" id="opts-kind"></div></div>
+      <p class="note" id="range-note"></p>
+    </div></div>
+    <div class="row"><div class="row-label">問題数</div><div class="opts" data-key="count"><button type="button" data-val="10">10</button><button type="button" data-val="20">20</button><button type="button" data-val="30">30</button><button type="button" data-val="50">50</button></div></div>
+    <details class="more"><summary>くわしい設定（時間・音声）</summary>
+      <div class="row js-flash"><div class="row-label">答えが出るまで</div><div class="opts" data-key="ansSec"></div></div>
+      <div class="row js-flash"><div class="row-label">次の単語まで</div><div class="opts" data-key="nextSec"></div></div>
+      <div class="row js-quiz"><div class="row-label">制限時間</div><div class="opts" data-key="limit"><button type="button" data-val="0">なし</button><button type="button" data-val="5">5秒</button><button type="button" data-val="10">10秒</button></div></div>
+      <div class="row"><div class="row-label">英語の音声</div><div class="opts" data-key="voice"><button type="button" data-val="on">オン</button><button type="button" data-val="off">オフ</button></div></div>
+    </details>
+  </div>
+  <p class="voice-note js-voice-note" hidden>この機種では英語の音声が使えません</p>
+  <div class="go-row">
+    <button class="big go" id="btn-start" type="button">スタート</button>
+    <button class="big nig" id="btn-nig" type="button"></button>
+  </div>
+</section>
+
+<!-- 出題 -->
+<section class="screen" id="scr-play">
+  <div class="topbar">
+    <button class="small" id="btn-quit" type="button">やめる</button><div class="spacer"></div>
+    <div class="progress" id="progress"></div><div class="spacer"></div>
+    <button class="small js-sound js-short" type="button"></button><button class="small js-fs js-short" type="button" aria-label="全画面">⛶</button>
+  </div>
+  <div class="timebar" id="timebar"><i></i></div>
+  <p class="voice-note js-voice-note" hidden>この機種では英語の音声が使えません</p>
+  <div class="card" id="card">
+    <div class="pos" id="pos"></div>
+    <div class="word" id="word"></div>
+    <button class="hear" id="btn-hear" type="button">🔊 もう一度</button>
+    <div class="answer" id="answer"></div>
+  </div>
+  <div class="judge" id="judge" role="status"></div>
+  <div class="choices" id="choices"></div>
+  <div class="controls" id="flash-ctrl"><button class="big" id="btn-pause" type="button">一時停止</button></div>
+</section>
+
+<!-- 終わり -->
+<section class="screen" id="scr-end">
+  <div class="topbar">
+    <a class="small" href="/">← 数学倉庫</a><div class="spacer"></div>
+    <button class="small js-sound" type="button"></button><button class="small js-fs" type="button">⛶ 全画面</button>
+  </div>
+  <div class="end">
+    <h2 id="end-title"></h2>
+    <div class="pic" id="end-isle"></div>
+    <p class="gain" id="end-gain"></p>
+    <p class="isle-num" id="end-num"></p>
+    <div class="end-btns">
+      <button class="big go" id="btn-again" type="button">もう一度</button>
+      <button class="big nig" id="btn-nig2" type="button"></button>
+      <button class="big" id="btn-home" type="button">最初の画面へ</button>
+    </div>
+  </div>
+  <div class="list" id="list"></div>
+  <p class="copyright">&copy; 2026 mathweather　無断転載・再配布禁止</p>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div>
+  <p>「にがて」と島の記録を、3つの級すべて消します。元には戻せません。消しますか？</p>
+  <div class="end-btns"><button class="big" id="reset-no" type="button">やめる</button><button class="big go" id="reset-yes" type="button">消す</button></div>
+</div></div>
+
+<!-- 単語データ：種類の番号|英語|意味（並び順＝アプリの中の番号） -->
+<script type="text/plain" id="data-3">
+1|distance|距離
+4|per|〜につき
+3|forward|前へ
+1|world|世界
+1|poet|詩人
+1|feather|羽
+1|stomachache|腹痛
+3|ago|〜前に
+2|quiet|静かな
+1|dream|夢
+0|die|死ぬ
+2|careful|注意深い
+1|square|広場、正方形
+4|each|それぞれ(の)
+2|sad|悲しい
+2|young|若い
+1|eraser|消しゴム
+1|experiment|実験
+1|principal|校長
+1|future|未来
+1|temple|寺
+0|design|設計する
+0|beat|打ち負かす、たたく
+1|survey|調査
+1|article|記事
+1|earring|イヤリング
+1|novelist|小説家
+1|partner|相手、仲間
+3|still|まだ、それでも
+1|highway|幹線道路
+1|president|大統領、社長
+2|favorite|お気に入りの
+2|excellent|すばらしい、優れた
+2|cozy|居心地のよい
+3|outdoors|屋外で
+0|deliver|配達する
+1|vase|花瓶
+1|wind|風
+1|prize|賞
+4|anybody|だれか、だれも
+0|store|蓄える、保管する
+1|platform|(駅の)ホーム
+3|especially|特に
+1|method|方法
+1|king|王
+2|thick|厚い、濃い
+0|believe|信じる
+3|mostly|たいていは
+0|exchange|交換する
+1|desert|砂漠
+3|too|〜すぎる、〜もまた
+1|doctor|医者
+3|actually|実は、実際に
+1|farmer|農場経営者
+0|turn|曲がる、回す
+1|chopsticks|箸
+1|shape|形
+0|surprise|驚かせる
+1|mushroom|キノコ
+4|although|〜だけれども
+0|succeed|成功する
+4|dozen|12個、ダース
+1|scientist|科学者
+1|champion|優勝者
+0|water|水をやる
+1|dolphin|イルカ
+0|notice|気づく
+2|different|違った
+1|artificial intelligence|人工知能
+0|wonder|〜かしらと思う
+1|sound|音
+1|past|過去
+2|lucky|幸運な
+1|danger|危険
+2|native|母国の、原産の
+2|calm|穏やかな
+1|image|イメージ、画像
+2|high|高い
+1|bee|ハチ
+2|several|いくつかの
+0|touch|触る、感動させる
+3|someday|(未来の)いつか
+0|ride|乗る
+1|tiger|トラ
+1|wolf|オオカミ
+0|respect|尊敬する
+1|pork|豚肉
+1|poem|詩
+1|interview|面接、インタビュー
+0|appear|現れる
+1|belt|ベルト
+1|energy|エネルギー
+1|error|誤り
+0|decrease|減る、減らす
+1|soldier|兵士
+1|branch|枝、支店
+1|luck|運
+1|work|仕事、作品
+1|clothes|服
+1|health|健康
+2|bitter|苦い
+0|shine|輝く
+4|everything|すべてのこと
+0|send|送る
+3|yet|(否定文で)まだ、(疑問文で)もう
+0|invent|発明する
+0|lock|鍵をかける
+1|peach|モモ
+1|talent|才能
+1|shelf|棚
+2|loose|緩い
+1|effect|効果、影響
+0|relax|くつろぐ
+2|curious|好奇心の強い
+4|by|〜によって、〜までに
+0|record|記録する、録音する
+0|wear|着ている、身につけている
+1|lightning|稲妻
+1|traffic|交通
+1|pleasure|喜び
+2|comfortable|快適な
+4|whatever|〜するものは何でも
+1|ocean|海、大洋
+0|wish|願う
+1|earthquake|地震
+1|duck|アヒル、カモ
+1|blackboard|黒板
+1|sailor|船員
+1|law|法律
+1|age|年齢、時代
+1|fox|キツネ
+1|seat|座席
+1|helmet|ヘルメット
+2|surprising|驚くべき
+0|forget|忘れる
+2|fair|公平な
+1|tradition|伝統
+1|ancestor|祖先
+0|warn|警告する
+0|celebrate|祝う
+1|ant|アリ
+1|amusement park|遊園地
+0|travel|旅行する
+1|medicine|薬
+1|turtle|カメ
+1|team|チーム
+1|rhythm|リズム
+1|freedom|自由
+2|ordinary|普通の
+2|broken|壊れた
+0|report|報告する
+0|crash|衝突する、墜落する
+0|produce|生産する
+1|temperature|温度、気温
+2|alive|生きている
+0|pay|支払う
+4|one|(前に出た名詞を受けて)もの
+1|fur|毛皮
+1|cough|せき
+2|loud|(声・音が)大きい
+1|amount|量
+0|build|建てる
+3|heavily|激しく
+3|ever|今までに
+3|somewhere|どこかに
+1|leaf|葉
+0|feel|感じる
+2|sweet|甘い
+1|fashion|流行、ファッション
+1|nature|自然
+1|chemistry|化学
+2|powerful|力強い
+1|storm|嵐
+1|system|仕組み、制度
+2|warm|暖かい
+1|trouble|困難、もめ事
+1|nephew|おい
+1|sunset|日没
+0|download|ダウンロードする
+1|type|型、種類
+1|rule|規則
+1|century|世紀
+0|count|数える
+0|pronounce|発音する
+3|again|再び
+0|print|印刷する
+1|purse|ハンドバッグ、財布
+4|during|〜の間に
+1|language|言語
+2|nearby|近くの
+1|button|ボタン
+1|candle|ろうそく
+3|generally|一般に
+2|empty|空の
+0|contain|含む
+1|cabbage|キャベツ
+1|cloud|雲
+0|suggest|提案する
+0|shoot|撃つ、シュートする
+2|useful|役に立つ
+1|string|ひも
+0|dig|掘る
+1|stage|舞台、段階
+1|brain|脳
+1|shelter|避難所
+1|apartment|アパート
+0|accept|受け入れる
+3|widely|広く
+4|toward|〜の方へ
+1|swimsuit|水着
+0|slip|滑る
+4|both|両方(の)
+0|bury|埋める
+1|toothache|歯痛
+1|actress|女優
+1|destination|目的地
+1|subject|教科、主題
+3|instead|その代わりに
+1|border|国境、境界
+0|share|分け合う、共有する
+0|measure|測る
+2|smooth|滑らかな
+1|painter|画家
+0|calm|落ち着かせる
+4|yourself|あなた自身
+3|hard|熱心に、激しく
+2|thin|薄い、やせた
+3|safely|安全に
+1|pants|ズボン
+1|knee|膝
+1|global warming|地球温暖化
+0|jump|跳ぶ
+1|item|品目
+1|thunder|雷
+1|artist|芸術家
+2|scientific|科学的な
+1|credit card|クレジットカード
+0|smoke|たばこを吸う
+0|present|贈る、発表する
+1|server|給仕人
+1|oil|油、石油
+0|connect|つなぐ
+3|originally|もともとは
+4|other|ほかの
+0|kill|殺す
+4|whether|〜かどうか
+1|microwave|電子レンジ
+3|easily|簡単に
+0|seem|〜のように見える
+1|lake|湖
+2|global|地球規模の
+1|stomach|胃、腹
+4|like|〜のような、〜のように
+1|housework|家事
+1|couple|夫婦、一組
+1|jewel|宝石
+4|himself|彼自身
+4|while|〜する間に、一方で
+1|thought|考え
+1|oxygen|酸素
+4|unless|〜でない限り
+3|then|そのとき、それから
+1|anger|怒り
+0|fold|折りたたむ
+1|mouth|口
+1|graduation|卒業
+0|consider|よく考える
+0|avoid|避ける
+1|map|地図
+1|relative|親戚
+1|jewelry|宝石類
+1|medal|メダル
+1|goal|目標、ゴール
+3|everywhere|至る所に
+1|plant|植物、工場
+1|furniture|家具
+1|form|形、用紙
+1|event|行事、出来事
+0|discover|発見する
+1|lid|ふた
+1|address|住所
+0|remain|残る、〜のままである
+1|chance|機会、可能性
+1|architect|建築家
+1|poster|ポスター
+2|dry|乾いた
+0|pack|荷造りをする
+1|experience|経験
+1|receipt|領収書
+2|tired|疲れた
+3|indoors|屋内で
+1|fork|フォーク
+0|show|見せる、示す
+0|heat|熱する
+1|fire|火、火事
+1|crowd|群衆、人混み
+2|pleasant|心地よい
+0|communicate|意思を伝え合う
+1|essay|作文、小論文
+2|ancient|古代の
+0|fight|戦う、けんかする
+1|dictionary|辞書
+1|sympathy|同情
+2|interested|興味を持った
+0|reduce|減らす
+1|drone|ドローン
+1|downtown|町の中心部
+1|route|道筋、路線
+1|butterfly|チョウ
+1|detective|刑事、探偵
+2|expensive|高価な
+2|present|現在の、出席して
+2|similar|似ている
+0|draw|描く、引く
+0|fall|落ちる、倒れる
+1|solar power|太陽光発電
+1|volcano|火山
+1|steak|ステーキ
+2|boring|退屈な
+0|set|置く、設定する
+1|online shopping|ネット通販
+0|stick|くっつく、貼る
+0|control|管理する、制御する
+4|as|〜として、〜のように、〜なので
+2|normal|普通の
+1|soap|せっけん
+2|quick|素早い
+1|frame|枠、額縁
+2|shy|内気な
+1|wallet|財布、札入れ
+0|solve|解決する、解く
+0|repair|修理する
+1|habit|習慣
+1|member|一員、会員
+0|reserve|予約する
+3|quietly|静かに
+2|flat|平らな
+1|carrot|ニンジン
+1|fan|ファン、扇風機
+1|floor|床、階
+1|garlic|ニンニク
+3|quickly|素早く
+1|stamp|切手
+3|away|離れて
+1|climate|気候
+1|glasses|眼鏡
+1|coast|海岸
+1|sign|看板、合図
+0|hunt|狩りをする
+1|scene|場面
+3|rather|かなり、むしろ
+1|difference|違い
+0|melt|溶ける、溶かす
+3|anymore|(否定文で)もはや
+1|opportunity|機会
+1|product|製品
+1|resident|住民
+2|sure|確信して
+1|website|ウェブサイト
+2|heavy|重い
+1|deer|シカ
+1|robot|ロボット
+0|ring|(ベルが)鳴る
+1|beginning|始まり
+1|activity|活動
+2|shallow|浅い
+1|style|様式、型
+2|bright|明るい、賢い
+3|immediately|すぐに
+1|passport|パスポート
+0|book|予約する
+1|death|死
+0|raise|上げる、育てる、(お金を)集める
+2|international|国際的な
+1|citizen|市民、国民
+0|contact|連絡する
+1|rest|休息、残り
+0|continue|続ける、続く
+1|chest|胸
+4|beside|〜のそばに
+1|fridge|冷蔵庫
+0|lie|横たわる、うそをつく
+3|clearly|はっきりと
+2|simple|簡単な、質素な
+0|hold|持つ、開催する
+1|ferry|フェリー
+1|surface|表面
+2|straight|まっすぐな
+0|tie|結ぶ
+1|glove|手袋、グローブ
+2|nervous|緊張した
+3|just|ちょうど、ただ〜だけ
+1|umbrella|傘
+3|even|〜でさえ
+1|cousin|いとこ
+1|idea|考え
+3|really|本当に
+1|village|村
+1|community|地域社会
+2|main|主要な
+1|escalator|エスカレーター
+1|headache|頭痛
+0|pull|引く
+1|guest|(招待)客
+2|final|最後の
+1|fence|柵
+2|active|活動的な
+2|wide|幅の広い
+1|tunnel|トンネル
+1|geography|地理
+4|through|〜を通って
+1|sense|感覚
+2|deaf|耳の不自由な
+2|common|共通の、よくある
+0|point|指し示す
+3|together|一緒に
+1|homestay|ホームステイ
+0|correct|訂正する
+0|worry|心配する
+2|poor|貧しい、かわいそうな
+1|discovery|発見
+1|object|物、対象
+0|remove|取り除く
+0|feed|食べ物を与える
+2|interesting|おもしろい
+1|beef|牛肉
+0|recover|回復する
+1|road|道路
+1|mistake|間違い
+3|least|最も少なく
+2|beautiful|美しい
+1|pumpkin|カボチャ
+1|princess|王女
+0|fix|修理する、固定する
+1|firefighter|消防士
+1|garbage|(生)ごみ
+1|grade|学年、成績
+1|juice|ジュース
+1|scissors|はさみ
+1|river|川
+2|same|同じ
+1|classmate|同級生
+1|pair|一組
+2|shocked|衝撃を受けた
+0|improve|改善する、上達する
+1|safety|安全
+1|success|成功
+2|dark|暗い
+1|northeast|北東
+4|each other|お互い
+1|office|事務所
+0|find|見つける
+2|sour|酸っぱい
+0|understand|理解する
+0|hug|抱きしめる
+1|planet|惑星
+1|variety|多様性
+4|without|〜なしで
+2|few|ほとんどない
+1|invention|発明(品)
+1|exhibition|展覧会
+2|clever|賢い
+0|drop|落とす、落ちる
+1|data|データ
+1|silence|沈黙
+4|under|〜の下に
+1|beach|浜辺
+4|others|ほかの人たち、ほかのもの
+0|hide|隠す、隠れる
+1|teammate|チームメート
+1|presentation|発表
+2|absent|欠席の
+0|shout|叫ぶ
+0|wake|目が覚める、起こす
+1|prince|王子
+2|second-hand|中古の
+3|later|後で
+0|complete|完成させる
+2|female|女性の
+0|announce|発表する、知らせる
+1|patient|患者
+3|finally|ついに、最後に
+0|happen|起こる
+0|rush|急いで行く
+1|body|体
+1|teenager|10代の若者
+1|port|港
+1|bridge|橋
+3|early|早く
+0|remind|思い出させる
+1|spaceship|宇宙船
+2|special|特別な
+0|scream|悲鳴を上げる
+1|level|水準
+2|gentle|優しい
+1|airline|航空会社
+0|expect|予期する、期待する
+1|side|側面
+2|bored|退屈した
+1|tax|税金
+2|lovely|すてきな
+1|tail|しっぽ
+1|nest|巣
+1|author|著者
+2|safe|安全な
+2|tiny|とても小さい
+0|offer|提供する、申し出る
+1|business|仕事、商売
+1|drama|劇、ドラマ
+2|public|公共の
+2|cheap|安い
+1|police|警察
+4|besides|〜のほかに、その上
+1|performer|演奏者、演者
+1|director|監督、責任者
+0|fail|失敗する
+2|late|遅い
+0|hang|掛ける、つるす
+1|statue|像
+2|musical|音楽の
+1|inventor|発明家
+1|musician|音楽家
+1|board|板、掲示板
+1|owner|所有者
+1|yard|庭
+3|overseas|海外に
+1|blood|血液
+1|literature|文学
+3|fortunately|幸運にも
+0|belong|所属する
+1|bank|銀行、土手
+1|light|光、明かり
+1|tooth|歯
+0|end|終わる、終える
+2|strong|強い
+1|emergency|緊急事態
+2|unique|独特の
+1|university|大学
+1|judge|裁判官、審査員
+2|proud|誇りに思う
+1|foreign language|外国語
+1|rainbow|虹
+0|publish|出版する
+1|factory|工場
+0|join|参加する
+3|rarely|めったに〜ない
+0|save|救う、節約する、貯める
+1|volunteer|ボランティア
+0|float|浮く
+0|achieve|達成する
+4|such|そのような
+0|advise|助言する
+0|hit|打つ、ぶつかる
+3|sometimes|ときどき
+0|introduce|紹介する、導入する
+0|let|〜させる
+1|corner|角
+1|aunt|おば
+1|wing|翼
+0|divide|分ける
+1|hope|希望
+2|eastern|東の
+3|probably|おそらく
+1|answer|答え
+2|deep|深い
+1|weather|天気
+0|begin|始まる、始める
+1|monkey|サル
+1|pilot|操縦士
+1|lawyer|弁護士
+1|garage|車庫
+4|above|〜の上方に
+2|attractive|魅力的な
+1|cow|雌牛
+0|search|探す
+0|protect|守る、保護する
+1|nut|木の実
+1|horse|馬
+1|crosswalk|横断歩道
+1|earth|地球、地面
+0|manage|経営する、なんとか〜する
+1|stadium|競技場
+1|athlete|運動選手
+2|central|中心の
+3|upstairs|上の階へ
+0|sell|売る
+1|score|得点
+1|role|役割
+1|holiday|休日
+1|refrigerator|冷蔵庫
+1|hall|会館、廊下
+1|neighbor|近所の人
+1|spoon|スプーン
+2|worth|〜の価値がある
+1|clue|手がかり
+1|hole|穴
+2|ready|準備ができた
+1|stranger|見知らぬ人
+1|path|小道
+0|press|押す
+1|instruction|指示
+1|meaning|意味
+1|space|宇宙、空間
+0|collect|集める
+1|memory|記憶、思い出
+1|bathroom|浴室、トイレ
+2|injured|けがをした
+1|endangered species|絶滅危惧種
+0|bring|持ってくる、連れてくる
+1|cell phone|携帯電話
+1|parade|パレード
+0|agree|同意する、賛成する
+1|performance|演技、公演
+1|nation|国家、国民
+1|spirit|精神
+1|exit|出口
+1|giraffe|キリン
+1|courage|勇気
+1|race|競走、人種
+2|medium|中くらいの
+3|outside|外で
+1|vocabulary|語彙
+1|marathon|マラソン
+1|government|政府
+1|aircraft|航空機
+2|wet|ぬれた
+0|prevent|防ぐ
+0|discuss|話し合う
+1|happiness|幸福
+1|shrine|神社
+2|fat|太った
+1|niece|めい
+1|gift|贈り物
+0|fill|満たす
+1|passenger|乗客
+1|museum|博物館、美術館
+3|twice|2度、2倍
+3|angrily|怒って
+1|view|眺め、意見
+1|help|助け
+2|easy|簡単な
+1|license|免許(証)
+2|patient|忍耐強い
+0|add|加える
+1|birth|誕生
+2|friendly|親しみやすい
+0|face|直面する、向く
+0|graduate|卒業する
+4|something|何か
+0|mix|混ぜる
+0|pollute|汚染する
+1|toe|つま先
+1|corn|トウモロコシ
+1|culture|文化
+4|into|〜の中へ
+1|mirror|鏡
+1|pill|錠剤
+1|joy|喜び
+4|would|〜だろう(willの過去形)
+4|beyond|〜を越えて
+2|major|主要な、大きな
+0|serve|(食事を)出す、仕える
+1|sunrise|日の出
+1|date|日付
+1|glue|接着剤
+0|smell|においがする
+1|handkerchief|ハンカチ
+2|silent|沈黙した
+1|phrase|語句、言い回し
+0|mention|述べる、言及する
+1|tour|(周遊)旅行
+1|gate|門、搭乗口
+1|cave|洞窟
+1|suitcase|スーツケース
+1|practice|練習
+1|onion|タマネギ
+1|title|題名
+1|kangaroo|カンガルー
+0|exercise|運動する
+4|myself|私自身
+1|kindergarten|幼稚園
+1|pond|池
+2|single|たった一つの、独身の
+1|gas|気体、ガソリン
+0|hurt|傷つける、痛む
+4|among|(3つ以上)の間に
+1|place|場所
+4|nobody|だれも〜ない
+1|seed|種
+2|surprised|驚いた
+1|award|賞
+1|end|終わり
+0|gather|集める、集まる
+1|satellite|人工衛星
+0|sound|〜に聞こえる
+2|equal|等しい
+1|nail|爪、くぎ
+1|researcher|研究者
+4|whenever|〜するときはいつでも
+0|realize|気づく、実現する
+1|honey|はちみつ
+1|decoration|飾りつけ
+1|seafood|海産物
+1|hobby|趣味
+0|cause|引き起こす
+1|truth|真実
+1|marriage|結婚
+1|pharmacy|薬局
+0|prove|証明する
+3|soon|すぐに
+1|importance|重要性
+1|amateur|アマチュア
+0|catch|捕まえる
+0|cover|覆う
+2|soft|柔らかい
+1|report|報告(書)
+0|lay|横たえる、(卵を)産む
+0|throw|投げる
+0|bite|かむ
+1|band|バンド、楽団
+0|switch|切り替える
+1|yogurt|ヨーグルト
+1|grape|ブドウ
+0|matter|重要である
+1|heart|心臓、心
+1|container|容器
+1|noise|騒音
+1|universe|宇宙
+1|player|選手
+1|sight|景色、視力
+0|repeat|繰り返す
+1|bone|骨
+0|injure|けがをさせる
+1|flour|小麦粉
+1|root|根
+1|insect|昆虫
+1|leader|指導者
+1|strawberry|イチゴ
+2|southern|南の
+2|narrow|狭い
+2|awful|ひどい
+2|digital|デジタルの
+0|kick|蹴る
+2|general|一般的な
+1|biology|生物学
+1|bakery|パン屋
+1|result|結果
+0|plant|植える
+1|plastic|プラスチック
+0|cut|切る
+4|until|〜まで(ずっと)
+1|court|コート、裁判所
+1|mind|心、頭
+1|sea|海
+0|mean|意味する
+2|funny|おかしい
+1|ceiling|天井
+4|thousand|1000
+0|lead|導く、至る
+1|step|歩み、段階
+2|glad|うれしい
+2|original|元の、独創的な
+3|carefully|注意深く
+2|thirsty|喉が渇いた
+1|training|訓練
+0|mind|気にする、嫌だと思う
+1|butter|バター
+4|used to|以前はよく〜した
+1|crop|作物
+3|fast|速く
+1|wedding|結婚式
+0|steal|盗む
+0|bake|(オーブンで)焼く
+1|grandparent|祖父母(の一人)
+2|hungry|空腹の
+0|waste|無駄にする
+1|envelope|封筒
+3|unfortunately|残念ながら
+2|suitable|適した
+4|whose|だれの、その〜が(関係代名詞)
+4|enough|十分な、十分に
+1|history|歴史
+0|spend|(お金・時間を)使う
+1|pan|平なべ
+1|sauce|ソース
+3|recently|最近
+1|continent|大陸
+1|weight|重さ
+1|number|数、番号
+2|amazing|驚くべき
+4|none|何も〜ない、だれも〜ない
+0|borrow|借りる
+1|spider|クモ
+2|blind|目の不自由な
+3|usually|ふつう
+1|wood|木材
+2|precious|貴重な
+0|apply|申し込む
+1|vet|獣医
+1|ship|船
+1|chef|料理長、シェフ
+1|mall|ショッピングモール
+1|problem|問題
+0|reuse|再使用する
+2|perfect|完璧な
+1|wheelchair|車いす
+2|angry|怒った
+0|shut|閉める
+0|judge|判断する
+1|technology|科学技術
+1|island|島
+2|colorful|色彩豊かな
+2|entire|全体の
+2|useless|役に立たない
+2|sharp|鋭い
+0|sink|沈む
+0|charge|請求する、充電する
+1|dinosaur|恐竜
+0|wave|(手を)振る
+1|hurricane|ハリケーン
+1|pocket|ポケット
+4|along|〜に沿って
+1|star|星
+1|neck|首
+1|reporter|記者
+1|tape|テープ
+1|reason|理由
+0|match|合う、調和する
+1|percent|パーセント
+1|exam|試験
+1|vegetable|野菜
+2|creative|創造的な
+0|decide|決める
+1|ribbon|リボン
+3|aside|わきへ
+1|costume|衣装
+4|million|100万
+3|however|しかしながら
+0|test|試す、検査する
+0|cry|泣く、叫ぶ
+2|terrible|ひどい
+0|train|訓練する
+2|relaxed|くつろいだ
+2|personal|個人的な
+1|example|例
+1|power|力
+1|goat|ヤギ
+1|aquarium|水族館
+1|sidewalk|歩道
+1|discount|割引
+1|rock|岩
+1|campsite|キャンプ場
+1|secretary|秘書
+1|elephant|ゾウ
+2|negative|否定的な
+4|between|(2つ)の間に
+1|news|ニュース
+1|key|鍵
+1|elbow|肘
+3|also|〜もまた
+1|creature|生き物
+1|novel|小説
+4|except|〜を除いて
+0|drive|運転する
+0|paint|(絵の具で)描く、塗る
+4|should|〜すべきである
+1|dust|ほこり
+3|completely|完全に
+0|fit|(寸法が)合う
+1|message|伝言
+1|blanket|毛布
+1|throat|喉
+1|life|生活、生命
+0|treat|扱う、治療する
+1|iron|鉄、アイロン
+1|friendship|友情
+3|anyway|とにかく
+0|taste|味がする
+1|audience|聴衆、観客
+0|own|所有する
+2|whole|全体の
+2|tight|きつい
+1|designer|デザイナー
+1|flight|(飛行機の)便、飛行
+1|air|空気
+1|flower|花
+2|independent|独立した
+1|cookie|クッキー
+2|official|公式の
+4|out of|〜から外へ
+0|arrive|到着する
+1|topic|話題
+1|foreigner|外国人
+2|true|本当の
+0|cross|横切る、渡る
+0|pour|注ぐ
+2|national|国の、国民の
+1|diary|日記
+0|invite|招待する
+3|well|上手に、よく
+2|northern|北の
+2|alone|一人で
+2|large|大きい
+1|tongue|舌、言語
+0|push|押す
+1|festival|祭り
+1|advice|助言
+2|dead|死んだ
+0|roll|転がる
+1|sculpture|彫刻
+1|degree|(温度などの)度、程度
+0|forgive|許す
+0|ruin|台無しにする
+1|restroom|(公共の)トイレ
+1|laboratory|実験室
+1|magazine|雑誌
+1|needle|針
+1|librarian|図書館員
+1|pollution|汚染
+2|able|〜できる
+0|receive|受け取る
+0|hire|雇う
+1|meat|肉
+1|film|映画
+1|sugar|砂糖
+1|theater|劇場
+3|nearly|ほとんど、もう少しで
+0|joke|冗談を言う
+1|recipe|調理法
+1|baker|パン職人
+1|photographer|写真家
+1|championship|選手権
+0|move|動く、引っ越す
+0|knock|ノックする
+3|simply|単に、簡単に
+1|luggage|(旅行の)荷物
+1|World Heritage Site|世界遺産
+1|metal|金属
+0|wrap|包む
+1|ability|能力
+1|steam|蒸気
+0|miss|逃す、いなくて寂しく思う
+3|never|決して〜ない、一度も〜ない
+0|upset|動揺させる
+1|deck|デッキ、甲板
+2|honest|正直な
+1|noodle|麺
+2|lonely|孤独な
+2|professional|プロの、専門的な
+1|uniform|制服
+1|carbon dioxide|二酸化炭素
+1|cap|(野球帽などの)帽子
+0|surround|囲む
+0|provide|提供する、供給する
+2|round|丸い
+0|destroy|破壊する
+1|traveler|旅行者
+3|almost|ほとんど、もう少しで
+1|toy|おもちゃ
+1|curtain|カーテン
+2|correct|正しい
+1|fiction|小説、作り話
+4|against|〜に反対して、〜に対して
+1|lie|うそ
+2|fashionable|流行の
+2|regular|規則的な、通常の
+2|indoor|屋内の
+0|spill|こぼす
+2|impressed|感動した
+1|cheek|頬
+1|half|半分
+1|traffic light|信号機
+1|value|価値
+1|coach|コーチ
+1|confidence|自信
+1|elevator|エレベーター
+1|ground|地面
+1|penguin|ペンギン
+1|list|一覧表
+1|alarm|警報、目覚まし時計
+2|lazy|怠惰な
+2|spicy|辛い、香辛料のきいた
+2|difficult|難しい
+1|battery|電池
+1|lip|唇
+1|beauty|美しさ
+1|moon|月
+2|necessary|必要な
+0|rescue|救助する
+0|shake|振る、揺れる
+2|foreign|外国の
+1|service|サービス、業務
+1|diet|食事、ダイエット
+0|lose|失う、負ける
+0|land|着陸する
+1|castle|城
+2|private|私的な、個人の
+3|perhaps|おそらく、もしかすると
+4|inside|〜の内側に
+2|royal|王室の
+4|though|〜だけれども
+2|smart|賢い
+1|snake|ヘビ
+1|situation|状況
+1|fear|恐れ
+1|meeting|会議
+1|aisle|通路
+4|everybody|みんな
+1|skin|皮膚
+0|thank|感謝する
+2|noisy|騒がしい
+0|translate|翻訳する
+0|scare|怖がらせる
+1|task|仕事、課題
+0|cancel|取り消す、中止する
+1|bill|請求書、紙幣
+1|wheel|車輪
+0|carry|運ぶ
+1|owl|フクロウ
+1|trip|旅行
+0|reach|着く、届く
+2|salty|塩辛い
+1|fault|(過失の)責任、欠点
+4|ourselves|私たち自身
+1|stone|石
+1|orchestra|オーケストラ
+3|slowly|ゆっくりと
+3|apart|離れて
+2|dirty|汚い
+1|hero|英雄、主人公
+1|quiz|小テスト、クイズ
+1|gentleman|紳士
+0|imagine|想像する
+3|far|遠くに
+1|sore throat|喉の痛み
+0|change|変える、変わる
+1|calendar|カレンダー
+0|suffer|苦しむ
+1|cloth|布
+1|gym|体育館
+1|winner|勝者
+1|script|台本
+0|breathe|呼吸する
+1|bear|クマ
+1|soil|土
+2|various|さまざまな
+1|whale|クジラ
+1|salt|塩
+1|toothbrush|歯ブラシ
+1|bay|湾
+1|bottle|瓶
+1|term|学期、期間
+3|downstairs|下の階へ
+2|unusual|珍しい
+1|boots|ブーツ
+0|chase|追いかける
+2|clear|明らかな、晴れた
+3|always|いつも
+1|adult|大人
+0|tear|引き裂く
+1|mountain|山
+4|somebody|だれか
+1|visitor|訪問者
+3|therefore|したがって
+1|sunlight|日光
+1|myth|神話
+4|herself|彼女自身
+1|surprise|驚き
+1|clerk|店員、事務員
+1|tournament|トーナメント、大会
+2|natural|自然の
+2|successful|成功した
+1|fact|事実
+0|lend|貸す
+2|worried|心配した
+0|separate|分ける、離す
+1|field|野原、畑、分野
+2|wrong|間違った
+1|concert|コンサート
+2|married|結婚している
+0|freeze|凍る
+1|oven|オーブン
+1|condition|状態
+0|cheer|応援する、元気づける
+1|sheet|シーツ、1枚
+1|farm|農場
+1|tourist|観光客
+0|include|含む
+0|request|頼む、要請する
+1|rabbit|ウサギ
+0|survive|生き残る
+1|reservation|予約
+2|weak|弱い
+0|decorate|飾る
+1|middle|真ん中
+1|piece|1つ、一片
+1|church|教会
+3|quite|かなり、まったく
+0|sail|航海する、帆走する
+3|indeed|本当に、実に
+0|review|見直す、復習する
+0|encourage|励ます、勇気づける
+1|cause|原因
+0|open|開ける、開く
+2|unhappy|不幸な
+1|minute|分
+2|crowded|混雑した
+0|guide|案内する
+1|animal|動物
+1|departure|出発
+0|express|表現する
+2|valuable|価値のある
+0|damage|損害を与える
+1|moment|瞬間
+1|position|位置、立場
+2|male|男性の
+1|journalist|ジャーナリスト
+3|suddenly|突然
+1|competition|競争、競技会
+1|part|部分、役割
+0|support|支える、支援する
+2|sudden|突然の
+3|strongly|強く
+1|sale|販売、特売
+2|strange|奇妙な
+1|childhood|子ども時代
+2|real|本当の
+1|opinion|意見
+3|loudly|大声で
+1|respect|尊敬
+1|information|情報
+1|schedule|予定
+1|cereal|シリアル
+0|win|勝つ、獲得する
+1|speech|演説
+2|wonderful|すばらしい
+2|ill|病気の
+1|building|建物
+1|expert|専門家
+1|typhoon|台風
+0|hurry|急ぐ
+3|abroad|外国に、外国で
+1|record|記録
+0|give|与える
+1|twin|双子(の一人)
+1|ladder|はしご
+1|chorus|合唱
+0|depend|頼る、〜しだいである
+3|certainly|確かに、もちろんです
+0|laugh|笑う
+2|free|自由な、無料の
+0|burn|燃える、燃やす
+1|grammar|文法
+1|ceremony|儀式
+1|closet|クローゼット、押し入れ
+1|towel|タオル
+1|trash|ごみ
+2|crazy|夢中の、どうかしている
+1|instrument|楽器、道具
+2|impossible|不可能な
+1|video game|テレビゲーム
+2|famous|有名な
+1|contest|コンテスト
+1|direction|方向、指示
+0|create|創造する、作り出す
+4|might|〜かもしれない
+4|anything|何か、何も
+1|mathematics|数学
+1|effort|努力
+1|feeling|感情
+2|wise|賢明な
+0|stay|滞在する、とどまる
+1|pillow|枕
+0|dream|夢を見る
+3|seldom|めったに〜ない
+2|cheerful|陽気な
+1|rain forest|熱帯雨林
+1|explorer|探検家
+0|fry|油でいためる、揚げる
+4|itself|それ自身
+1|custom|慣習
+0|attack|攻撃する
+4|themselves|彼ら自身
+2|own|自分自身の
+0|try|試みる、試す
+2|sunny|晴れた
+0|grow|成長する、育てる
+3|else|そのほかに
+2|afraid|恐れて
+0|vote|投票する
+1|environment|環境
+1|coal|石炭
+1|runway|滑走路
+1|camel|ラクダ
+1|sheep|羊
+1|lion|ライオン
+4|neither|どちらも〜ない
+0|rent|(お金を払って)借りる
+0|spread|広げる、広がる
+1|zone|地帯、区域
+0|attend|出席する
+3|fluently|流ちょうに
+1|flavor|味、風味
+0|boil|沸かす、ゆでる
+1|majority|大多数
+2|scared|おびえた
+0|arrest|逮捕する
+1|dirt|汚れ、泥
+4|till|〜まで(ずっと)
+1|dish|皿、料理
+1|washing machine|洗濯機
+2|frightened|おびえた
+2|careless|不注意な
+2|polite|礼儀正しい
+0|explain|説明する
+0|perform|上演する、演奏する
+1|valley|谷
+2|positive|前向きな、肯定的な
+1|airport|空港
+1|peace|平和
+4|within|〜以内に
+2|rude|失礼な
+2|fantastic|すばらしい
+1|astronaut|宇宙飛行士
+1|engineer|技術者
+0|welcome|歓迎する
+3|properly|適切に
+0|rise|上がる、昇る
+1|research|研究、調査
+1|writer|作家
+1|palace|宮殿
+1|need|必要
+1|queen|女王
+1|college|大学
+2|disappointed|がっかりした
+0|become|〜になる
+2|disabled|体の不自由な
+1|smile|ほほえみ
+1|crime|犯罪
+3|badly|ひどく、下手に
+1|necklace|ネックレス
+1|electricity|電気
+1|way|方法、道
+1|hospital|病院
+1|shore|岸
+3|seriously|真剣に、深刻に
+0|explore|探検する
+0|stretch|伸ばす
+2|closed|閉まった
+1|war|戦争
+2|square|正方形の
+1|disaster|災害
+0|recycle|再利用する
+0|break|壊す、割る
+1|actor|俳優
+1|ingredient|材料
+1|location|場所、位置
+0|trust|信頼する
+1|grass|草
+1|machine|機械
+1|socks|靴下
+1|sand|砂
+1|education|教育
+4|either A or B|AかBのどちらか
+1|company|会社
+1|advertisement|広告
+1|thief|泥棒
+1|lettuce|レタス
+1|sentence|文
+2|brave|勇敢な
+2|extra|余分の、追加の
+2|daily|毎日の
+0|allow|許す、許可する
+1|dessert|デザート
+1|customer|(店の)客
+0|marry|結婚する
+1|meal|食事
+2|rare|珍しい、まれな
+1|drugstore|ドラッグストア
+1|symbol|象徴
+4|across|〜を横切って
+1|roof|屋根
+1|scarf|マフラー、スカーフ
+0|disappear|見えなくなる、消える
+2|medical|医学の
+0|choose|選ぶ
+1|professor|教授
+1|bandage|包帯
+1|kind|種類
+2|important|重要な
+2|satisfied|満足した
+2|fresh|新鮮な
+4|if|もし〜なら、〜かどうか
+1|sleeve|袖
+4|behind|〜の後ろに
+0|skip|抜かす、サボる
+0|prepare|準備する
+1|society|社会
+2|silly|ばかげた
+0|recommend|勧める、推薦する
+1|market|市場
+0|copy|写す、まねる
+0|influence|影響を与える
+3|maybe|たぶん、もしかすると
+1|physical education|体育
+1|size|大きさ
+1|wife|妻
+0|earn|稼ぐ
+1|brush|ブラシ
+0|pick|選ぶ、摘む
+3|forever|永遠に
+0|last|続く
+2|dangerous|危険な
+1|period|期間、時代
+0|suppose|思う、仮定する
+1|quality|質
+0|care|気にかける
+1|trainer|トレーナー、訓練士
+1|photograph|写真
+2|healthy|健康な
+1|rope|ロープ
+1|pot|つぼ、深なべ
+4|nothing|何も〜ない
+0|excite|興奮させる
+2|serious|真剣な、深刻な
+0|increase|増える、増やす
+3|luckily|運よく
+1|candy|キャンディー
+2|scary|怖い
+1|textbook|教科書
+0|follow|ついて行く、従う
+0|develop|発達させる、開発する
+1|lecture|講義
+1|vacation|休暇
+0|name|名づける
+1|tower|塔
+0|mark|印をつける
+0|replace|取り替える、取って代わる
+1|hometown|故郷の町
+1|hotel|ホテル
+2|plain|質素な、明白な
+1|voice|声
+4|since|〜以来、〜なので
+2|sleepy|眠い
+1|snack|軽食
+1|population|人口
+1|staff|職員、スタッフ
+2|electric|電気の
+1|price|値段
+1|decision|決定
+0|disagree|意見が合わない
+1|engine|エンジン
+4|shall|(Shall Iで)〜しましょうか
+2|western|西の、西洋の
+0|guess|推測する
+0|climb|登る
+1|menu|メニュー
+1|area|地域、区域
+3|nowhere|どこにも〜ない
+1|parent|親
+3|exactly|正確に、そのとおり
+1|arrival|到着
+1|uncle|おじ
+4|near|〜の近くに
+1|husband|夫
+1|mystery|謎、推理小説
+0|return|戻る、返す
+0|promise|約束する
+0|complain|不平を言う
+3|possibly|もしかしたら
+1|neighborhood|近所
+4|another|もう一つの、別の
+2|low|低い
+1|victory|勝利
+0|cost|(費用が)かかる
+3|correctly|正しく
+3|either|(否定文で)〜もまた
+2|wild|野生の
+0|stand|立つ、我慢する
+1|semester|(2学期制の)学期
+1|knife|ナイフ
+4|because|〜だから
+3|straight|まっすぐに
+1|plate|皿
+0|refuse|断る
+1|discussion|話し合い
+1|speed|速さ
+3|hardly|ほとんど〜ない
+1|sweat|汗
+1|order|順序、注文
+1|science|科学
+1|comedy|喜劇
+3|gently|優しく
+1|dialogue|対話
+1|pigeon|ハト
+2|local|地元の
+2|ugly|醜い
+3|below|下に
+2|possible|可能な
+0|sign|署名する
+1|group|集団
+2|recent|最近の
+3|nowadays|近頃は
+1|page|ページ
+1|flood|洪水
+1|job|仕事
+1|carpenter|大工
+0|reply|返事をする
+1|worker|労働者
+1|similarity|類似点
+1|smartphone|スマートフォン
+3|ahead|前方に
+1|cafeteria|カフェテリア、食堂
+2|traditional|伝統的な
+0|spell|つづる
+1|quarter|4分の1、15分
+1|accident|事故
+1|log|丸太
+4|over|〜を越えて、〜の上に
+1|human|人間
+1|shoulder|肩
+1|silver|銀
+1|entrance|入口
+1|fair|博覧会、市
+2|helpful|役に立つ
+4|must|〜しなければならない、〜に違いない
+1|journey|旅行
+1|line|線、列
+1|captain|主将、船長
+1|joke|冗談
+0|weigh|重さがある
+1|illness|病気
+0|greet|あいさつする
+1|forest|森
+1|guard|警備員
+4|past|〜を過ぎて
+1|shark|サメ
+1|jacket|上着
+1|guide|案内人、ガイド
+2|strict|厳しい
+1|finger|指
+0|visit|訪れる
+4|billion|10億
+1|pepper|コショウ
+3|already|すでに
+1|capital|首都
+0|pass|合格する、手渡す、通り過ぎる
+2|modern|現代的な
+1|wheat|小麦
+0|describe|描写する、説明する
+1|department store|デパート
+2|available|利用できる
+1|countryside|田舎
+0|act|行動する、演じる
+0|prefer|〜のほうを好む
+1|handle|取っ手
+1|center|中心、センター
+1|sightseeing|観光
+1|stairs|階段
+0|enter|入る
+1|fever|熱
+4|off|〜から離れて
+1|pain|痛み
+1|sweater|セーター
+0|escape|逃げる
+1|program|番組、プログラム
+2|excited|わくわくした
+1|pace|歩調、速度
+2|full|いっぱいの
+1|question|質問
+1|case|場合、箱
+2|asleep|眠って
+1|love|愛
+1|fireworks|花火
+4|than|〜よりも
+1|potato|ジャガイモ
+1|villager|村人
+0|keep|保つ、続ける
+1|fun|楽しみ
+3|online|オンラインで
+0|remember|覚えている、思い出す
+4|according to|〜によれば
+3|lately|最近
+1|attention|注意
+0|dress|服を着せる、服を着る
+2|wooden|木製の
+2|elementary|初等の
+0|lift|持ち上げる
+0|compare|比較する
+0|hate|ひどく嫌う
+1|deal|取引
+1|final|決勝戦
+2|exciting|わくわくさせる
+1|note|メモ
+1|waiter|ウェイター
+2|sick|病気の
+1|cash|現金
+2|social|社会の
+3|tonight|今夜
+2|outdoor|屋外の
+1|gold|金
+1|harbor|港
+1|character|登場人物、性格
+3|once|一度、かつて
+1|secret|秘密
+1|bottom|底
+1|newspaper|新聞
+0|limit|制限する
+1|frog|カエル
+2|convenient|便利な
+0|swing|揺れる、振る
+3|anywhere|どこかに、どこでも
+2|delicious|とてもおいしい
+1|species|(生物の)種
+1|dentist|歯科医
+1|programmer|プログラマー
+3|politely|丁寧に
+1|lesson|授業、教訓
+1|word|単語
+1|package|小包
+1|skill|技能
+1|choice|選択
+0|leave|去る、置いていく
+0|bother|悩ませる、邪魔をする
+2|huge|巨大な
+1|prison|刑務所
+1|bowl|ボウル、鉢
+1|project|計画、企画
+2|rich|裕福な、豊かな
+1|wildlife|野生生物
+0|blow|(風が)吹く
+2|awake|目が覚めて
+3|often|しばしば
+1|knowledge|知識
+2|kind|親切な
+1|purpose|目的
+1|parrot|オウム
+2|likely|ありそうな
+0|order|注文する、命令する
+1|plan|計画
+1|drawer|引き出し
+1|coin|硬貨
+2|popular|人気のある
+8|Would you like 〜?|〜はいかがですか。
+5|have been to 〜|〜へ行ったことがある
+5|have a cold|風邪をひいている
+5|clean up 〜|〜をきれいに片づける
+8|Take care.|気をつけて、お大事に。
+8|What a shame!|なんて残念な!
+8|Would you mind doing 〜?|〜していただけませんか。
+5|hand in 〜|〜を提出する
+7|for sale|売り物の
+8|Never mind.|気にしないで。
+5|come home|帰宅する
+5|look around 〜|〜を見て回る
+8|Hold on, please.|(電話で)少々お待ちください。
+8|I'd love to.|ぜひそうしたいです。
+7|no longer 〜|もはや〜ない
+7|in fact|実際は
+7|from A to B|AからBまで
+7|on foot|徒歩で
+5|work on 〜|〜に取り組む
+7|on vacation|休暇で
+7|in time|間に合って
+7|after all|結局
+7|a pair of 〜|一組の〜
+5|call back|電話をかけ直す
+5|grow up|成長する
+7|both A and B|AもBも両方
+7|at least|少なくとも
+5|start with 〜|〜から始まる
+5|tell a lie|うそをつく
+6|be sick in bed|病気で寝ている
+6|be popular with 〜|〜に人気がある
+7|on my way to 〜|〜へ行く途中で
+7|on time|時間どおりに
+5|pick up 〜|〜を拾う、車で迎えに行く
+7|over there|あそこに
+7|of course|もちろん
+5|finish doing|〜し終える
+7|less than 〜|〜より少ない
+7|a few 〜|少数の〜
+5|go ahead|先に進む、どうぞ
+6|be full of 〜|〜でいっぱいである
+6|be afraid of 〜|〜を恐れる
+5|eat out|外食する
+5|make a speech|スピーチをする
+8|Sounds good.|いいですね。
+5|hurry up|急ぐ
+5|give 〜 a ride|〜を車に乗せてあげる
+6|be impressed with 〜|〜に感動する
+6|be fond of 〜|〜が好きである
+5|get to 〜|〜に着く
+7|hundreds of 〜|何百もの〜
+7|by accident|偶然に
+5|have trouble doing|〜するのに苦労する
+5|agree with 〜|〜に同意する
+7|even if 〜|たとえ〜でも
+5|fall asleep|眠り込む
+7|one day|ある日、いつか
+7|because of 〜|〜のために(原因)
+5|turn down 〜|(音量など)を下げる、断る
+8|That's a good idea.|それはいい考えですね。
+5|fall down|転ぶ、倒れる
+5|succeed in 〜|〜に成功する
+7|right now|ちょうど今、今すぐ
+7|every other day|1日おきに
+6|be familiar with 〜|〜をよく知っている
+5|get over 〜|〜を乗り越える、(病気)から回復する
+5|take a message|伝言を受ける
+7|at first|最初は
+8|Certainly.|かしこまりました。
+5|pass away|亡くなる
+5|get ready for 〜|〜の準備をする
+5|change trains|電車を乗り換える
+5|help 〜 with ...|〜の…を手伝う
+6|be similar to 〜|〜に似ている
+7|right away|すぐに
+6|be able to do|〜することができる
+7|by mistake|間違って
+5|run out of 〜|〜を使い果たす
+8|Could you 〜?|〜していただけますか。
+5|get married|結婚する
+5|make friends with 〜|〜と友達になる
+6|be ready to do|〜する用意ができている
+8|Help yourself.|ご自由にお取りください。
+5|introduce A to B|AをBに紹介する
+5|make a noise|騒ぐ、音を立てる
+7|at the end of 〜|〜の終わりに
+7|for now|今のところ
+5|get up|起きる
+7|far away|遠くに
+6|be tired from 〜|〜で疲れている
+8|Not really.|それほどでもありません。
+7|a number of 〜|いくつかの〜、多数の〜
+8|I'd like to 〜.|〜したいのですが。
+5|shake hands with 〜|〜と握手する
+5|turn in 〜|〜を提出する
+7|again and again|何度も
+5|decide to do|〜することに決める
+6|be made from 〜|(原料)から作られる
+7|too 〜 to do|〜すぎて…できない
+5|get rid of 〜|〜を取り除く
+5|get together|集まる
+5|take place|行われる、起こる
+5|sell out|売り切れる
+7|in the past|過去に
+8|Congratulations!|おめでとう!
+6|be known to 〜|〜に知られている
+8|I see.|なるほど。
+6|be busy doing|〜するのに忙しい
+5|give a speech|スピーチをする
+7|once a week|週に1度
+6|be sure to do|必ず〜する
+5|make a reservation|予約をする
+6|be proud of 〜|〜を誇りに思う
+8|You're welcome.|どういたしまして。
+5|move to 〜|〜に引っ越す
+8|I'm afraid not.|残念ながらそうではありません。
+7|up to 〜|〜まで、〜しだいで
+5|smile at 〜|〜にほほえみかける
+5|make sure|確かめる
+7|not A but B|AではなくB
+5|set up 〜|〜を設立する、設置する
+5|laugh at 〜|〜を笑う
+5|say hello to 〜|〜によろしく伝える
+7|by chance|偶然に
+7|not 〜 at all|まったく〜ない
+8|You have the wrong number.|(電話で)番号をお間違えです。
+5|get out of 〜|〜から出る
+5|bring up 〜|〜を育てる
+8|What's the matter?|どうしましたか。
+5|run after 〜|〜を追いかける
+7|all the way|ずっと、はるばる
+6|be supposed to do|〜することになっている
+7|as well|〜もまた
+5|look into 〜|〜を調べる、のぞき込む
+7|such as 〜|たとえば〜のような
+5|work out|運動する、うまくいく
+8|Would you like to 〜?|〜したいですか、〜しませんか。
+8|What's wrong?|どうしたのですか。
+8|Here you are.|はい、どうぞ。
+5|make a mistake|間違える
+5|result in 〜|〜という結果になる
+8|May I help you?|いらっしゃいませ、ご用件を伺います。
+8|Same to you.|あなたもね。
+8|Take your time.|ごゆっくりどうぞ。
+5|come true|実現する
+5|leave for 〜|〜に向けて出発する
+8|My pleasure.|どういたしまして。
+6|be known as 〜|〜として知られている
+5|stay up late|夜更かしする
+7|as soon as 〜|〜するとすぐに
+5|name A after B|BにちなんでAに名づける
+5|apply for 〜|〜に申し込む
+5|belong to 〜|〜に所属する
+5|see 〜 off|〜を見送る
+5|stand up|立ち上がる
+5|take part in 〜|〜に参加する
+7|some day|いつか
+5|hope to do|〜することを望む
+5|come from 〜|〜の出身である
+8|Why don't you 〜?|〜してはどうですか。
+8|No problem.|問題ありません、どういたしまして。
+7|as well as 〜|〜と同様に
+6|be in trouble|困っている
+5|think about 〜|〜について考える
+7|so far|これまでのところ
+7|at last|ついに
+8|Shall we 〜?|(一緒に)〜しましょうか。
+6|be famous for 〜|〜で有名である
+5|get lost|道に迷う
+5|dress up|着飾る
+5|break down|故障する
+6|be filled with 〜|〜でいっぱいである
+5|hold on|電話を切らずに待つ
+8|Speaking.|(電話で)私です。
+5|make money|お金を稼ぐ
+8|What do you think of 〜?|〜をどう思いますか。
+5|ask for 〜|〜を求める
+5|make a decision|決心する
+5|put on 〜|〜を身につける
+5|wait for 〜|〜を待つ
+6|be careful of 〜|〜に気をつける
+7|at the age of 〜|〜歳のときに
+7|even though 〜|〜にもかかわらず
+5|turn off 〜|(電気・テレビなど)を消す
+5|look forward to doing|〜するのを楽しみに待つ
+5|show A around B|AにBを案内する
+5|put away 〜|〜を片づける
+7|far from 〜|〜から遠い
+6|be on a diet|ダイエット中である
+5|find out 〜|〜を知る、見つけ出す
+6|be interested in 〜|〜に興味がある
+7|over and over|何度も繰り返して
+5|fill out 〜|〜に記入する
+5|go abroad|外国へ行く
+5|take care of 〜|〜の世話をする
+7|in the middle of 〜|〜の真ん中に、最中に
+5|come up with 〜|〜を思いつく
+7|in other words|言い換えれば
+5|try on 〜|〜を試着する
+8|Why not?|もちろん、いいですよ。/なぜだめなの?
+6|be tired of 〜|〜に飽きている
+5|stand for 〜|〜を表す
+8|No, thank you.|いいえ、結構です。
+5|take a look at 〜|〜を見る
+6|be born|生まれる
+5|go out|外出する
+5|try to do|〜しようとする
+5|take off|離陸する
+5|turn on 〜|(電気・テレビなど)をつける
+7|for myself|自分のために、独力で
+5|cheer up 〜|〜を元気づける
+8|I'm proud of you.|あなたを誇りに思います。
+7|on business|仕事で
+7|for a long time|長い間
+5|depend on 〜|〜に頼る、〜しだいである
+5|calm down|落ち着く
+7|thousands of 〜|何千もの〜
+7|a variety of 〜|さまざまな〜
+7|by myself|一人で、独力で
+5|stop by 〜|〜に立ち寄る
+7|day after day|来る日も来る日も
+5|get away from 〜|〜から逃れる
+7|on my own|一人で、自力で
+5|translate A into B|AをBに翻訳する
+5|go wrong|うまくいかない
+7|in the end|最後には、結局
+5|go on a trip|旅行に出かける
+7|in time for 〜|〜に間に合って
+5|keep in touch with 〜|〜と連絡を取り合う
+6|be about to do|まさに〜しようとしている
+5|make up 〜|〜を作り上げる
+7|more and more 〜|ますます多くの〜
+7|in public|人前で
+7|so 〜 that ...|とても〜なので…
+5|write down 〜|〜を書き留める
+8|Guess what!|ねえ、聞いて。
+5|carry out 〜|〜を実行する
+8|I'm just looking.|見ているだけです。
+5|go back to 〜|〜に戻る
+6|be close to 〜|〜に近い
+5|stay home|家にいる
+6|be late for 〜|〜に遅れる
+7|all over the world|世界中で
+5|point at 〜|〜を指さす
+7|all the time|いつも、ずっと
+8|Not at all.|まったくかまいません、どういたしまして。
+6|be over|終わっている
+5|see a doctor|医者に診てもらう
+5|stop doing|〜するのをやめる
+7|the day after tomorrow|あさって
+8|Why don't we 〜?|(一緒に)〜しませんか。
+5|wake up|目が覚める
+5|take a seat|座る
+7|once upon a time|昔々
+5|turn up 〜|(音量など)を上げる
+7|not always 〜|いつも〜とは限らない
+7|in front of 〜|〜の前に
+6|be kind to 〜|〜に親切である
+5|have a fight|けんかをする
+7|for a while|しばらくの間
+7|〜 years old|〜歳
+7|a little|少し
+7|at the same time|同時に
+5|thank 〜 for ...|…のことで〜に感謝する
+5|take a trip|旅行をする
+7|in the future|将来は
+7|instead of 〜|〜の代わりに
+7|as usual|いつものように
+5|fall in love with 〜|〜に恋をする
+5|fill in 〜|〜に記入する
+6|be made of 〜|(材料)でできている
+8|Just a moment.|少々お待ちください。
+8|I'm not sure.|よくわかりません。
+5|slow down|速度を落とす
+5|get along with 〜|〜と仲よくやる
+7|from now on|これからは
+5|dream of 〜|〜を夢見る
+5|get back|戻る
+7|one of the 〜|〜のうちの1つ
+7|in return for 〜|〜のお返しに
+7|〜 enough to do|…するのに十分〜
+5|take out 〜|〜を取り出す
+7|at once|すぐに、同時に
+5|prepare for 〜|〜の準備をする
+5|get better|よくなる
+5|sound like 〜|〜のように聞こえる
+7|a kind of 〜|一種の〜
+7|in my opinion|私の意見では
+5|graduate from 〜|〜を卒業する
+7|as 〜 as possible|できるだけ〜
+7|after a while|しばらくして
+5|leave a message|伝言を残す
+5|worry about 〜|〜について心配する
+5|remind A of B|AにBを思い出させる
+5|lose weight|体重が減る
+5|go through 〜|〜を通り抜ける、経験する
+8|Me, neither.|私もそうではありません。
+7|in a hurry|急いで
+7|on the phone|電話で
+8|How come?|どうして?
+5|share A with B|AをBと分け合う
+5|put off 〜|〜を延期する
+5|hang up|電話を切る
+5|take after 〜|〜に似ている
+5|enjoy doing|〜して楽しむ
+5|go away|立ち去る
+7|for fun|楽しみで
+5|keep a diary|日記をつける
+8|How do you like 〜?|〜はいかがですか、気に入りましたか。
+5|prevent 〜 from doing|〜が…するのを防ぐ
+5|catch a cold|風邪をひく
+7|next to 〜|〜の隣に
+5|remember to do|忘れずに〜する
+7|not only A but also B|AだけでなくBも
+6|be surprised at 〜|〜に驚く
+7|for example|たとえば
+5|catch up with 〜|〜に追いつく
+5|cut down 〜|〜を切り倒す、減らす
+5|care about 〜|〜を気にかける
+5|look like 〜|〜のように見える、〜に似ている
+6|be against 〜|〜に反対である
+7|side by side|並んで
+8|How about 〜?|〜はどうですか。
+7|on the other hand|他方では
+7|all day long|一日中
+5|come back|戻ってくる
+5|look up 〜|(辞書などで)〜を調べる
+7|for the first time|初めて
+6|be ready for 〜|〜の準備ができている
+5|do well|うまくいく、成績がよい
+7|one after another|次々に
+7|more than 〜|〜より多い
+5|bring back 〜|〜を返す、持ち帰る
+8|Do you mind if I 〜?|〜してもかまいませんか。
+5|throw away 〜|〜を捨てる
+5|hear from 〜|〜から便りがある
+5|get home|家に着く
+7|either way|どちらにしても
+6|be different from 〜|〜と違う
+6|be poor at 〜|〜が苦手である
+5|get used to 〜|〜に慣れる
+5|spend 〜 doing|…して〜(時間)を過ごす
+5|learn to do|〜できるようになる
+6|be angry with 〜|〜に怒っている
+5|take a walk|散歩する
+7|in addition|その上
+5|feel like doing|〜したい気がする
+5|look for 〜|〜を探す
+5|speak to 〜|〜に話しかける
+5|pay for 〜|〜の代金を払う
+5|have a good time|楽しい時を過ごす
+5|work for 〜|〜に勤める
+5|think of 〜|〜を思いつく、〜のことを考える
+6|be worried about 〜|〜を心配している
+5|hear about 〜|〜について聞く
+5|remember doing|〜したことを覚えている
+5|get in trouble|困ったことになる
+8|That's too bad.|それはお気の毒に。
+8|Make yourself at home.|どうぞ楽にしてください。
+7|a piece of 〜|1つの〜、一切れの〜
+6|be good at 〜|〜が得意である
+5|get on 〜|(乗り物)に乗る
+5|give up|あきらめる
+7|for free|無料で
+6|be satisfied with 〜|〜に満足している
+7|by the way|ところで
+7|the other day|先日
+7|a couple of 〜|2つの〜、2、3の〜
+7|first of all|まず第一に
+8|Long time no see.|久しぶりですね。
+7|the day before yesterday|おととい
+7|on sale|販売中で、特売で
+5|put out 〜|(火など)を消す
+8|I hope so.|そうだといいですね。
+8|It depends.|場合によります。
+7|not as 〜 as ...|…ほど〜ではない
+6|be absent from 〜|〜を欠席する
+5|have a chance to do|〜する機会がある
+5|arrive at 〜|〜に到着する
+6|be covered with 〜|〜で覆われている
+5|line up|列に並ぶ
+5|look after 〜|〜の世話をする
+5|take a break|休憩する
+6|be sold out|売り切れている
+5|keep doing|〜し続ける
+5|talk to 〜|〜と話す
+5|get off 〜|(乗り物)から降りる
+5|run away|逃げる
+7|these days|最近
+5|tell A from B|AとBを見分ける
+7|in order to do|〜するために
+8|Good luck.|幸運を祈ります。
+5|take off 〜|〜を脱ぐ
+5|die of 〜|〜で死ぬ
+5|communicate with 〜|〜と意思を伝え合う
+5|write back to 〜|〜に返事を書く
+</script>
+<script type="text/plain" id="data-p2">
+3|fairly|かなり、公平に
+1|authority|権威、当局
+3|altogether|全部で、完全に
+2|naughty|いたずらな
+1|protein|タンパク質
+4|however|どんなに〜でも
+1|employee|従業員
+1|security|安全、警備
+1|warehouse|倉庫
+2|intermediate|中級の
+2|efficient|効率的な
+1|contrast|対照
+0|construct|建設する
+1|obstacle|障害(物)
+1|institution|機関、施設
+2|uncomfortable|心地よくない
+2|enjoyable|楽しい
+2|innovative|革新的な
+1|clothing|衣類
+1|section|部門、区域
+1|gardener|庭師
+1|eruption|噴火
+1|labor|労働
+0|confuse|混乱させる
+4|considering|〜を考慮すると
+0|amuse|楽しませる
+1|fat|脂肪
+1|password|パスワード
+1|cemetery|墓地
+1|consumer|消費者
+1|critic|批評家
+2|secret|秘密の
+1|committee|委員会
+1|enemy|敵
+1|weakness|弱さ、弱点
+1|stuff|もの
+1|priority|優先事項
+2|pregnant|妊娠した
+4|unlike|〜と違って
+0|conclude|結論を下す
+1|attraction|魅力、呼び物
+1|masterpiece|傑作
+1|squirrel|リス
+2|temporary|一時的な
+0|rest|休む
+1|exchange|交換
+2|mental|精神の
+1|natural resources|天然資源
+1|buyer|買い手
+2|handy|便利な
+0|apologize|謝る
+2|passive|受動的な
+0|defend|守る、弁護する
+1|arrangement|手配、配置
+2|skilled|熟練した
+0|upload|アップロードする
+2|intelligent|知能の高い
+0|wander|歩き回る
+0|shock|衝撃を与える
+1|baggage|(旅行の)荷物
+1|cancer|がん
+3|merely|単に
+0|risk|危険を冒す
+1|mop|モップ
+2|talented|才能のある
+0|restrict|制限する
+2|typical|典型的な
+1|instructor|指導員
+1|pronunciation|発音
+0|specialize|専門とする
+1|representative|代表者
+0|install|設置する、インストールする
+1|response|反応、返答
+1|preparation|準備
+0|stimulate|刺激する
+1|fortune|運、財産
+1|enthusiasm|熱意
+2|commercial|商業の
+1|text|文章、本文
+2|constant|絶え間ない
+1|observation|観察
+1|greenhouse|温室
+2|apparent|明らかな
+1|profession|専門職
+2|extinct|絶滅した
+3|weekly|毎週
+0|seal|封をする
+2|romantic|ロマンチックな
+0|preserve|保存する、保護する
+3|previously|以前に
+1|institute|研究所
+1|material|材料、教材
+0|postpone|延期する
+3|individually|個々に
+1|shuttle bus|シャトルバス
+3|narrowly|かろうじて
+1|shadow|影
+1|heat|熱、暑さ
+0|admit|認める
+1|sleep|睡眠
+1|salary|給料
+1|beast|獣
+3|evenly|均等に
+0|concern|関係する、心配させる
+1|learner|学習者
+1|progress|進歩
+1|disappointment|失望
+3|extremely|極めて
+1|portion|1人前、部分
+1|basement|地下室
+1|flashlight|懐中電灯
+1|minimum|最小限
+0|reflect|反射する、反映する
+2|universal|普遍的な
+0|quote|引用する
+2|steady|着実な、安定した
+0|film|撮影する
+0|harvest|収穫する
+1|rug|敷物
+1|flu|インフルエンザ
+1|track|線路、小道、跡
+2|chilly|肌寒い
+1|bacteria|細菌
+0|overtake|追い越す
+1|reaction|反応
+2|tropical|熱帯の
+3|reasonably|適度に、合理的に
+0|operate|操作する、手術する
+0|spoil|台無しにする、甘やかす
+1|architecture|建築
+1|loss|損失
+1|era|時代
+1|presence|存在、出席
+3|deliberately|故意に
+1|duty|義務、職務
+0|step|歩を進める
+1|revolution|革命
+3|publicly|公に
+1|rescue|救助
+1|portrait|肖像画
+1|infant|幼児
+1|landscape|景色
+1|paragraph|段落
+1|strategy|戦略
+1|guideline|指針
+1|fountain|噴水
+2|guilty|有罪の、罪悪感のある
+0|drag|引きずる
+1|tension|緊張
+1|lemonade|レモネード
+0|suit|似合う、合う
+0|soak|浸す
+0|bend|曲げる、曲がる
+1|poverty|貧困
+1|salesclerk|店員
+0|settle|落ち着く、解決する
+1|lobby|ロビー
+1|Internet|インターネット
+1|grain|穀物
+1|wave|波
+1|ecosystem|生態系
+2|damaged|損傷した
+1|necessity|必要性、必需品
+0|pitch|投げる
+0|clap|拍手する
+0|maintain|維持する
+1|imagination|想像力
+1|instance|例
+0|invest|投資する
+2|worse|より悪い
+1|support|支え、支援
+1|brick|れんが
+2|civil|市民の
+1|salmon|サケ
+0|attempt|試みる
+2|odd|奇妙な、奇数の
+2|minimum|最小の
+2|rural|田舎の
+1|alphabet|アルファベット
+0|determine|決定する
+2|handmade|手作りの
+1|comet|彗星
+1|certificate|証明書
+1|review|批評、復習
+2|dramatic|劇的な
+1|gallery|画廊
+1|fist|拳
+2|imaginary|想像上の
+1|medical care|医療
+1|colleague|同僚
+1|handout|配布資料
+0|cope|うまく対処する
+1|honor|名誉
+1|wetland|湿地
+1|access|接近、利用の権利
+0|chew|かむ、かみ砕く
+0|master|習得する
+2|intense|激しい
+0|lower|下げる
+1|staircase|階段
+3|obviously|明らかに
+2|unable|〜できない
+1|landslide|地滑り
+2|conventional|従来の
+1|wrist|手首
+1|adventure|冒険
+2|neutral|中立の
+1|state|状態、州
+0|camp|キャンプをする
+1|accommodation|宿泊施設
+1|publication|出版(物)
+0|retire|引退する、退職する
+0|refer|言及する、参照する
+2|humorous|ユーモアのある
+1|windmill|風車
+0|consult|相談する、調べる
+1|investment|投資
+1|vegetarian|菜食主義者
+1|headline|見出し
+1|salesperson|販売員
+0|abandon|捨てる、見捨てる
+2|standard|標準の
+3|commonly|一般に
+1|accuracy|正確さ
+0|relate|関係づける
+2|tragic|悲劇的な
+0|award|(賞を)与える
+1|appearance|外見、出現
+0|strike|打つ、襲う
+1|assignment|宿題、課題
+1|eggplant|ナス
+2|outgoing|社交的な
+1|supporter|支持者
+0|recognize|見分ける、認識する
+0|imitate|まねる
+2|firm|堅い、断固とした
+1|creator|創作者
+0|balance|釣り合いを取る
+2|vital|極めて重要な
+2|numerous|多数の
+2|harmful|有害な
+2|religious|宗教の
+1|resort|行楽地
+1|jar|(広口の)瓶
+3|furthermore|その上
+1|tip|チップ、こつ
+0|forbid|禁じる
+1|herb|ハーブ、薬草
+1|index|索引
+0|supply|供給する
+2|excessive|過度の
+1|broom|ほうき
+0|relieve|和らげる
+4|versus|〜対…
+0|list|一覧にする
+1|landlord|家主
+1|chart|図表
+0|bump|ぶつかる
+4|whereas|〜である一方で
+2|practical|実用的な
+2|worst|最も悪い
+0|form|形作る、結成する
+3|differently|違ったふうに
+1|mailbox|郵便受け、ポスト
+2|mature|成熟した
+0|puzzle|困惑させる
+1|cooperation|協力
+2|ambitious|大望のある
+1|voyage|航海
+2|upper|上の
+1|grocery store|食料品店
+0|transform|変形させる、一変させる
+1|household|家庭、世帯
+3|thoroughly|徹底的に
+2|vegetarian|菜食の
+3|directly|直接に
+1|honesty|正直さ
+1|chat|おしゃべり
+3|constantly|絶えず
+2|sensible|分別のある
+1|caution|用心
+0|donate|寄付する
+1|mine|鉱山
+1|fossil|化石
+0|burst|破裂する
+0|aim|目指す、狙う
+1|delivery|配達
+1|historian|歴史家
+1|housing|住宅
+1|moisture|水分
+1|extinction|絶滅
+2|minor|小さな、重要でない
+1|concept|概念
+1|district|地区
+1|eagle|ワシ
+1|cage|おり、鳥かご
+0|convert|変える、変換する
+1|lane|車線、小道
+1|psychologist|心理学者
+3|formerly|以前は
+3|somewhat|いくぶん
+0|owe|借りがある
+1|reference|参照、参考文献
+0|summarize|要約する
+3|nevertheless|それにもかかわらず
+1|shell|貝殻
+1|scent|香り
+0|interrupt|中断させる、口をはさむ
+1|chimpanzee|チンパンジー
+1|storage|保管、収納
+2|historic|歴史上重要な
+2|organic|有機栽培の
+1|cushion|クッション
+0|refund|払い戻す
+0|establish|設立する
+3|permanently|永久に
+1|session|集まり、期間
+0|trap|わなで捕らえる
+2|diligent|勤勉な
+0|bow|おじぎをする
+1|breeze|そよ風
+1|interest|興味、利子
+0|differ|異なる
+1|workbook|問題集
+1|height|高さ
+2|basic|基本的な
+0|overcome|克服する
+1|requirement|必要条件
+1|balance|均衡、残高
+1|fund|基金、資金
+3|overnight|一晩中、一夜のうちに
+1|promotion|昇進、促進
+0|unite|団結する、結合する
+1|sum|合計、金額
+2|dull|退屈な、鈍い
+2|fancy|凝った、高級な
+0|crack|ひびを入れる、割る
+0|desire|強く望む
+1|exchange student|交換留学生
+1|laptop|ノートパソコン
+1|vending machine|自動販売機
+3|entirely|完全に
+1|motivation|やる気、動機
+0|rate|評価する
+1|phenomenon|現象
+0|respond|応答する
+0|challenge|挑戦する、異議を唱える
+2|thankful|感謝して
+3|officially|公式に
+2|cruel|残酷な
+1|treasure|宝物
+2|effective|効果的な
+1|detour|迂回路
+2|fascinating|魅惑的な
+1|behavior|行動、振る舞い
+0|rely|頼る
+0|permit|許可する
+1|fuel|燃料
+1|chairperson|議長
+0|post|投稿する、掲示する、投函する
+2|pure|純粋な
+2|academic|学問の
+1|appliance|電化製品
+0|volunteer|自発的に申し出る
+1|charity|慈善(事業)
+1|dormitory|寮
+2|punctual|時間を守る
+1|vehicle|乗り物、車両
+3|honestly|正直に
+2|logical|論理的な
+1|protest|抗議
+1|exhibit|展示品
+1|achievement|業績、達成
+1|cigarette|紙巻きたばこ
+3|virtually|事実上
+0|experience|経験する
+1|allergy|アレルギー
+2|realistic|現実的な
+1|workshop|研修会、作業場
+0|import|輸入する
+2|leading|主要な、一流の
+1|predator|捕食動物
+3|necessarily|必ず、必然的に
+1|swamp|沼地
+1|immigrant|(外国からの)移民
+3|increasingly|ますます
+2|greedy|欲張りな
+1|pastry|焼き菓子
+2|annual|年1回の、毎年の
+1|refund|払い戻し
+3|terribly|ひどく
+1|debate|討論
+0|pretend|ふりをする
+1|comparison|比較
+1|notice|掲示、通知
+2|extraordinary|並外れた
+1|drug|薬、薬物
+3|personally|個人的には
+1|mixture|混合物
+2|old-fashioned|時代遅れの
+1|employment|雇用
+0|argue|言い争う、主張する
+1|bulb|電球、球根
+0|obey|従う
+2|brief|短い、簡潔な
+0|trace|跡をたどる
+0|calculate|計算する
+3|totally|まったく、完全に
+1|factor|要因
+0|capture|捕らえる
+1|backyard|裏庭
+2|thoughtful|思いやりのある
+1|detergent|洗剤
+0|guarantee|保証する
+2|mad|怒った、夢中の
+2|fatal|致命的な
+0|exist|存在する
+1|category|部門、種類
+1|label|ラベル
+2|frequent|頻繁な
+0|scratch|ひっかく
+1|expedition|遠征、探検
+2|critical|重大な、批判的な
+2|outstanding|傑出した
+1|attitude|態度
+2|mild|穏やかな、温和な
+0|transport|輸送する
+1|gravity|重力
+2|reasonable|合理的な、手頃な
+1|occupation|職業
+1|concentration|集中(力)
+2|competitive|競争の激しい
+1|bomb|爆弾
+1|flag|旗
+0|narrow|狭める
+1|accountant|会計士
+1|wisdom|知恵
+1|career|経歴、職業
+1|influence|影響
+2|incredible|信じられない
+1|match|試合、マッチ
+1|evolution|進化
+3|brightly|明るく
+1|fame|名声
+1|relationship|(人と人との)関係
+1|pressure|圧力
+0|knit|編む
+2|severe|厳しい、深刻な
+1|glacier|氷河
+0|cheat|だます、カンニングをする
+0|stir|かき混ぜる
+2|disappointing|期待外れの
+1|rent|家賃
+1|pavement|舗装(道路)
+0|pause|小休止する
+0|detect|見つける、検出する
+2|bilingual|2か国語を話す
+1|skull|頭蓋骨
+4|upon|〜の上に(onの堅い言い方)
+0|oppose|反対する
+1|firm|会社
+1|nuclear power|原子力
+2|overweight|太りすぎの
+1|measure|対策、寸法
+4|including|〜を含めて
+1|souvenir|土産
+1|freshman|1年生、新入生
+0|distinguish|区別する
+0|warm|温める
+1|target|目標、的
+1|fog|霧
+1|incident|出来事、事件
+1|tile|タイル
+1|fine|罰金
+2|essential|不可欠な
+3|unexpectedly|思いがけなく
+3|worldwide|世界中で
+0|track|追跡する
+1|railroad|鉄道
+3|wisely|賢明に
+2|familiar|よく知っている、見慣れた
+0|expose|さらす
+1|failure|失敗
+1|eyebrow|眉
+1|regret|後悔
+1|donation|寄付
+2|unfair|不公平な
+1|economy|経済
+0|disappoint|がっかりさせる
+2|following|次の
+0|shorten|短くする
+3|silently|黙って
+0|expand|拡大する
+1|composition|作文、作曲、構成
+1|impression|印象
+3|effectively|効果的に
+1|willingness|意欲
+1|welfare|福祉
+1|chemical|化学物質
+1|possibility|可能性
+0|cycle|自転車に乗る
+1|theme|主題
+1|favor|親切な行為、好意
+3|consequently|その結果
+1|sponsor|後援者
+3|absolutely|絶対に、まったく
+0|estimate|見積もる
+1|mechanic|機械工、整備士
+1|solid|固体
+1|independence|独立
+0|refresh|気分をさわやかにする
+0|sneeze|くしゃみをする
+1|founder|創設者
+2|exhausted|疲れ切った
+2|overnight|一晩の
+0|brush|ブラシをかける、磨く
+1|width|幅
+0|admire|感心する、称賛する
+1|descendant|子孫
+2|multiple|多数の、複数の
+0|enlarge|拡大する
+0|prohibit|禁止する
+1|symptom|症状
+1|merchant|商人
+1|export|輸出(品)
+1|surgeon|外科医
+2|massive|巨大な
+0|participate|参加する
+1|inspection|検査
+2|formal|正式の
+0|purchase|購入する
+1|lizard|トカゲ
+2|alternative|代わりの
+1|rescuer|救助者
+0|delete|削除する
+1|chin|顎
+1|motion|動き
+1|forehead|額
+2|classic|古典の、代表的な
+1|handwriting|手書き、筆跡
+1|chapter|章
+0|sweep|掃く
+2|enormous|巨大な
+2|hidden|隠された
+0|instruct|指示する、教える
+1|pottery|陶器
+1|atmosphere|大気、雰囲気
+3|voluntarily|自発的に
+2|educational|教育的な
+1|patience|忍耐
+1|employer|雇用主
+2|tough|丈夫な、難しい
+1|driver|運転手
+0|update|更新する、最新にする
+0|deserve|〜に値する
+2|casual|普段着の、気軽な
+0|engage|従事させる、引きつける
+1|invitation|招待(状)
+2|confusing|紛らわしい
+1|beginner|初心者
+1|chemist|化学者
+1|surgery|手術
+1|coworker|同僚
+1|penalty|罰、罰金
+2|primary|主要な、初等の
+1|stress|ストレス
+1|mammal|哺乳類
+4|opposite|〜の向かい側に
+2|neat|きちんとした
+3|essentially|本質的に
+0|appeal|訴える、気に入られる
+1|spectator|観客
+1|application|申し込み、アプリ
+1|anxiety|不安
+0|declare|宣言する
+2|fundamental|基本的な
+1|convenience|便利さ
+2|household|家庭の
+1|media|マスメディア
+1|boss|上司
+2|economical|経済的な、安上がりの
+1|drought|干ばつ
+1|copy|写し、(本の)1部
+0|motivate|やる気にさせる
+1|budget|予算
+0|flash|ぴかっと光る
+2|raw|生の
+0|propose|提案する、結婚を申し込む
+1|passerby|通行人
+0|disturb|邪魔をする
+0|absorb|吸収する
+3|barely|かろうじて
+0|account|説明する、占める
+0|exhibit|展示する
+3|regularly|定期的に
+2|rough|粗い、大まかな
+0|feature|特集する、呼び物にする
+0|grant|与える、認める
+1|agency|代理店
+0|sweat|汗をかく
+1|payment|支払い
+0|cooperate|協力する
+1|destruction|破壊
+1|selection|選択、品ぞろえ
+2|promising|前途有望な
+1|passage|(文章の)一節、通路
+1|relief|安心、軽減
+1|legend|伝説
+0|annoy|いらいらさせる
+1|biography|伝記
+1|editor|編集者
+1|candidate|候補者
+1|civilization|文明
+2|steep|急勾配の
+1|length|長さ
+1|rank|地位、順位
+0|pursue|追求する
+0|memorize|暗記する
+1|passageway|通路
+1|wage|賃金
+3|literally|文字どおり
+1|aim|目的
+1|retirement|引退、退職
+0|hesitate|ためらう
+1|insurance|保険
+0|suspect|疑う、怪しいと思う
+1|passion|情熱
+2|solid|固体の、頑丈な
+0|quit|やめる
+1|ambulance|救急車
+1|weed|雑草
+1|gene|遺伝子
+1|subway|地下鉄
+1|colony|植民地
+1|client|依頼人、顧客
+1|vacuum cleaner|掃除機
+2|inner|内側の
+1|seminar|ゼミ、講習会
+1|front desk|フロント、受付
+2|electrical|電気に関する
+1|mayor|市長
+1|equality|平等
+0|load|積む
+1|harvest|収穫
+1|distance learning|通信教育
+1|industry|産業
+0|board|(乗り物に)乗り込む
+1|moss|コケ
+1|skeleton|骨格
+2|bare|裸の
+1|robbery|強盗
+0|attach|取り付ける、添付する
+1|protection|保護
+1|recycling|再利用
+0|adapt|適応させる、適応する
+1|resource|資源
+4|whichever|〜するどちらでも
+1|development|発達、開発
+1|function|機能
+1|brand|銘柄
+1|threat|脅威、脅し
+3|occasionally|ときどき
+1|conclusion|結論
+1|tsunami|津波
+2|confident|自信のある
+2|previous|前の
+1|nutrition|栄養
+1|microscope|顕微鏡
+1|fertilizer|肥料
+1|publisher|出版社
+2|inconvenient|不便な
+0|locate|場所を見つける、置く
+0|convince|納得させる、確信させる
+1|depth|深さ
+4|following|〜の後に
+1|immigration|入国審査、移民
+3|ultimately|最終的に
+1|volume|音量、量
+1|composer|作曲家
+3|roughly|おおよそ
+1|driveway|私道、車道
+0|direct|指揮する、向ける
+1|dealer|販売業者
+3|relatively|比較的
+1|deposit|預金、手付金
+2|skillful|腕のよい
+2|latest|最新の
+1|minority|少数派
+1|desire|願望
+1|shame|恥、残念なこと
+1|cost|費用
+2|dependent|頼って
+0|accompany|同行する
+1|spice|香辛料
+2|actual|実際の
+0|depart|出発する
+0|elect|選挙で選ぶ
+3|backward|後ろへ
+0|insist|主張する
+0|label|ラベルを貼る
+1|alternative|代わりとなるもの
+1|booklet|小冊子
+1|table of contents|目次
+2|unpleasant|不快な
+1|mattress|マットレス
+1|rural area|田舎
+1|difficulty|困難
+3|efficiently|効率的に
+2|transparent|透明な
+2|complete|完全な
+0|rank|順位を占める
+1|guidebook|ガイドブック
+1|theory|理論
+1|fabric|布地
+0|release|解放する、公開する
+1|faucet|蛇口
+2|fake|偽の
+1|seal|アザラシ
+0|impress|感動させる
+1|limit|限界、制限
+1|claim|主張
+1|viewer|視聴者
+1|justice|正義
+1|solar system|太陽系
+1|playground|遊び場、運動場
+3|locally|地元で
+1|hunger|空腹、飢え
+1|academy|学院、専門学校
+0|delay|遅らせる
+2|vast|広大な
+1|contract|契約
+1|expense|費用
+2|favorable|好意的な、有利な
+1|theft|盗み
+0|explode|爆発する
+2|talkative|おしゃべりな
+1|evidence|証拠
+2|weekly|毎週の
+1|diagram|図、図表
+3|normally|普通は
+2|grown-up|成人した
+1|pattern|型、模様
+1|creativity|創造性
+0|edit|編集する
+1|detail|細部、詳細
+0|renew|更新する
+1|structure|構造、建造物
+1|motorcycle|オートバイ
+1|host|主催者、主人
+3|deeply|深く
+0|obtain|手に入れる
+1|garment|衣服
+3|legally|法律的に、合法的に
+1|tune|曲
+1|tomb|墓
+1|galaxy|銀河
+0|behave|振る舞う
+1|mental health|心の健康
+1|leather|革
+1|equipment|設備、備品
+0|mend|直す、繕う
+2|secondary|二次的な、中等の
+1|greenhouse gas|温室効果ガス
+0|submit|提出する
+0|beg|懇願する
+0|claim|主張する、要求する
+2|fluent|流ちょうな
+1|water supply|給水
+0|generate|生み出す
+0|score|得点する
+0|appreciate|感謝する、価値を認める
+1|philosophy|哲学
+0|row|(船を)こぐ
+1|capacity|能力、収容力
+1|fare|(乗り物の)運賃
+0|ignore|無視する
+1|flight attendant|客室乗務員
+1|bench|ベンチ
+1|parcel|小包
+1|keyboard|キーボード
+1|emperor|皇帝、天皇
+1|improvement|改善
+0|persuade|説得する
+4|provided|〜という条件で
+1|profit|利益
+0|fear|恐れる
+1|cottage|小さな家
+1|demonstration|実演、デモ
+1|wealth|富
+1|cashier|レジ係
+1|weapon|武器
+2|forgetful|忘れっぽい
+4|alongside|〜と並んで
+2|conscious|意識して
+1|means|手段
+1|routine|決まった日課
+0|forecast|予報する
+2|allergic|アレルギーの
+1|poetry|詩歌
+1|speaker|話し手、講演者
+1|waterfall|滝
+0|iron|アイロンをかける
+1|content|内容、中身
+0|commute|通勤・通学する
+3|currently|現在
+1|aid|援助
+1|division|分割、部門
+1|growth|成長
+0|illustrate|説明する、挿絵を入れる
+2|aggressive|攻撃的な
+1|witness|目撃者
+3|briefly|簡潔に、しばらくの間
+0|glance|ちらっと見る
+1|guilt|罪悪感
+2|annoyed|いらいらした
+2|damp|湿った
+2|loyal|忠誠な
+2|harmless|無害な
+1|lung|肺
+3|equally|等しく
+0|indicate|示す
+1|wound|傷
+3|definitely|確かに、間違いなく
+1|reduction|減少、削減
+2|moral|道徳の
+1|pea|エンドウ豆
+0|resolve|解決する、決意する
+0|amaze|びっくりさせる
+0|witness|目撃する
+2|artistic|芸術的な
+0|sort|分類する
+1|chimney|煙突
+2|slight|わずかな
+2|gradual|徐々の
+3|dramatically|劇的に
+2|unfortunate|不運な
+1|fungus|菌類
+0|represent|表す、代表する
+1|reception desk|受付
+1|tent|テント
+2|reliable|信頼できる
+1|ad|広告
+1|boredom|退屈
+1|emphasis|強調
+1|interaction|相互作用、交流
+2|well-known|有名な
+0|arrange|手配する、並べる
+1|expression|表現、表情
+1|mood|気分
+2|spiritual|精神的な
+1|monument|記念碑
+2|due|期限が来て、〜する予定で
+3|highly|非常に、高く
+3|incredibly|信じられないほど
+0|adopt|採用する、養子にする
+1|opponent|対戦相手、反対者
+1|headquarters|本部、本社
+0|tour|周遊する
+1|delay|遅れ
+1|stream|小川、流れ
+0|pray|祈る
+3|meanwhile|その間に、一方で
+2|depressed|落ち込んだ
+3|patiently|忍耐強く
+1|organization|組織、団体
+1|investigation|調査
+0|regard|見なす
+0|focus|集中する、焦点を合わせる
+1|illustration|挿絵
+1|construction|建設
+1|preference|好み
+1|strength|強さ、長所
+2|ideal|理想的な
+2|extreme|極端な
+0|regret|後悔する
+0|bet|賭ける、きっと〜だと思う
+1|registration|登録
+0|split|割る、分ける
+1|warning|警告
+1|screw|ねじ
+2|superior|優れた
+1|feature|特徴
+1|necktie|ネクタイ
+1|individual|個人
+3|particularly|特に
+4|regarding|〜に関して
+1|advantage|利点
+1|vapor|蒸気
+3|typically|典型的に、通常は
+0|identify|特定する、見分ける
+1|reserve|保護区、蓄え
+1|cell|細胞
+3|gradually|徐々に
+1|average|平均
+1|quantity|量
+0|compose|作曲する、構成する
+1|suburb|郊外
+2|live|生の、生きている
+3|fully|十分に、完全に
+1|syllable|音節
+2|urgent|緊急の
+3|mentally|精神的に
+2|offensive|不快な、攻撃の
+0|scan|スキャンする、ざっと見る
+0|comment|論評する
+2|handsome|顔立ちのよい
+0|seek|探し求める
+2|embarrassing|恥ずかしい
+2|detailed|詳しい
+1|cattle|牛
+1|existence|存在
+1|trade|貿易
+1|sculptor|彫刻家
+1|import|輸入(品)
+1|asteroid|小惑星
+1|definition|定義
+3|severely|ひどく、厳しく
+1|tutor|家庭教師
+1|interpreter|通訳者
+1|right|権利
+4|aboard|(乗り物)に乗って
+2|criminal|犯罪の
+2|toxic|有毒な
+1|oyster|カキ(貝)
+1|intersection|交差点
+1|chain|鎖、チェーン店
+2|jealous|ねたんで
+4|concerning|〜に関して
+1|rate|割合、速度、料金
+1|petal|花びら
+2|unknown|知られていない
+0|cure|治す
+0|interview|面接する、インタビューする
+3|apparently|どうやら〜らしい
+1|responsibility|責任
+2|magical|魔法のような
+0|display|展示する
+1|mud|泥
+1|spinach|ホウレンソウ
+4|whom|だれを、〜する(人)(関係代名詞)
+1|affection|愛情
+1|laundry|洗濯物
+0|sew|縫う
+1|workplace|職場
+1|element|要素、元素
+2|legal|法律の、合法の
+0|rub|こする
+3|surprisingly|驚いたことに
+0|swallow|飲み込む
+0|interpret|解釈する、通訳する
+2|incorrect|不正確な
+2|harsh|厳しい
+0|type|(キーボードで)打つ
+1|charge|料金、責任
+1|policy|方針、政策
+1|statement|声明
+2|aware|気づいて
+1|block|(都市の)1区画、塊
+2|current|現在の
+3|accidentally|偶然に、誤って
+0|advertise|宣伝する
+1|infection|感染
+3|upward|上の方へ
+0|whisper|ささやく
+2|homeless|家のない
+0|combine|組み合わせる
+0|launch|打ち上げる、始める
+2|considerate|思いやりのある
+1|acid rain|酸性雨
+0|fish|釣りをする
+2|stable|安定した
+2|cultural|文化の
+1|intention|意図
+2|capable|能力がある
+1|ambition|大望、野心
+0|neglect|怠る、おろそかにする
+1|copper|銅
+1|origin|起源
+1|relation|関係
+0|process|処理する、加工する
+1|appetite|食欲
+1|region|地域
+0|drain|水を抜く
+0|profit|利益を得る
+4|onto|〜の上へ
+1|file|ファイル
+1|contribution|貢献
+1|marble|大理石
+1|outlet|コンセント、直販店
+1|celebrity|有名人
+1|context|文脈
+1|increase|増加
+0|occupy|占める
+0|examine|調べる、診察する
+1|living room|居間
+1|current|流れ、電流
+1|wire|針金、電線
+1|lack|不足
+2|peaceful|平和な
+0|flow|流れる
+1|virus|ウイルス
+0|tap|軽くたたく
+1|economist|経済学者
+1|qualification|資格
+0|inspect|検査する
+0|frighten|怖がらせる
+2|renewable|再生可能な
+1|deadline|締め切り
+1|pulse|脈拍
+1|ballet|バレエ
+0|strengthen|強くする
+1|narration|語り
+1|figure|図、数字、人物
+0|inform|知らせる
+2|permanent|永久の
+0|sigh|ため息をつく
+1|announcement|発表、お知らせ
+2|appropriate|適切な
+4|nor|〜もまた…ない
+1|parking lot|駐車場
+2|chemical|化学の
+2|economic|経済の
+1|mineral water|ミネラルウォーター
+1|proposal|提案
+1|antique|骨董品
+0|roast|(肉などを)焼く
+0|monitor|監視する
+2|endangered|絶滅の危機にある
+0|congratulate|祝う
+1|officer|役人、将校、警官
+3|greatly|大いに
+2|irregular|不規則な
+1|aspect|側面
+1|bucket|バケツ
+1|principle|原則
+1|coral reef|サンゴ礁
+2|stupid|愚かな
+1|disadvantage|不利な点
+1|vision|視力、展望
+2|embarrassed|恥ずかしい思いをした
+2|bald|はげた
+0|require|必要とする
+2|average|平均的な
+1|avenue|大通り
+4|throughout|〜の至る所に、〜の間ずっと
+1|decrease|減少
+1|management|経営、管理
+1|impact|影響、衝撃
+0|transfer|移す、乗り換える、転勤する
+1|concern|心配、関心事
+1|ban|禁止(令)
+1|clinic|診療所
+1|comment|意見、論評
+1|lobster|ロブスター
+1|recovery|回復
+2|cautious|用心深い
+2|former|以前の、前者の
+1|risk|危険
+1|procedure|手順
+1|lawn|芝生
+1|comfort|快適さ、慰め
+1|broadcast|放送
+2|costly|費用のかかる
+0|possess|所有する
+0|react|反応する
+2|acceptable|受け入れられる
+1|calorie|カロリー
+1|cable|ケーブル
+0|heal|(傷が)治る、治す
+0|fulfill|実現する、果たす
+1|victim|犠牲者、被害者
+2|eager|熱心な
+2|primitive|原始的な
+2|unnecessary|不必要な
+2|endless|終わりのない
+3|besides|その上
+2|fine|細かい、すばらしい
+1|edition|(本などの)版
+1|cream|クリーム
+1|curiosity|好奇心
+1|mosquito|蚊
+1|roommate|ルームメート
+2|unhealthy|不健康な
+1|transportation|交通、輸送
+0|scold|叱る
+3|scarcely|ほとんど〜ない
+2|crucial|極めて重要な
+3|mysteriously|不思議なことに
+0|select|選ぶ
+0|punish|罰する
+1|food poisoning|食中毒
+0|ban|禁止する
+1|physics|物理学
+1|operation|手術、操作
+4|wherever|〜するところはどこでも
+0|bear|耐える
+1|circus|サーカス
+1|manufacturer|製造業者
+0|observe|観察する
+2|environmental|環境の
+1|criticism|批判
+2|visible|目に見える
+1|formula|公式
+1|prey|獲物
+2|responsible|責任がある
+2|literary|文学の
+1|row|列
+1|ambassador|大使
+1|trunk|(木の)幹、ゾウの鼻
+0|wipe|拭く
+0|export|輸出する
+2|mobile|移動可能な
+1|tube|管
+0|benefit|利益を得る、利益を与える
+1|proverb|ことわざ
+0|result|結果として生じる
+1|balloon|風船、気球
+1|code|暗号、規則
+3|specifically|特に、具体的に
+1|plumber|配管工
+1|ankle|足首
+3|largely|主として
+0|assume|当然〜だと思う
+1|production|生産
+1|elementary school|小学校
+2|illegal|違法の
+1|lyrics|歌詞
+1|tank|タンク、水槽
+1|approach|取り組み方、接近
+1|specialist|専門家
+1|thumb|親指
+1|gum|歯茎、ガム
+2|specific|特定の、具体的な
+2|human|人間の、人間的な
+1|therapy|療法
+0|blame|責める
+1|phase|段階
+2|joint|共同の
+0|struggle|奮闘する、もがく
+0|satisfy|満足させる
+1|democracy|民主主義
+3|automatically|自動的に
+1|participant|参加者
+2|sensitive|敏感な
+1|gesture|身ぶり
+1|ostrich|ダチョウ
+2|violent|暴力的な、激しい
+1|harm|害
+0|trade|取引する、交換する
+1|injury|けが
+2|continuous|連続した
+2|generous|気前のよい、寛大な
+1|circulation|循環
+0|grade|採点する
+3|separately|別々に
+2|initial|最初の
+0|range|及ぶ、わたる
+1|challenge|挑戦、難題
+2|innocent|無罪の、無邪気な
+1|studio|スタジオ
+2|complicated|複雑な
+0|drown|おぼれる
+1|post office|郵便局
+1|basket|かご
+0|bleed|出血する
+1|tool|道具
+1|campaign|運動、キャンペーン
+1|newcomer|新しく来た人
+0|extend|延長する、広げる
+0|polish|磨く
+1|conversation|会話
+0|rob|奪う
+1|fee|料金、手数料
+2|immediate|即座の
+0|concentrate|集中する
+1|demand|需要、要求
+1|seaweed|海藻
+1|account|口座、説明
+4|amid|〜の真っただ中に
+2|rapid|急速な
+0|promote|促進する、昇進させる
+2|optimistic|楽観的な
+0|predict|予測する
+0|debate|討論する
+1|complaint|不平、苦情
+0|insult|侮辱する
+2|horrible|恐ろしい、ひどい
+1|doubt|疑い
+1|range|範囲
+0|enable|可能にする
+1|politics|政治
+1|approval|承認
+0|deny|否定する
+2|identical|まったく同じ
+0|compete|競争する
+1|orbit|軌道
+1|excuse|言い訳
+2|complex|複雑な
+1|biologist|生物学者
+2|senior|年上の、上級の
+4|underneath|〜の下に
+1|statistics|統計
+1|reptile|爬虫類
+0|reveal|明らかにする
+2|genuine|本物の
+3|firmly|しっかりと
+2|selfish|自分勝手な
+1|wilderness|荒野
+2|frozen|凍った、冷凍の
+1|scholarship|奨学金
+2|electronic|電子の
+1|power plant|発電所
+2|painful|痛い
+1|extent|範囲、程度
+1|habitat|生息地
+1|worm|(ミミズなどの)虫
+1|automobile|自動車
+0|state|はっきり述べる
+1|disability|障害
+2|inexpensive|安価な
+2|ashamed|恥じて
+1|tailor|仕立屋
+0|vary|さまざまである、変わる
+1|journal|日誌、専門誌
+3|rapidly|急速に
+0|experiment|実験する
+2|intellectual|知的な
+1|waste|廃棄物、無駄
+0|educate|教育する
+1|official|当局者、公務員
+1|kit|用具一式
+1|search|検索、捜索
+0|conduct|行う、指揮する
+2|luxury|豪華な
+0|gain|得る、増す
+3|significantly|著しく
+2|accidental|偶然の
+0|attract|引きつける
+1|fossil fuel|化石燃料
+1|psychology|心理学
+1|balcony|バルコニー
+1|argument|議論、口論
+1|intelligence|知能
+1|privacy|プライバシー
+1|hay|干し草
+2|athletic|運動競技の、運動神経のよい
+1|awareness|意識、認識
+1|tragedy|悲劇
+1|summary|要約
+1|attempt|試み
+0|clear|片づける、取り除く
+2|urban|都市の
+3|surely|きっと
+2|tender|柔らかい、優しい
+1|mineral|鉱物
+1|bat|コウモリ、バット
+1|curve|曲線
+2|industrial|産業の、工業の
+0|resist|抵抗する
+3|otherwise|さもなければ
+1|rush hour|ラッシュアワー
+0|crawl|はう
+2|remarkable|注目すべき
+1|personality|個性、性格
+1|course|講座、進路
+0|view|見る、見なす
+0|dry|乾かす、乾く
+2|virtual|仮想の
+1|technique|技術、技法
+0|affect|影響を与える
+2|visual|視覚の
+2|delighted|とても喜んで
+3|importantly|重要なことに
+0|shift|移す、変える
+2|grateful|感謝して
+0|emphasize|強調する
+2|meaningful|意味のある
+1|inspiration|ひらめき、励みとなるもの
+0|slide|滑る
+1|benefit|利益、恩恵
+1|purchase|購入
+1|goods|商品
+1|property|財産、性質
+1|display|展示、表示
+1|astronomy|天文学
+3|socially|社会的に
+2|voluntary|自発的な
+0|peel|皮をむく
+0|research|研究する、調査する
+4|once|いったん〜すると
+1|permission|許可
+0|afford|〜する(金銭的・時間的)余裕がある
+2|mysterious|不思議な
+1|couch|ソファー
+3|successfully|首尾よく
+3|truly|本当に
+0|approve|承認する、賛成する
+1|discrimination|差別
+2|evil|邪悪な
+0|advance|前進する、進める
+1|calculator|計算機
+3|slightly|わずかに
+3|closely|綿密に、密接に
+1|canal|運河
+1|belief|信念
+2|additional|追加の
+1|occasion|場合、行事
+2|direct|直接の
+0|demand|要求する
+0|investigate|調査する
+1|military|軍隊
+2|domestic|国内の、家庭の
+1|rival|競争相手
+1|renewable energy|再生可能エネルギー
+3|eagerly|熱心に
+2|energetic|精力的な
+3|tightly|きつく
+1|unit|単位
+3|traditionally|伝統的に
+0|surf|(ネットを)見て回る、波乗りする
+0|urge|強く促す
+0|stare|じっと見る
+2|proper|適切な
+0|proceed|進む、続ける
+4|whoever|〜する人はだれでも
+1|craft|工芸(品)
+1|pioneer|開拓者、先駆者
+1|election|選挙
+3|thus|したがって、このように
+1|emotion|感情
+1|hairdresser|美容師
+1|addition|追加
+1|scale|規模、はかり
+0|analyze|分析する
+3|moreover|その上
+3|physically|身体的に
+1|satisfaction|満足
+1|force|力、軍隊
+3|eventually|結局は、ついに
+1|connection|関係、接続
+2|long-term|長期の
+1|outfit|服装一式
+1|reward|報酬
+1|palm|手のひら、ヤシ
+1|conference|会議
+1|identity|身元、独自性
+2|remote|遠く離れた
+0|demonstrate|実演する、証明する
+0|restore|修復する、元に戻す
+3|perfectly|完璧に
+1|potential|潜在能力
+1|obesity|肥満
+2|fortunate|幸運な
+1|religion|宗教
+0|organize|組織する、準備する
+0|associate|結びつけて考える
+0|stress|強調する
+1|hammer|ハンマー
+1|currency|通貨
+0|shape|形作る
+1|union|組合、連合
+1|autobiography|自伝
+1|truck|トラック
+1|description|描写、説明
+1|atom|原子
+2|unfamiliar|よく知らない
+1|source|源、情報源
+1|outline|概要
+1|minister|大臣、牧師
+1|landmark|目印となる建物
+1|breath|息
+1|movement|動き、(社会)運動
+1|superstition|迷信
+1|reality|現実
+0|adjust|調節する
+1|cabin|小屋、客室
+0|trick|だます
+0|host|主催する
+3|strictly|厳しく
+1|lighthouse|灯台
+2|elderly|年配の
+1|cart|カート、荷車
+1|fiber|繊維
+2|stubborn|頑固な
+1|foundation|基礎、財団
+1|ticket gate|改札口
+3|namely|すなわち
+0|contribute|貢献する、寄付する
+2|concerned|心配した、関係している
+0|block|ふさぐ
+1|generation|世代
+1|side effect|副作用
+1|instinct|本能
+2|automatic|自動の
+2|eventual|最終的な
+2|accurate|正確な
+2|unlikely|ありそうもない
+1|trap|わな
+3|unusually|異常に、いつになく
+2|thorough|徹底的な
+0|reject|拒絶する
+0|link|つなぐ、関連づける
+1|disease|病気
+2|false|誤った、偽の
+0|occur|起こる
+3|freely|自由に
+1|debt|借金
+3|similarly|同様に
+0|chat|おしゃべりする
+0|fasten|締める、固定する
+2|part-time|非常勤の、パートの
+1|season|季節
+1|trail|小道、跡
+1|physician|医師、内科医
+0|deal|扱う、対処する
+1|vitamin|ビタミン
+0|involve|巻き込む、含む
+2|naked|裸の
+0|function|機能する
+1|recognition|認識、承認
+3|practically|実際的に、ほとんど
+1|rocket|ロケット
+0|reward|報いる
+1|expansion|拡大
+0|base|基礎を置く
+1|nutritionist|栄養士
+1|sap|樹液
+2|annoying|迷惑な
+1|tag|札
+1|sink|流し台
+2|willing|〜する意思がある
+0|define|定義する
+2|experienced|経験豊かな
+0|fade|薄れる、消えていく
+2|particular|特定の、特別の
+1|agenda|議題
+2|exact|正確な
+1|heel|かかと
+0|doubt|疑う
+0|consist|成り立つ
+1|liquid|液体
+1|muscle|筋肉
+0|inspire|奮い立たせる、着想を与える
+1|loan|貸し付け、ローン
+0|highlight|目立たせる、強調する
+0|photograph|写真を撮る
+1|competitor|競争相手
+1|conflict|対立、争い
+2|determined|決心した
+1|background|背景、経歴
+3|approximately|およそ
+2|financial|財政の、金銭上の
+1|tray|お盆
+3|repeatedly|繰り返して
+1|excitement|興奮
+1|manager|経営者、店長
+4|despite|〜にもかかわらず
+1|sort|種類
+1|sparrow|スズメ
+3|shortly|まもなく
+1|translation|翻訳
+0|consume|消費する
+1|bargain|お買い得品
+3|naturally|自然に、当然
+3|annually|毎年
+3|frankly|率直に
+2|impressive|印象的な
+0|employ|雇用する
+0|bloom|花が咲く
+1|lounge|休憩室
+3|temporarily|一時的に
+1|senior|高齢者、最上級生
+2|physical|身体の、物理的な
+1|criminal|犯罪者
+2|missing|行方不明の、欠けている
+1|servant|使用人
+1|operator|操作員、電話交換手
+2|vivid|鮮やかな
+1|assistant|助手
+1|organism|有機体、生物
+0|praise|褒める
+0|major|専攻する
+0|broadcast|放送する
+2|profitable|利益になる
+3|frequently|頻繁に
+1|document|書類
+3|partly|部分的に
+2|technical|技術的な
+2|classical|古典的な
+1|nerve|神経
+4|beneath|〜の真下に
+0|check|調べる、確認する
+2|manual|手動の
+2|maximum|最大の
+2|individual|個々の
+0|resemble|似ている
+1|blood pressure|血圧
+3|urgently|緊急に
+1|kettle|やかん
+2|theoretical|理論的な
+2|secure|安全な
+1|scenery|風景
+0|overlook|見落とす、見渡す
+4|via|〜を経由して
+1|agriculture|農業
+1|frequency|頻度
+3|initially|最初は
+2|obvious|明らかな
+1|wool|羊毛
+1|radiation|放射線
+1|device|装置、機器
+1|software|ソフトウェア
+2|noble|高貴な
+1|version|版
+1|communication|意思疎通
+2|charming|魅力的な
+2|hopeful|希望に満ちた
+3|sometime|(未来・過去の)いつか
+2|lost|失われた、道に迷った
+2|double|2倍の、二重の
+0|register|登録する
+1|frost|霜
+2|elegant|優雅な
+3|privately|個人的に、内密に
+2|pessimistic|悲観的な
+1|ray|光線
+1|shortage|不足
+1|humidity|湿度
+0|tend|〜しがちである
+0|pile|積み重ねる
+1|politician|政治家
+1|flexibility|柔軟性
+1|dairy product|乳製品
+2|internal|内部の
+1|translator|翻訳家
+3|readily|容易に、快く
+2|historical|歴史の
+0|repay|返済する、報いる
+1|expectation|期待、予想
+1|producer|制作者、生産者
+1|attendance|出席
+3|accordingly|それに応じて
+3|mainly|主に
+1|applicant|応募者
+1|traffic jam|交通渋滞
+1|economics|経済学
+1|basis|基礎、根拠
+1|cliff|崖
+2|anxious|心配して、切望して
+2|vague|曖昧な
+1|consumption|消費
+1|crisis|危機
+0|target|対象にする
+1|iceberg|氷山
+0|spray|吹きかける
+1|hallway|廊下
+0|emit|排出する
+1|stock|在庫、株
+3|hopefully|うまくいけば
+0|yell|大声で叫ぶ
+3|additionally|さらに
+1|dictation|書き取り
+1|hook|かぎ、フック
+1|agent|代理人
+2|frustrated|いらいらした
+1|counter|カウンター
+0|signal|合図する
+2|used|中古の
+1|ruins|遺跡
+2|irritated|いらいらした
+1|user|使用者
+0|invade|侵入する
+2|confused|困惑した
+1|bunch|束、房
+0|confirm|確認する
+1|appointment|(人と会う)約束、予約
+1|loneliness|孤独
+1|agreement|合意、協定
+0|access|接続する、利用する
+0|lean|寄りかかる、傾く
+1|fireplace|暖炉
+1|youth|若者、青春時代
+1|income|収入
+1|issue|問題、(雑誌の)号
+3|likewise|同様に
+0|decline|断る、減少する
+3|somehow|どうにかして
+3|purely|純粋に
+1|cotton|綿
+2|worldwide|世界的な
+1|pump|ポンプ
+1|absence|欠席、不在
+0|defeat|打ち負かす
+1|telescope|望遠鏡
+3|steadily|着実に
+1|substance|物質
+1|encouragement|励まし
+2|advanced|上級の、進歩した
+1|tribe|部族
+1|arch|アーチ
+4|ought to|〜すべきである
+1|kindness|親切
+1|disagreement|意見の不一致
+1|deforestation|森林破壊
+3|basically|基本的に
+1|site|場所、敷地
+1|organizer|主催者
+0|force|無理に〜させる
+1|decade|10年間
+2|portable|持ち運びできる
+0|park|駐車する
+2|stressful|ストレスの多い
+2|overall|全体的な
+1|characteristic|特徴
+0|criticize|批判する
+2|informal|形式ばらない
+1|standard|基準、標準
+0|handle|扱う、処理する
+3|secretly|ひそかに
+0|breed|繁殖する、飼育する
+0|entertain|楽しませる、もてなす
+1|consequence|結果
+1|dam|ダム
+1|suggestion|提案
+1|peak|頂上、最高点
+1|pedestrian|歩行者
+2|faithful|忠実な
+1|attic|屋根裏部屋
+2|flexible|柔軟な
+2|significant|重要な、かなりの
+2|delicate|繊細な
+1|trend|傾向、流行
+1|commercial|広告放送
+0|threaten|脅す
+2|political|政治の
+1|asthma|ぜんそく
+1|treatment|治療、扱い
+1|paw|(動物の)足
+3|sharply|鋭く、急激に
+0|harm|害する
+3|primarily|主として
+1|supply|供給
+3|precisely|正確に
+1|pride|誇り
+0|rotate|回転する
+2|limited|限られた
+1|reputation|評判
+1|explanation|説明
+0|twist|ねじる
+1|graduate|卒業生
+2|productive|生産的な
+1|livestock|家畜
+1|poison|毒
+1|public transportation|公共交通機関
+1|cure|治療法、治癒
+1|screen|画面
+0|grab|つかむ
+0|assist|手伝う
+2|artificial|人工の
+1|facility|施設、設備
+1|vaccine|ワクチン
+1|tide|潮の干満
+2|emotional|感情的な
+1|major|専攻科目
+0|approach|近づく
+1|maximum|最大限
+2|poisonous|有毒な
+3|smoothly|滑らかに、順調に
+1|jungle|ジャングル
+2|brilliant|すばらしい、優秀な
+1|tornado|竜巻
+1|column|欄、柱
+2|certain|確かな、ある〜
+0|intend|意図する
+1|shade|日陰
+1|carpet|じゅうたん
+1|shot|撮影、注射、シュート
+2|distant|遠い
+7|under pressure|プレッシャーを受けて
+7|in the long run|長い目で見れば
+5|get through 〜|〜を切り抜ける、終える
+8|What's going on?|どうしたのですか、何が起きているのですか。
+7|inside out|裏返しに
+5|get hold of 〜|〜を手に入れる、〜と連絡を取る
+5|break out|(戦争・火事などが)突然起こる
+7|in person|本人が直接に
+7|in search of 〜|〜を探して
+8|Can you give me a hand?|手伝ってもらえますか。
+7|in theory|理論上は
+5|forgive A for B|AのBを許す
+6|be unable to do|〜することができない
+8|It's up to you.|あなたにお任せします。
+7|in favor of 〜|〜に賛成して
+5|bump into 〜|〜にばったり会う、ぶつかる
+5|hang on|電話を切らずに待つ
+7|to some extent|ある程度
+7|from time to time|ときどき
+7|in a way|ある意味では
+7|as long as 〜|〜する限りは、〜しさえすれば
+7|a large amount of 〜|大量の〜
+6|be used to doing|〜するのに慣れている
+7|no matter what 〜|何が〜しようとも
+7|at any time|いつでも
+5|run over 〜|(車が)〜をひく
+7|at the latest|遅くとも
+7|as a result|その結果
+6|be anxious to do|〜したがっている
+5|would like 〜 to do|〜に…してほしい
+5|argue with 〜|〜と言い争う
+5|force 〜 to do|〜に無理やり…させる
+7|no wonder 〜|〜なのも当然だ
+6|be in charge of 〜|〜を担当している
+6|be equal to 〜|〜に等しい
+5|make it|間に合う、うまくいく
+5|protect A from B|AをBから守る
+5|tend to do|〜する傾向がある
+5|take pride in 〜|〜を誇りに思う
+7|at first sight|一目見て
+8|I'm sorry to hear that.|それはお気の毒に。
+7|at risk|危険にさらされて
+7|no matter how 〜|どんなに〜でも
+8|That depends.|場合によります。
+5|keep an eye on 〜|〜から目を離さない
+7|beyond one's reach|〜の手の届かない
+7|at all costs|何としても
+5|congratulate A on B|BのことでAを祝う
+7|out of control|制御できない
+7|as a whole|全体として
+5|warn A of B|AにBを警告する
+5|fail to do|〜しない、〜し損なう
+5|stick to 〜|〜をやり通す、〜にくっつく
+5|set out|出発する、始める
+5|come about|起こる
+5|hold back 〜|〜を抑える、引き止める
+7|in part|ある程度は
+5|go against 〜|〜に反する
+7|thanks to 〜|〜のおかげで
+5|exchange A for B|AをBと交換する
+5|supply A with B|AにBを供給する
+5|stay away from 〜|〜に近づかない
+5|do harm|害を与える
+6|be worn out|疲れ切っている、すり切れている
+6|be independent of 〜|〜から独立している
+5|give away 〜|〜をただであげる
+8|Who is calling, please?|(電話で)どちら様ですか。
+8|That makes sense.|なるほど、納得です。
+7|out of date|時代遅れの、期限切れの
+5|accuse A of B|BのことでAを非難する
+6|be on fire|燃えている
+5|come into effect|(法律などが)発効する
+7|back and forth|行ったり来たり
+7|to tell the truth|実を言うと
+7|plenty of 〜|たくさんの〜
+6|be grateful to A for B|BのことでAに感謝している
+5|recover from 〜|〜から回復する
+7|in private|内々で
+5|come out|出る、出版される、明らかになる
+5|make the most of 〜|〜を最大限に利用する
+7|by far|はるかに、断然
+6|be related to 〜|〜と関係がある
+5|stand by 〜|〜を支持する、〜の力になる
+7|no sooner A than B|AするとすぐにB
+5|devote A to B|AをBにささげる
+5|make use of 〜|〜を利用する
+6|be eager to do|しきりに〜したがっている
+8|How did it go?|どうでしたか、うまくいきましたか。
+7|for good|永久に
+5|keep 〜 from doing|〜に…させない
+5|differ from 〜|〜と異なる
+5|break into 〜|〜に押し入る
+8|I doubt it.|そうは思いません。
+7|neither A nor B|AもBも〜ない
+5|give off 〜|(におい・光など)を出す
+7|once in a while|たまに
+5|think over 〜|〜をよく考える
+7|by all means|ぜひとも
+5|separate A from B|AをBから分ける
+6|be jealous of 〜|〜をねたんでいる
+5|look back on 〜|〜を振り返る
+7|for one thing|一つには
+5|cut off 〜|〜を切り離す、止める
+5|hold one's breath|息を止める
+5|take up 〜|〜を(趣味などとして)始める、(場所・時間)を取る
+7|under the weather|体調が悪い
+8|Please have a seat.|どうぞお掛けください。
+7|for this reason|こういうわけで
+5|go by|(時が)過ぎる
+5|help out 〜|〜を手伝う、助け出す
+6|be free from 〜|〜がない、免れている
+6|be under construction|工事中である
+5|do without 〜|〜なしで済ます
+6|be required to do|〜する必要がある
+5|turn over 〜|〜をひっくり返す
+7|in need|困って、必要として
+5|wish for 〜|〜を願う
+7|in a sense|ある意味では
+8|Are you being helped?|(店員が客に)ご用件は伺っておりますか。
+7|the first time 〜|初めて〜するとき
+5|lose control of 〜|〜を制御できなくなる
+5|refer to 〜|〜を参照する、〜に言及する
+7|no doubt|疑いなく
+6|be ashamed of 〜|〜を恥じている
+8|Is there anything I can do for you?|何かお手伝いできることはありますか。
+5|care for 〜|〜の世話をする、〜を好む
+5|take in 〜|〜を取り入れる、理解する
+7|face to face|面と向かって
+5|do away with 〜|〜を廃止する
+5|do one's best|最善を尽くす
+5|play a trick on 〜|〜にいたずらをする
+5|look through 〜|〜に目を通す
+7|without fail|必ず
+8|You're kidding.|冗談でしょう。
+7|as a matter of fact|実を言うと
+7|for instance|たとえば
+7|what is more|その上
+5|take advantage of 〜|〜を利用する
+7|in case of 〜|〜の場合には
+7|within reach of 〜|〜の手の届く所に
+5|shut down 〜|〜を閉鎖する、停止させる
+5|drop out of 〜|〜を中途でやめる
+7|at the mercy of 〜|〜のなすがままに
+5|turn around|振り返る、向きを変える
+5|hit on 〜|〜を思いつく
+5|take steps|対策を講じる
+8|No way!|とんでもない、まさか!
+7|in vain|無駄に
+5|insist on doing|〜すると言い張る
+7|in addition to 〜|〜に加えて
+8|No kidding!|まさか、冗談でしょう!
+7|for a change|気分転換に
+5|major in 〜|〜を専攻する
+8|I'm full.|おなかがいっぱいです。
+8|If I were you, I would 〜.|私があなたなら〜するでしょう。
+5|hurt one's feelings|〜の感情を傷つける
+7|as many as 〜|〜もの(多数の)
+5|look up to 〜|〜を尊敬する
+5|go over 〜|〜を見直す、検討する
+7|owing to 〜|〜のために
+5|look down on 〜|〜を見下す
+7|nothing but 〜|ただ〜だけ
+6|be involved in 〜|〜に関わっている、巻き込まれている
+7|at a time|一度に
+7|in turn|順番に、今度は
+5|deprive A of B|AからBを奪う
+5|apply to 〜|〜に当てはまる、申し込む
+7|in short|要するに
+5|live on 〜|〜で生計を立てる、〜を食べて生きる
+6|be capable of doing|〜する能力がある
+7|now and then|ときどき
+8|Keep the change.|おつりは取っておいてください。
+7|prior to 〜|〜より前に
+5|turn A into B|AをBに変える
+8|What kind of 〜 are you looking for?|どのような〜をお探しですか。
+6|be dependent on 〜|〜に頼っている
+7|only a few 〜|ほんの少しの〜
+5|have an effect on 〜|〜に影響を与える
+7|by the time 〜|〜するときまでに
+5|run short of 〜|〜が不足する
+7|in the meantime|その間に
+7|in spite of 〜|〜にもかかわらず
+7|free of charge|無料で
+5|hear of 〜|〜のことを耳にする
+5|let 〜 down|〜を失望させる
+8|Would it be possible to 〜?|〜することは可能でしょうか。
+7|in demand|需要があって
+7|in no time|すぐに
+7|in place of 〜|〜の代わりに
+5|burst into tears|急に泣き出す
+7|out of the question|問題外で、不可能で
+5|grow out of 〜|〜から脱する、大きくなって着られなくなる
+7|in exchange for 〜|〜と引き換えに
+5|take action|行動を起こす
+7|with ease|容易に
+5|make progress|進歩する
+6|be connected with 〜|〜と関係がある
+7|on purpose|わざと
+5|interfere with 〜|〜を妨げる
+5|act as 〜|〜として行動する、〜の役を務める
+5|allow 〜 to do|〜が…するのを許す
+5|look over 〜|〜にざっと目を通す
+5|make fun of 〜|〜をからかう
+5|play a role in 〜|〜で役割を果たす
+7|the latter 〜|後者の〜
+7|by no means|決して〜ない
+5|give way to 〜|〜に道を譲る
+5|bring about 〜|〜を引き起こす
+7|in the distance|遠くに
+7|in general|一般に
+8|As far as I know, 〜.|私の知る限りでは〜です。
+6|be disappointed with 〜|〜にがっかりしている
+5|take 〜 for granted|〜を当然のことと思う
+7|to be honest|正直に言うと
+5|pull over|車を道の脇に止める
+8|What's up?|元気?、どうしたの?
+7|by means of 〜|〜によって
+6|be engaged in 〜|〜に従事している
+8|Can I take a message?|(電話で)ご伝言を承りましょうか。
+7|in order|順序正しく、整って
+7|not necessarily 〜|必ずしも〜ない
+8|It can't be helped.|仕方がありません。
+5|stand out|目立つ
+8|What if 〜?|もし〜だったらどうしますか。
+5|cut back on 〜|〜を減らす
+5|check out 〜|〜を調べる、(本)を借り出す
+5|apologize to A for B|BのことでAに謝る
+8|I'll think about it.|考えておきます。
+7|with care|注意して
+7|one by one|一つずつ
+5|stare at 〜|〜をじっと見る
+5|give out 〜|〜を配る
+8|To be honest with you, 〜.|正直に言うと〜です。
+7|in particular|特に
+5|hold up 〜|〜を持ち上げる、遅らせる
+7|in secret|ひそかに
+8|I'll take it.|(買い物で)それをください。
+8|How long does it take to 〜?|〜するのにどのくらい時間がかかりますか。
+5|adjust to 〜|〜に適応する
+5|head for 〜|〜に向かう
+5|lead to 〜|〜につながる
+5|rob A of B|AからBを奪う
+5|sign up for 〜|〜に申し込む、登録する
+6|be forced to do|〜せざるを得ない
+6|be opposed to 〜|〜に反対している
+5|regard A as B|AをBと見なす
+8|Be my guest.|どうぞご自由に。
+7|step by step|一歩ずつ
+8|You can't miss it.|すぐに見つかりますよ。
+5|happen to do|偶然〜する
+8|For here or to go?|こちらでお召し上がりですか、お持ち帰りですか。
+8|It's your turn.|あなたの番です。
+5|lose one's way|道に迷う
+8|It's on me.|私がおごります。
+5|keep up with 〜|〜に遅れずについていく
+6|be responsible for 〜|〜に責任がある
+7|next to nothing|ほとんどない
+5|take on 〜|(仕事など)を引き受ける
+5|concentrate on 〜|〜に集中する
+8|It doesn't matter.|どちらでもかまいません、問題ありません。
+5|take 〜 into account|〜を考慮に入れる
+7|behind schedule|予定より遅れて
+5|complain about 〜|〜について不平を言う
+5|expect 〜 to do|〜が…すると思う
+5|pass down 〜|〜を(後世に)伝える
+7|apart from 〜|〜は別として
+5|call for 〜|〜を求める、必要とする
+7|all of a sudden|突然
+5|put together 〜|〜を組み立てる
+7|in the first place|そもそも、まず第一に
+8|What a coincidence!|なんて偶然でしょう!
+5|turn to 〜|〜に頼る、向く
+5|make an effort|努力する
+7|in honor of 〜|〜に敬意を表して
+5|make up one's mind|決心する
+7|out of stock|在庫切れで
+5|show up|現れる
+5|feel free to do|遠慮なく〜する
+7|the more 〜, the more ...|〜すればするほど、ますます…
+8|Suit yourself.|お好きにどうぞ。
+5|put up with 〜|〜を我慢する
+7|strictly speaking|厳密に言えば
+5|pay attention to 〜|〜に注意を払う
+5|rely on 〜|〜に頼る
+6|be typical of 〜|〜に典型的である、〜らしい
+5|break off 〜|〜を(急に)やめる
+7|in brief|手短に言えば
+7|at any rate|とにかく
+6|be short of 〜|〜が不足している
+7|the last person to do|最も〜しそうにない人
+5|carry on 〜|〜を続ける
+5|ask for help|助けを求める
+7|on display|展示されて
+8|That's a shame.|それは残念ですね。
+7|except for 〜|〜を除いて
+8|I'd appreciate it if you could 〜.|〜していただけるとありがたいのですが。
+6|be accustomed to 〜|〜に慣れている
+6|be likely to do|〜しそうである
+5|make sense|意味をなす、道理にかなう
+8|Don't mention it.|どういたしまして。
+6|be made up of 〜|〜で構成されている
+5|consist of 〜|〜から成る
+7|at best|せいぜい
+7|no later than 〜|遅くとも〜までに
+5|put down 〜|〜を下に置く、書き留める
+5|figure out 〜|〜を理解する、解き明かす
+7|and so on|〜など
+5|feel at home|くつろぐ
+7|as a result of 〜|〜の結果として
+7|out of order|故障して
+8|Watch your step.|足元に気をつけてください。
+7|regardless of 〜|〜にかかわらず
+7|no more than 〜|わずか〜、たった〜
+5|go on doing|〜し続ける
+5|set aside 〜|〜を取っておく
+5|inform A of B|AにBを知らせる
+7|as far as 〜|〜する限り、〜まで
+7|all the same|それでもやはり
+7|by nature|生まれつき
+5|seem to do|〜するように思われる
+7|for the time being|当分の間
+8|Anything else?|ほかに何かありますか。
+5|attach A to B|AをBに取り付ける
+7|in advance|前もって
+5|fall apart|ばらばらになる
+5|sit back|深く腰掛ける、くつろぐ
+5|make out 〜|〜を理解する、見分ける
+5|take away 〜|〜を取り去る
+6|be based on 〜|〜に基づいている
+5|keep away from 〜|〜に近づかない
+6|be bound for 〜|〜行きである
+8|Mind your own business.|余計なお世話です。
+8|Go for it!|がんばって!
+7|in memory of 〜|〜を記念して、しのんで
+5|take one's place|〜の代わりをする
+5|look out for 〜|〜に気をつける
+5|make room for 〜|〜のために場所を空ける
+7|contrary to 〜|〜に反して
+7|in terms of 〜|〜の観点から
+5|rule out 〜|〜を除外する
+5|manage to do|なんとか〜する
+8|I can't help it.|どうしようもありません。
+7|at the sight of 〜|〜を見て
+5|replace A with B|AをBと取り替える
+7|as of 〜|〜現在で、〜以降
+7|to begin with|まず第一に
+7|above all|とりわけ
+5|take a chance|思い切ってやってみる
+5|get in the way|邪魔になる
+7|on average|平均して
+6|be sick of 〜|〜にうんざりしている
+7|for fear of 〜|〜を恐れて
+7|up and down|上下に、行ったり来たり
+8|Believe it or not, 〜.|信じられないかもしれませんが〜です。
+5|wear out 〜|〜をすり減らす、疲れ果てさせる
+6|be free of charge|無料である
+5|provide A with B|AにBを提供する
+5|mistake A for B|AをBと間違える
+7|so that 〜 can ...|〜が…できるように
+7|other than 〜|〜以外の
+7|anything but 〜|決して〜ではない
+7|as a rule|概して、原則として
+6|be crowded with 〜|〜で混み合っている
+5|come to an end|終わる
+5|compare A with B|AをBと比較する
+5|take notes|メモを取る
+7|in comparison with 〜|〜と比較して
+7|in any case|いずれにしても
+5|lose sight of 〜|〜を見失う
+5|connect A to B|AをBにつなぐ
+6|be willing to do|〜する意思がある、〜してもかまわない
+8|Can I leave a message?|伝言をお願いできますか。
+7|on the spot|その場で
+5|check in|宿泊・搭乗の手続きをする
+7|over time|時とともに
+5|contribute to 〜|〜に貢献する、〜の一因となる
+7|before long|まもなく
+7|along with 〜|〜と一緒に
+8|I'll be right back.|すぐに戻ります。
+7|on occasion|ときどき
+7|for certain|確かに
+5|pay off|うまくいく、報われる
+6|be faced with 〜|〜に直面している
+8|Absolutely.|もちろんです、そのとおりです。
+5|keep one's promise|約束を守る
+5|convince A of B|AにBを確信させる
+7|with regard to 〜|〜に関して
+7|off and on|断続的に
+5|make a difference|違いを生む、重要である
+5|watch out for 〜|〜に気をつける
+7|ahead of time|予定より早く
+8|May I try this on?|試着してもいいですか。
+5|focus on 〜|〜に集中する、焦点を当てる
+8|I have no idea.|まったくわかりません。
+7|that is to say|すなわち
+6|be concerned about 〜|〜を心配している
+6|be anxious about 〜|〜を心配している
+5|go with 〜|〜に合う、同行する
+5|search for 〜|〜を探す
+5|leave out 〜|〜を省く
+7|to one's surprise|驚いたことに
+5|have something to do with 〜|〜と関係がある
+5|feel sorry for 〜|〜を気の毒に思う
+7|in detail|詳細に
+6|be worth doing|〜する価値がある
+7|at random|無作為に
+7|quite a few 〜|かなり多くの〜
+7|had better do|〜したほうがよい
+5|lose one's temper|かっとなる
+5|lay off 〜|〜を一時解雇する
+7|on behalf of 〜|〜を代表して
+5|gain weight|体重が増える
+5|pass by 〜|〜のそばを通り過ぎる
+5|come across 〜|〜を偶然見つける
+7|under control|制御されて
+5|fall behind 〜|〜に後れを取る
+6|be tied up|忙しくて手が離せない
+5|go into effect|効力を生じる
+7|in a row|連続して、1列に
+5|keep track of 〜|〜の経過を追う、記録する
+5|base A on B|AをBに基づかせる
+7|as if 〜|まるで〜であるかのように
+5|leave 〜 alone|〜を放っておく
+7|at a loss|途方に暮れて
+7|what is called 〜|いわゆる〜
+8|So do I.|私もそうです。
+5|turn out to be 〜|〜だとわかる
+6|be stuck in 〜|〜で動けなくなっている
+5|blame A for B|BのことでAを責める
+5|call on 〜|(人)を訪問する、求める
+5|associate A with B|AをBと結びつけて考える
+5|have difficulty doing|〜するのに苦労する
+5|settle down|落ち着く、定住する
+7|or else|さもないと
+7|by heart|暗記して
+7|generally speaking|一般的に言えば
+7|at present|現在は
+6|be aware of 〜|〜に気づいている
+7|on the whole|全体的に見て
+8|If you don't mind, 〜.|もしよろしければ〜。
+7|much less 〜|まして〜ない
+7|the former 〜|前者の〜
+5|break up|解散する、別れる
+8|Do you happen to know 〜?|ひょっとして〜をご存じですか。
+8|There's no hurry.|急ぐ必要はありません。
+5|have nothing to do with 〜|〜と関係がない
+6|be up to 〜|〜しだいである
+5|take turns doing|交代で〜する
+5|catch sight of 〜|〜を見つける
+7|at times|ときどき
+8|I appreciate your help.|お力添えに感謝します。
+7|as for 〜|〜に関しては
+7|now that 〜|今や〜なので
+5|appeal to 〜|〜に訴える、〜の心に響く
+7|for the purpose of 〜|〜の目的で
+5|put A before B|AをBより優先する
+8|Not that I know of.|私の知る限りでは違います。
+5|give in to 〜|〜に屈する
+5|cope with 〜|〜にうまく対処する
+7|little by little|少しずつ
+6|be on duty|勤務中である
+5|spread out 〜|〜を広げる
+5|take over 〜|〜を引き継ぐ
+8|I couldn't agree more.|まったく同感です。
+5|drop by|立ち寄る
+5|make an appointment|(面会の)約束をする、予約を取る
+7|on the contrary|それどころか
+5|go well with 〜|〜とよく合う
+5|show off 〜|〜を見せびらかす
+5|participate in 〜|〜に参加する
+7|a great deal of 〜|大量の〜
+5|come to mind|思い浮かぶ
+7|on account of 〜|〜の理由で
+5|hang out with 〜|〜と付き合って過ごす
+5|make a living|生計を立てる
+5|keep 〜 in mind|〜を心に留めておく
+5|get on one's nerves|〜をいらいらさせる
+5|run into 〜|〜に偶然会う、衝突する
+5|put 〜 into practice|〜を実行に移す
+5|turn up|現れる
+8|Could you hold the line?|(電話で)切らずにお待ちいただけますか。
+8|Do you have the time?|今何時かわかりますか。
+7|not less than 〜|少なくとも〜
+5|give birth to 〜|〜を産む
+7|up to date|最新の
+5|leave 〜 behind|〜を置き忘れる、置いていく
+5|count on 〜|〜を当てにする
+7|out of place|場違いの
+7|in progress|進行中で
+7|out of sight|見えなくなって
+7|on board|(乗り物に)乗って
+7|in danger of 〜|〜の危険があって
+5|would rather do|むしろ〜したい
+5|suffer from 〜|〜で苦しむ、(病気)を患う
+5|decide on 〜|〜に決める
+8|I'm all for it.|大賛成です。
+5|end up doing|結局〜することになる
+6|be suitable for 〜|〜に適している
+5|tell on 〜|〜のことを告げ口する
+6|be lost in thought|物思いにふけっている
+7|due to 〜|〜が原因で
+5|use up 〜|〜を使い果たす
+7|on the verge of 〜|今にも〜しそうで
+7|rather than 〜|〜よりはむしろ
+6|be rich in 〜|〜が豊富である
+7|on top of 〜|〜の上に、〜に加えて
+7|in contrast to 〜|〜とは対照的に
+7|upside down|逆さまに
+8|Don't worry about it.|気にしないでください。
+8|How would you like 〜?|〜はどのようにいたしましょうか。
+7|down the road|将来
+7|at most|多くても
+5|learn 〜 by heart|〜を暗記する
+7|in case 〜|〜するといけないから、〜の場合に備えて
+7|in common|共通に
+7|aside from 〜|〜は別として
+7|sooner or later|遅かれ早かれ
+5|set off|出発する
+5|get ahead|成功する、進歩する
+7|to make matters worse|さらに悪いことに
+7|the moment 〜|〜するとすぐに
+5|add A to B|AをBに加える
+5|specialize in 〜|〜を専門とする
+7|such 〜 that ...|とても〜なので…
+8|What do you do?|お仕事は何ですか。
+8|You can count on me.|任せてください。
+5|hand down 〜|〜を(後世に)伝える
+5|hand out 〜|〜を配る
+7|on earth|(疑問文で)いったい全体
+5|make up for 〜|〜の埋め合わせをする
+5|try out 〜|〜を試してみる
+5|go off|(警報などが)鳴る、爆発する
+5|point out 〜|〜を指摘する
+5|deal with 〜|〜を扱う、〜に対処する
+5|live up to 〜|(期待など)に応える
+7|on second thought|よく考えてみると
+8|Can you do me a favor?|お願いを聞いてもらえますか。
+7|either of 〜|〜のどちらか
+5|prefer A to B|BよりAを好む
+7|all at once|突然、一斉に
+7|for the sake of 〜|〜のために
+7|more or less|多かれ少なかれ、だいたい
+5|pay back 〜|〜を返済する
+5|catch fire|火がつく
+8|Let me see.|ええと。
+5|call off 〜|〜を中止する
+5|see to 〜|〜を引き受ける、〜に気を配る
+</script>
+<script type="text/plain" id="data-2">
+2|spacious|広々とした
+1|allowance|手当、小遣い
+2|reluctant|気が進まない
+2|immature|未熟な
+1|coeducation|男女共学
+3|ideally|理想的には
+1|bystander|傍観者
+1|shift|変化、交替勤務
+1|defect|欠陥
+2|exotic|異国風の
+2|alert|油断のない
+1|grip|しっかり握ること、理解
+0|consent|同意する
+1|skepticism|懐疑心
+1|inquiry|問い合わせ、調査
+2|peculiar|奇妙な、特有の
+2|barren|不毛の
+2|evident|明白な
+1|morality|道徳
+1|settlement|解決、入植地
+1|commuter|通勤者
+1|sewage|下水
+1|lawsuit|訴訟
+0|conflict|対立する、矛盾する
+3|densely|密集して
+0|alert|警告する
+1|temper|気質、機嫌
+1|innovation|革新
+1|master's degree|修士号
+0|yield|産出する、屈する
+1|alien|宇宙人、外国人
+2|magnetic|磁気の
+1|capitalism|資本主義
+1|caregiver|介護者
+1|dairy|乳製品、酪農場
+1|bruise|あざ
+1|tolerance|寛容、忍耐
+3|technically|技術的に、厳密には
+2|insufficient|不十分な
+3|extensively|広範囲に
+0|condemn|非難する
+1|endurance|忍耐力
+1|genome|ゲノム
+1|hormone|ホルモン
+2|obligatory|義務的な
+0|provoke|引き起こす、怒らせる
+1|downturn|景気の下降
+2|hectic|非常に忙しい
+1|artery|動脈
+0|violate|(法律などを)破る
+2|dense|密集した、濃い
+0|alternate|交互に行う
+2|indispensable|不可欠な
+0|dedicate|ささげる
+1|abuse|乱用、虐待
+2|merciful|慈悲深い
+0|transmit|伝える、送信する
+2|exceptional|例外的な、特に優れた
+0|tune|調律する、合わせる
+0|revise|改訂する、修正する
+1|hospitality|もてなし
+1|rash|発疹
+2|tasteless|味のない、悪趣味な
+0|recruit|新しく採用する
+1|acceptance|受け入れ
+2|nuclear|核の、原子力の
+0|question|質問する、疑う
+2|overwhelming|圧倒的な
+1|diplomat|外交官
+1|lifespan|寿命
+0|seize|つかむ、押収する
+1|recruitment|新人採用
+0|fund|資金を提供する
+1|virtue|美徳、長所
+1|notification|通知
+0|sketch|スケッチする
+1|outcome|結果
+1|isolation|孤立
+1|robe|ローブ
+1|nucleus|核
+1|strap|ひも、つり革
+1|simplicity|簡単さ、質素
+3|psychologically|心理的に
+1|toxin|毒素
+1|lamp|ランプ
+1|outbreak|(戦争・病気の)発生
+2|ceaseless|絶え間ない
+3|comparatively|比較的
+0|resort|(手段に)訴える
+2|literal|文字どおりの
+0|misunderstand|誤解する
+2|unexpected|予期しない
+1|exposure|さらされること
+1|geology|地質学
+0|mimic|まねる
+2|sufficient|十分な
+1|attachment|愛着、添付ファイル
+2|tense|緊張した
+1|gratitude|感謝
+1|vacuum|真空
+0|acquire|獲得する、習得する
+1|criterion|(判断の)基準
+1|sector|(経済などの)部門
+1|pollen|花粉
+2|solitary|孤独な、単独の
+0|conceive|思いつく
+1|environmentalist|環境保護論者
+1|overtime|残業
+1|insult|侮辱
+2|sophisticated|洗練された、精巧な
+1|cliché|決まり文句
+1|hymn|賛美歌
+1|remains|遺跡、遺体
+1|rivalry|競争、対抗
+0|oversee|監督する
+2|poetic|詩的な
+0|omit|省略する
+2|monotonous|単調な
+0|emerge|現れる
+0|execute|実行する、処刑する
+1|aptitude|適性
+1|trauma|心的外傷
+1|competence|能力
+1|razor|かみそり
+1|photosynthesis|光合成
+0|kneel|ひざまずく
+1|uncertainty|不確実性
+2|overdue|期限の過ぎた
+2|unstable|不安定な
+0|isolate|孤立させる
+0|shed|(涙・葉などを)落とす
+1|vote|投票、票
+1|legislation|法律、立法
+1|laziness|怠惰
+1|suspicion|疑い
+2|seasonal|季節的な
+1|depression|不況、憂うつ
+0|simulate|模擬実験をする
+1|restriction|制限
+2|unprecedented|前例のない
+1|regulation|規則、規制
+1|longitude|経度
+1|developer|開発業者
+1|wavelength|波長
+1|hydrogen|水素
+1|subsidy|補助金
+3|jointly|共同で
+1|gender equality|男女平等
+1|ritual|儀式
+2|defective|欠陥のある
+0|disable|無効にする、障害を負わせる
+1|compartment|仕切った区画、客室
+1|anniversary|記念日
+0|starve|飢える
+0|scrape|こすり取る
+0|boast|自慢する
+1|nomination|指名
+1|priest|聖職者
+0|retreat|退却する
+1|undergraduate|(大学の)学部生
+1|fermentation|発酵
+3|randomly|無作為に
+1|well-being|幸福、健康
+1|medication|薬物(治療)
+1|scarcity|不足
+1|venue|開催場所
+1|significance|重要性、意義
+0|mate|つがいになる
+0|complicate|複雑にする
+0|inhabit|住む
+1|exploration|探検、探査
+1|proportion|割合、釣り合い
+0|haunt|(幽霊が)出る、つきまとう
+2|rational|合理的な、理性的な
+1|suspension|一時停止
+1|interpretation|解釈、通訳
+1|refreshments|軽い飲食物
+1|complex|複合施設、コンプレックス
+0|assign|割り当てる、任命する
+2|implicit|暗黙の
+2|hollow|空洞の
+2|lively|活発な
+1|violation|違反
+0|detach|取り外す
+2|deliberate|故意の、慎重な
+1|refrigeration|冷蔵
+1|archaeology|考古学
+1|lunar eclipse|月食
+2|addicted|中毒の、夢中の
+1|encryption|暗号化
+1|tissue|(生物の)組織、ティッシュ
+2|dynamic|活動的な
+1|artifact|(人工の)遺物
+0|worsen|悪化する
+1|equator|赤道
+0|convict|有罪とする
+1|possession|所有(物)
+1|nightmare|悪夢
+1|suspect|容疑者
+0|compensate|補償する、埋め合わせる
+3|nonetheless|それにもかかわらず
+0|inhibit|抑制する
+2|exclusive|独占的な、高級な
+0|infer|推論する
+1|boundary|境界(線)
+2|trustworthy|信頼できる
+2|partial|部分的な、不公平な
+1|voltage|電圧
+1|terminal|終着駅、ターミナル
+1|excerpt|抜粋
+1|extracurricular activity|課外活動
+2|immoral|不道徳な
+1|barrel|たる
+0|collaborate|共同で行う
+1|excursion|遠足、小旅行
+1|petition|嘆願(書)
+0|recall|思い出す、回収する
+0|patrol|巡回する
+2|dominant|支配的な、優勢な
+1|deficiency|不足、欠乏
+0|conserve|保護する、節約する
+1|inventory|在庫、目録
+1|enrollment|入学、登録(者数)
+1|grant|助成金
+1|prisoner|囚人
+0|abolish|廃止する
+2|modest|謙虚な、控えめな
+2|robust|頑丈な、活力のある
+1|dilemma|板挟み、ジレンマ
+0|portray|描く
+2|orderly|整然とした
+3|passionately|情熱的に
+0|astonish|驚かせる
+1|dominance|優勢
+0|specify|明確に述べる
+1|accounting|会計
+1|stroke|脳卒中、一打
+2|inappropriate|不適切な
+1|scholar|学者
+0|overwhelm|圧倒する
+0|feast|ごちそうを食べる
+2|concrete|具体的な
+1|administrator|管理者
+3|presumably|おそらく
+0|await|待つ
+2|prosperous|繁栄している
+2|impatient|我慢できない
+2|desirable|望ましい
+3|moderately|適度に
+2|legitimate|正当な
+1|appreciation|感謝、鑑賞、評価
+1|subculture|下位文化
+2|sticky|べたつく
+1|territory|領土
+0|endure|耐える
+1|variable|変数
+1|explosion|爆発
+0|stem|(〜から)生じる
+2|breathtaking|息をのむような
+1|journalism|ジャーナリズム
+0|preach|説教する
+3|genetically|遺伝的に
+0|incorporate|組み込む、取り入れる
+1|entrepreneur|起業家
+1|biodiversity|生物多様性
+0|classify|分類する
+3|globally|世界的に
+2|insecure|不安定な、自信のない
+2|reckless|無謀な
+0|enrich|豊かにする
+2|sensational|世間を驚かせる
+1|vocational school|専門学校
+2|gross|総計の、ひどい
+0|obsess|(考えなどが)取りつく、悩ませる
+1|compromise|妥協
+1|hut|小屋
+1|dedication|献身
+2|present-day|現代の
+1|scandal|醜聞
+0|sympathize|同情する
+1|sociology|社会学
+3|allegedly|伝えられるところによれば
+2|progressive|進歩的な
+2|shameful|恥ずべき
+1|popularity|人気
+1|biotechnology|生命工学
+2|sacred|神聖な
+2|marginal|わずかな、周辺の
+1|feedback|反応、意見
+0|diminish|減少する
+1|absurdity|ばかばかしさ
+1|spacecraft|宇宙船
+0|cling|しがみつく
+0|aid|援助する
+1|counterfeit|偽造品
+1|counselor|相談員
+1|spectacle|壮観、見もの
+1|amnesia|記憶喪失
+1|smog|スモッグ
+2|hospitable|もてなしのよい
+1|chemical reaction|化学反応
+4|providing|〜という条件で
+1|perspective|見方、観点
+1|sample|見本、標本
+1|preservation|保存
+0|contradict|矛盾する
+1|terminology|専門用語
+1|peer|同輩、仲間
+2|spectacular|壮観な
+2|worn-out|使い古した
+0|lack|欠いている
+1|logging|伐採
+0|steer|操縦する
+2|tremendous|とてつもない
+1|hay fever|花粉症
+1|apparatus|器具、装置
+0|grind|(粉に)ひく
+1|pyramid|ピラミッド
+1|breakdown|故障、崩壊
+2|disastrous|悲惨な
+2|inadequate|不十分な
+1|nursery|保育所
+0|perceive|知覚する、気づく
+0|dissolve|溶ける、解散する
+2|underground|地下の
+1|slavery|奴隷制度
+0|tailor|(目的に)合わせる
+2|abstract|抽象的な
+0|characterize|特徴づける
+1|precipitation|降水量
+1|realm|領域
+0|deteriorate|悪化する
+1|ozone layer|オゾン層
+1|pessimism|悲観主義
+1|outskirts|(町の)外れ
+0|justify|正当化する
+1|reform|改革
+1|amendment|修正
+1|federation|連盟
+2|unavailable|利用できない
+1|ownership|所有権
+0|tolerate|我慢する、許容する
+1|carriage|馬車、客車
+2|adjacent|隣接した
+2|comparative|比較の
+0|coordinate|調整する
+0|designate|指定する
+1|diversity|多様性
+1|formation|形成
+1|decency|礼儀正しさ、良識
+2|so-called|いわゆる
+1|scope|範囲、余地
+0|outweigh|〜より重要である
+1|compassion|思いやり
+0|prosper|繁栄する
+0|collide|衝突する
+2|occasional|時折の
+2|unacceptable|受け入れられない
+1|trash can|ごみ箱
+1|counterpart|対応する人・もの
+2|alarming|憂慮すべき
+1|objective|目的
+2|coherent|首尾一貫した
+1|exclusion|除外
+0|precede|先行する
+0|license|許可する
+1|starch|でんぷん
+0|widen|広げる
+0|migrate|移動する、移住する
+2|irrational|不合理な
+1|feast|ごちそう、祝宴
+1|faith|信頼、信仰
+0|trip|つまずく
+1|boycott|不買運動
+1|plot|(物語の)筋
+2|invisible|目に見えない
+1|cruelty|残酷さ
+2|striking|著しい、目立つ
+2|full-time|常勤の
+1|personnel|職員、人事部
+1|prejudice|偏見
+1|technician|技術者
+1|remedy|治療法、解決策
+3|collectively|集団で、全体として
+3|substantially|かなり、実質的に
+0|double|2倍にする
+1|pandemic|世界的流行病
+2|keen|熱心な、鋭い
+1|parasite|寄生虫
+0|fine|罰金を科す
+2|fierce|激しい、どう猛な
+1|consciousness|意識
+2|timid|臆病な
+1|hypnosis|催眠
+1|curator|学芸員
+2|substantial|かなりの、実質的な
+2|deadly|致命的な
+1|celebration|祝賀
+1|junk|がらくた
+3|vertically|垂直に
+1|publicity|宣伝、評判
+3|aggressively|積極的に、攻撃的に
+1|compound|化合物
+0|modify|修正する
+1|fluctuation|変動
+1|hardware|ハードウェア、金物
+2|chronic|慢性の
+1|sprain|捻挫
+2|undergraduate|学部生の
+1|sequence|連続、順序
+2|impractical|実用的でない
+3|radically|根本的に
+1|discharge|解放、排出
+4|provided that|〜という条件で
+0|arise|生じる
+1|legacy|遺産
+0|intensify|強める
+1|pasture|牧草地
+0|suspend|一時停止する、つるす
+0|coincide|同時に起こる、一致する
+3|arguably|ほぼ間違いなく
+1|modesty|謙虚さ
+0|collapse|崩壊する、倒れる
+1|heritage|遺産
+2|ongoing|進行中の
+1|obituary|死亡記事
+0|exaggerate|誇張する
+2|gloomy|陰気な
+2|compatible|両立できる、互換性のある
+0|dive|飛び込む
+1|bond|債券、絆
+1|landfill|埋立地
+2|contradictory|矛盾した
+0|resign|辞職する
+1|premiere|初演、初公開
+1|toll|通行料、犠牲者数
+2|inborn|生まれつきの
+1|emergence|出現
+2|hesitant|ためらいがちな
+0|tackle|取り組む
+1|timber|木材
+2|lasting|長続きする
+1|merchandise|商品
+1|framework|枠組み
+1|rubber|ゴム
+1|audit|会計監査
+1|rehearsal|リハーサル
+0|insure|保険をかける
+0|unify|統一する
+1|draft|下書き、すきま風
+1|board of directors|取締役会
+1|probability|確率
+2|eligible|資格のある
+1|logistics|物流
+1|simulation|模擬実験
+2|rewarding|やりがいのある
+1|neglect|怠慢、放置
+1|vanity|虚栄心
+1|symmetry|左右対称
+3|universally|普遍的に
+3|objectively|客観的に
+0|implement|実行する
+2|mechanical|機械の、機械的な
+1|termite|シロアリ
+0|command|命令する
+0|slam|バタンと閉める
+2|abundant|豊富な
+1|recession|不景気
+1|aggression|攻撃(性)
+0|legalize|合法化する
+0|despise|軽蔑する
+1|paddle|(カヌーの)かい
+1|coverage|報道、適用範囲
+3|financially|財政的に
+0|issue|発行する
+1|expenditure|支出
+1|autism|自閉症
+2|incomplete|不完全な
+1|revival|復活
+3|drastically|徹底的に、大幅に
+1|blessing|恵み、祝福
+1|columnist|コラムニスト
+0|diagnose|診断する
+0|undergo|経験する、受ける
+1|takeover|買収
+1|solution|解決策、溶液
+1|stereotype|固定観念
+1|coincidence|偶然の一致
+1|ethics|倫理
+2|biased|偏った
+3|casually|気軽に、何気なく
+3|consistently|一貫して
+0|sustain|維持する
+1|angle|角度
+3|considerably|かなり
+2|coastal|沿岸の
+0|duplicate|複製する
+1|motive|動機
+1|stamina|持久力
+1|urgency|緊急性
+1|department|部門、学科
+2|persistent|粘り強い、しつこい
+1|dictatorship|独裁
+3|statistically|統計的に
+3|unwillingly|嫌々ながら
+0|devise|考案する
+2|conservative|保守的な、控えめな
+0|revive|復活させる、生き返る
+2|visually impaired|視覚障害のある
+0|dominate|支配する
+1|catastrophe|大災害
+3|instantly|即座に
+1|prediction|予測
+2|skeptical|懐疑的な
+1|ditch|溝
+1|unemployment|失業
+1|prototype|試作品
+1|submission|提出、服従
+0|crush|押しつぶす
+1|nutrient|栄養素
+1|notion|概念、考え
+2|rotten|腐った
+1|retailer|小売業者
+2|refreshing|さわやかな
+0|distort|ゆがめる
+1|governor|知事
+1|heart attack|心臓発作
+1|privilege|特権
+0|penetrate|貫く、浸透する
+0|scatter|まき散らす
+1|civilian|民間人
+2|bulky|かさばる
+2|inclined|〜したい気がする
+0|clarify|明確にする
+1|dishwasher|食器洗い機
+0|acknowledge|認める
+1|archaeologist|考古学者
+2|humid|湿気の多い
+0|dispute|議論する、異議を唱える
+0|negotiate|交渉する
+1|discipline|規律、学問分野
+1|guardian|保護者
+1|embassy|大使館
+3|indirectly|間接的に
+1|settler|入植者
+2|grand|壮大な
+0|lease|賃貸しする、賃借りする
+1|initiative|主導権、自発性
+2|consistent|一貫した
+0|notify|通知する
+1|abdomen|腹部
+3|internationally|国際的に
+1|heater|暖房器具
+1|philosopher|哲学者
+0|demolish|取り壊す
+1|rehabilitation|リハビリ、社会復帰
+1|sake|ため、目的
+1|vomiting|嘔吐
+1|residence|住宅、居住
+1|erosion|浸食
+1|automation|自動化
+0|substitute|代わりに使う
+2|beloved|最愛の
+2|diplomatic|外交の
+0|furnish|家具を備えつける
+1|lava|溶岩
+1|pest|害虫
+3|comfortably|快適に
+2|agricultural|農業の
+1|stability|安定
+3|promptly|すぐに、即座に
+1|caretaker|管理人、世話をする人
+2|optional|任意の、選択できる
+1|astronomer|天文学者
+0|toss|軽く投げる
+0|descend|下る
+1|plaza|広場
+0|dispose|処分する
+1|jail|刑務所
+1|spot|場所、斑点
+0|value|高く評価する
+0|withdraw|引き出す、撤退する
+1|diploma|卒業証書、修了証書
+1|activist|活動家
+1|monopoly|独占
+3|illegally|違法に
+2|intact|損なわれていない
+1|dialect|方言
+1|adolescence|青年期
+3|environmentally|環境に関して
+2|immense|巨大な、計り知れない
+2|solar|太陽の
+0|amend|修正する
+1|recruit|新入社員、新人
+1|violence|暴力
+1|distraction|気を散らすもの
+0|dare|思い切って〜する
+2|corporate|企業の
+1|hardship|苦難
+2|disturbing|不安にさせる
+1|maintenance|維持、整備
+0|verify|確かめる
+2|affordable|手頃な価格の
+1|saliva|唾液
+1|collision|衝突
+0|insert|差し込む
+1|bankruptcy|破産
+0|enclose|同封する、囲む
+2|irresponsible|無責任な
+0|nominate|指名する、推薦する
+1|laborer|(肉体)労働者
+0|digest|消化する
+0|abuse|乱用する、虐待する
+2|restricted|制限された
+0|accomplish|成し遂げる
+0|distribute|分配する
+2|unwilling|気が進まない
+2|literate|読み書きのできる
+0|embrace|抱きしめる、受け入れる
+0|evolve|進化する
+1|trainee|研修生
+0|submerge|水没させる
+3|sufficiently|十分に
+1|monarchy|君主制
+0|convey|伝える、運ぶ
+1|incidence|発生率
+1|apparel|衣料品
+2|intimate|親密な
+1|hypothesis|仮説
+1|viewpoint|観点
+1|fragment|破片
+0|alter|変える
+1|algae|藻類
+1|attorney|弁護士
+0|weaken|弱める
+1|branch office|支店
+2|municipal|市の、地方自治体の
+1|remainder|残り
+1|precaution|予防措置
+0|nourish|栄養を与える
+0|initiate|始める
+1|adversity|逆境
+1|trial|裁判、試み
+2|symbolic|象徴的な
+1|warrior|戦士
+1|resignation|辞職
+0|expire|期限が切れる
+1|interest rate|金利
+0|strain|無理に使う、緊張させる
+1|sophistication|洗練
+2|migratory|移動性の、渡りをする
+0|offend|怒らせる
+1|panic|恐慌、パニック
+1|metabolism|新陳代謝
+1|sustainability|持続可能性
+1|bulk|大部分、大きさ
+1|bureau|事務局
+0|withstand|耐える
+1|credibility|信頼性
+2|ethical|倫理的な
+1|measurement|測定
+1|rumor|うわさ
+2|ambiguous|曖昧な
+1|geologist|地質学者
+1|dispute|論争
+0|induce|引き起こす、誘う
+1|tumor|腫瘍
+3|inherently|本質的に
+1|integrity|誠実さ
+1|inheritance|相続、遺産
+0|cease|やめる、終わる
+1|antibiotic|抗生物質
+1|correspondence|通信、文通
+1|orchard|果樹園
+1|ruling|判決
+0|assess|評価する
+1|pension|年金
+1|digestion|消化
+3|intentionally|故意に
+0|accumulate|蓄積する
+1|epidemic|(病気の)流行
+3|hastily|急いで、慌てて
+1|deficit|赤字、不足
+1|patch|継ぎ、小さな土地
+1|authorization|許可、公認
+1|telecommuting|在宅勤務
+2|ultimate|究極の、最終的な
+1|generosity|気前のよさ
+1|jealousy|嫉妬
+1|skyscraper|超高層ビル
+2|integral|不可欠な
+1|bibliography|参考文献一覧
+1|AIDS|エイズ
+1|solar panel|太陽電池パネル
+1|pharmacist|薬剤師
+2|ecological|生態学の、環境保護の
+0|infect|感染させる
+0|contrast|対比させる
+1|implication|含意、影響
+3|domestically|国内で
+1|incentive|動機、刺激策
+3|broadly|大まかに、広く
+1|cupboard|食器棚
+0|worship|崇拝する
+2|vain|無駄な、うぬぼれの強い
+1|pilgrimage|巡礼
+0|devastate|壊滅させる
+1|anthropologist|人類学者
+2|up-to-date|最新の
+1|customs|税関、関税
+2|mere|単なる
+2|fertile|肥沃な
+1|membership|会員であること、会員資格
+1|impulse|衝動
+1|armor|よろい
+1|congress|議会
+1|wreck|難破船、残骸
+0|accommodate|収容する、宿泊させる
+1|cuisine|料理(法)
+1|frontier|辺境、最先端
+0|derive|引き出す、由来する
+0|disguise|変装させる
+2|restless|落ち着かない
+0|found|設立する
+0|imply|暗に示す
+1|discrepancy|食い違い
+1|input|入力
+3|inadvertently|うっかり
+1|navigation|航海術、ナビゲーション
+2|prehistoric|有史以前の
+1|wartime|戦時
+1|assault|襲撃
+1|inequality|不平等
+2|sleepless|眠れない
+2|outdated|時代遅れの
+1|sanctuary|聖域、保護区
+0|originate|始まる、起源がある
+1|equation|方程式
+1|offspring|(動物の)子、子孫
+1|prose|散文
+0|pose|(問題を)引き起こす、ポーズをとる
+1|questionnaire|アンケート
+2|commonplace|ありふれた
+1|fatigue|疲労
+0|flee|逃げる
+1|leadership|指導力
+1|breakthrough|飛躍的進歩
+1|successor|後継者
+1|kingdom|王国
+1|hearing|聴力
+1|allegation|(証拠のない)主張
+2|sympathetic|同情的な
+1|admission|入学、入場(料)
+1|venture|冒険的事業
+0|defy|無視する、逆らう
+2|profound|深い、深刻な
+1|commodity|商品、日用品
+1|earnings|収入、所得
+2|competent|有能な
+1|tariff|関税
+0|drift|漂う
+2|nutritious|栄養のある
+1|domain|領域
+4|given|〜を考慮すると
+2|psychological|心理的な
+1|cultivation|栽培、耕作
+2|trivial|ささいな
+2|decisive|決定的な
+1|installation|設置
+1|harmony|調和
+0|disclose|公表する
+1|creation|創造
+0|prescribe|処方する
+1|blaze|炎、火災
+1|accomplishment|業績、達成
+1|crew|乗組員
+2|secular|世俗の
+0|interfere|干渉する、邪魔をする
+1|satire|風刺
+2|suspicious|疑わしい、疑い深い
+1|ore|鉱石
+1|collapse|崩壊
+1|surveillance|監視
+0|bind|縛る
+1|assessment|評価
+3|swiftly|素早く
+1|token|しるし
+1|distribution|分配、分布
+0|inject|注射する
+3|spontaneously|自発的に、自然に
+2|lucrative|もうかる
+1|transmission|伝達、送信
+0|stain|しみをつける
+0|bid|入札する
+0|compile|編集する、まとめる
+2|confidential|秘密の
+1|malaria|マラリア
+0|erase|消す
+3|subsequently|その後
+0|reproduce|複製する、繁殖する
+0|amount|(総計)〜に達する
+1|irrigation|かんがい
+0|rehearse|リハーサルをする
+3|intensely|激しく
+3|inevitably|必然的に
+1|feasibility|実現可能性
+1|province|州、地方
+0|fake|偽造する、見せかける
+1|Renaissance|ルネサンス
+1|ideology|イデオロギー
+1|adjustment|調整
+1|flock|(鳥・羊の)群れ
+1|bachelor|独身男性、学士
+1|inflation|インフレ
+0|manipulate|操作する
+3|exceptionally|例外的に、非常に
+1|output|生産高
+0|embark|乗り出す
+1|norm|規範、標準
+1|constellation|星座
+1|turnover|離職率、売上高
+0|weave|織る
+1|defense|防衛
+2|considerable|かなりの
+3|continuously|連続して
+1|stable|馬小屋
+1|restoration|修復、復元
+1|warmth|温かさ
+0|enhance|高める
+1|glimpse|ちらっと見えること
+1|latitude|緯度
+1|recipient|受取人
+1|malnutrition|栄養失調
+0|immigrate|(外国から)移住する
+1|circuit|回路
+0|compress|圧縮する
+2|scarce|乏しい
+3|mutually|相互に
+1|voter|有権者
+1|intensity|激しさ、強度
+1|fraud|詐欺
+4|notwithstanding|〜にもかかわらず
+0|fascinate|魅了する
+1|gear|用具、歯車
+1|supervisor|監督者
+2|revolutionary|革命的な
+0|erupt|噴火する
+1|perfection|完璧さ
+1|inn|宿屋
+1|wagon|荷馬車
+3|partially|部分的に
+2|futile|無駄な
+2|desperate|必死の、絶望的な
+1|anthem|賛歌
+2|sociable|社交的な
+0|flourish|栄える
+1|ethnic group|民族集団
+2|scenic|景色のよい
+1|prosperity|繁栄
+2|humble|謙虚な、質素な
+1|censorship|検閲
+0|prompt|促す
+0|alarm|不安にさせる、警報を出す
+0|undertake|引き受ける、着手する
+1|lodge|山小屋
+0|secure|確保する
+1|misconception|誤解
+2|metropolitan|大都市の
+2|cynical|冷笑的な
+2|simultaneous|同時の
+2|plausible|もっともらしい
+1|sulfur|硫黄
+0|prevail|広く行き渡る、勝る
+1|anticipation|予想、期待
+1|clash|衝突、対立
+2|legendary|伝説的な
+1|toddler|よちよち歩きの幼児
+1|facilitator|進行役
+1|intuition|直感
+1|ratio|比率
+2|racial|人種の
+0|arouse|呼び起こす、刺激する
+1|ecology|生態学、環境保護
+1|sacrifice|犠牲
+2|misleading|誤解を招く
+1|germ|細菌
+2|adequate|十分な、適切な
+2|strategic|戦略的な
+3|progressively|次第に
+2|subtle|微妙な
+0|activate|作動させる、活性化する
+1|investigator|調査員
+1|gross domestic product|国内総生産
+0|surrender|降伏する
+1|corruption|汚職
+1|hygiene|衛生
+0|maximize|最大限にする
+2|tame|飼いならされた
+1|zip code|郵便番号
+2|unconscious|意識を失った、無意識の
+1|ministry|省
+1|reliability|信頼性
+0|persist|続く、固執する
+0|endanger|危険にさらす
+1|excavation|発掘
+1|commission|手数料、委員会
+4|seeing that|〜であるからには
+1|superiority|優越
+1|beverage|飲み物
+2|doubtful|疑わしい
+3|presently|現在、まもなく
+2|clumsy|不器用な
+0|plunge|突っ込む、急落する
+0|bounce|弾む
+1|quota|割り当て量
+0|sentence|判決を下す
+1|trust|信頼
+1|astonishment|驚き
+2|notorious|悪名高い
+1|eclipse|(太陽・月の)食
+1|accordance|一致
+1|delegate|代表者
+2|uncertain|不確かな
+3|excessively|過度に
+1|dimension|寸法、側面、次元
+1|joint|関節
+3|beforehand|前もって
+0|facilitate|容易にする
+1|disorder|(心身の)不調、混乱
+1|probe|探査機
+2|stiff|堅い、こわばった
+1|engagement|婚約、約束、関与
+1|transition|移行
+0|compromise|妥協する
+1|capability|能力
+2|frightening|ぞっとさせる
+2|statistical|統計の
+1|native species|在来種
+2|prevalent|広く行き渡った
+2|tangible|有形の、明白な
+2|impolite|失礼な
+0|render|〜にする、与える
+0|comprehend|理解する
+2|democratic|民主的な
+0|resume|再開する
+2|arrogant|傲慢な
+2|abnormal|異常な
+1|primate|霊長類
+1|magnitude|大きさ、重要性
+1|trademark|商標
+4|lest|〜しないように
+1|prosecutor|検察官
+1|industrialization|工業化
+1|perspiration|発汗
+1|conservation|保護、保存
+2|vertical|垂直の
+1|slave|奴隷
+1|donor|寄付者、臓器提供者
+1|revenue|歳入、収益
+3|continually|絶えず、頻繁に
+1|torch|たいまつ
+2|oral|口頭の、口の
+1|checkup|健康診断
+1|storytelling|物語を語ること
+1|metaphor|隠喩
+2|extensive|広範囲の
+3|deadly|極度に
+1|premium|保険料、割増金
+1|cognition|認知
+2|preferable|好ましい
+0|cruise|巡航する、船旅をする
+0|guard|守る、警備する
+2|residential|住宅の
+1|remark|発言
+2|governmental|政府の
+0|devote|ささげる
+1|antibody|抗体
+1|curriculum|教育課程
+3|historically|歴史的に
+1|disapproval|不賛成
+1|testimony|証言
+0|retrieve|取り戻す、検索する
+1|vacancy|空き、欠員
+1|sensor|センサー
+2|flawless|完璧な、傷のない
+0|reinforce|補強する
+3|adequately|十分に、適切に
+0|strip|はぐ
+0|grasp|しっかりつかむ、理解する
+2|elaborate|手の込んだ
+2|devoted|献身的な
+0|testify|証言する
+1|boom|好景気、急増
+1|murder|殺人
+4|per capita|1人当たり
+1|start-up|新興企業
+1|mug|マグカップ
+1|idiom|慣用句
+1|utility|公共サービス(電気・ガス・水道など)
+2|regional|地域の
+0|administer|管理する、投与する
+1|ancestry|家系
+3|chemically|化学的に
+0|underestimate|過小評価する
+2|disposable|使い捨ての
+0|compliment|褒める
+0|impose|課す
+1|stove|こんろ、ストーブ
+1|particle|粒子
+0|emigrate|(外国へ)移住する
+2|moderate|適度な
+1|utensil|(台所)用具
+1|pursuit|追求
+1|pier|桟橋
+1|distinction|区別
+0|integrate|統合する
+1|reproduction|繁殖、複製
+1|herd|(牛などの)群れ
+1|validity|妥当性、有効性
+0|multiply|掛ける、増殖する
+1|perception|知覚、認識
+1|punishment|罰
+0|discard|捨てる
+0|murder|殺害する
+3|enormously|非常に
+1|estate|地所、財産
+1|compensation|補償(金)
+1|aging|老化
+1|adaptation|適応、脚色
+0|weed|草取りをする
+1|climate change|気候変動
+1|prestige|名声
+0|intervene|介入する
+0|distract|気を散らす
+1|tuition|授業料
+1|reservoir|貯水池
+1|density|密度
+1|layoff|一時解雇
+3|nationwide|全国的に
+2|ineffective|効果のない
+0|encounter|出くわす
+1|kidney|腎臓
+0|subtract|引く、差し引く
+1|attendant|係員、案内係
+1|litter|散らかったごみ
+0|frown|眉をひそめる
+0|enroll|入学する、登録する
+2|liberal|自由主義の、寛大な
+1|constitution|憲法、構成
+1|collection|収集(品)
+1|acid|酸
+0|slice|薄く切る
+1|gravel|砂利
+1|electron|電子
+0|foresee|予見する
+2|inevitable|避けられない
+0|rot|腐る
+1|widow|未亡人
+1|leftovers|食べ残し、残り物
+3|economically|経済的に
+1|admiration|称賛
+1|ranch|大牧場
+2|adolescent|青年期の
+1|attire|服装
+1|patent|特許
+1|fairy tale|おとぎ話
+0|refrain|控える
+0|innovate|革新する
+2|atomic|原子(力)の
+0|confront|立ち向かう、直面させる
+1|inhabitant|住民
+2|straightforward|単純な、率直な
+2|explosive|爆発性の
+1|elimination|除去
+1|leaflet|ちらし
+1|tendency|傾向
+1|resistance|抵抗
+2|notable|注目に値する
+1|inconvenience|不便
+1|crossroads|十字路
+2|archaeological|考古学の
+1|nursing home|老人ホーム
+0|proclaim|宣言する
+1|mosque|モスク
+1|genre|ジャンル
+3|exclusively|もっぱら、独占的に
+1|illusion|錯覚、幻想
+1|liability|責任、負債
+1|precision|正確さ
+0|swell|膨らむ
+1|gap|隔たり、すき間
+3|markedly|著しく
+1|asset|資産、強み
+1|bribe|賄賂
+1|carbon footprint|二酸化炭素排出量
+1|addiction|中毒、依存症
+1|commencement|卒業式、開始
+1|premises|敷地、構内
+2|contagious|伝染性の
+1|vulnerability|もろさ
+1|obligation|義務
+3|undoubtedly|疑いなく
+1|thesis|論文、主張
+1|fluency|流ちょうさ
+1|antenna|アンテナ、触角
+1|textile|織物
+0|merge|合併する
+0|overestimate|過大評価する
+1|fleet|艦隊、(会社の)保有車両
+1|rage|激怒
+1|lifestyle|生活様式
+0|exhaust|疲れ果てさせる、使い尽くす
+0|ensure|確実にする
+1|spouse|配偶者
+2|administrative|管理の、行政の
+2|intensive|集中的な
+2|premature|時期尚早の
+2|authentic|本物の
+2|retired|退職した
+2|compulsory|義務的な、必修の
+3|unconsciously|無意識に
+1|depletion|枯渇
+1|sanitation|公衆衛生
+1|hesitation|ためらい
+1|anesthesia|麻酔
+1|predecessor|前任者
+2|plentiful|豊富な
+1|controversy|論争
+0|renovate|改装する
+2|valid|有効な、妥当な
+1|transit|輸送、通過
+2|tedious|退屈な
+0|retain|保持する
+0|note|注意する、書き留める
+1|vein|静脈
+0|back|支持する、後退させる
+1|larva|幼虫
+1|merger|合併
+3|harshly|厳しく
+0|betray|裏切る
+1|breeding|繁殖
+1|liberty|自由
+0|interact|交流する、相互に作用する
+2|beneficial|有益な
+4|assuming|〜と仮定すると
+1|hazard|危険(要素)
+2|prone|〜しがちな
+1|emission|排出
+1|dementia|認知症
+2|linguistic|言語の
+2|fragile|壊れやすい
+1|zeal|熱意
+0|unpack|荷を解く
+1|intake|摂取(量)
+0|undermine|弱める、損なう
+0|dump|投げ捨てる
+2|humane|人道的な
+1|craftsmanship|職人技
+0|boost|高める、押し上げる
+1|layer|層
+0|reassure|安心させる
+1|humanity|人類、人間性
+1|broker|仲買人
+2|worthwhile|やりがいのある
+1|naturalist|自然研究家
+1|paralysis|麻痺
+2|supreme|最高の
+0|assert|断言する
+1|offense|違反、攻撃
+1|diameter|直径
+2|durable|耐久性のある
+1|friction|摩擦
+1|clarity|明快さ
+1|drawback|欠点
+1|refugee|難民
+1|dynasty|王朝
+1|wrinkle|しわ
+2|miserable|みじめな
+2|diverse|多様な
+4|albeit|〜ではあるが
+3|strategically|戦略的に
+1|discourse|談話
+0|breach|(法律・約束を)破る
+1|stimulus|刺激
+2|external|外部の
+0|speculate|推測する
+0|remodel|改築する
+1|custody|保護、拘留
+2|respectful|敬意を表する
+1|juror|陪審員
+2|marvelous|すばらしい
+1|enzyme|酵素
+1|burden|重荷、負担
+2|prolonged|長引く
+1|persistence|粘り強さ
+0|swear|誓う、ののしる
+1|anecdote|逸話
+1|surroundings|周囲の環境
+2|countless|無数の
+1|rainfall|降雨(量)
+0|evaluate|評価する
+2|verbal|言葉の、口頭の
+2|equivalent|同等の
+0|opt|選ぶ
+1|bonus|ボーナス
+2|ethnic|民族の
+1|mining|採鉱
+1|shipment|発送(品)
+0|discharge|解放する、排出する
+1|ambiguity|曖昧さ
+1|identification|身分証明(書)
+3|respectively|それぞれ
+0|browse|ざっと見る、閲覧する
+1|combination|組み合わせ
+1|bid|入札
+1|hiker|ハイキングをする人
+0|dwell|住む
+0|mature|成熟する
+1|clone|クローン
+0|regain|取り戻す
+1|enterprise|企業、事業
+2|earnest|真剣な
+0|conceal|隠す
+1|credit|信用、名誉、(大学の)単位
+1|frustration|いら立ち、挫折感
+1|taxpayer|納税者
+3|conversely|逆に
+2|irrelevant|無関係な
+0|nod|うなずく
+2|inaccurate|不正確な
+0|mislead|誤解させる
+4|granted|仮に〜だとしても
+0|curl|巻く、丸める
+1|foresight|先見の明
+0|gaze|じっと見つめる
+2|distinctive|独特の
+1|interference|干渉、妨害
+1|triumph|大勝利
+0|displace|取って代わる、追い出す
+1|negotiation|交渉
+1|abolition|廃止
+0|deprive|奪う
+2|drastic|思い切った、抜本的な
+0|comprise|〜から成る
+1|blood vessel|血管
+1|logic|論理
+1|shed|物置、小屋
+0|vanish|消える
+2|marine|海の
+3|explicitly|明確に
+1|migration|移動、移住
+1|discomfort|不快
+0|reconsider|考え直す
+2|credible|信用できる
+2|spare|予備の、余分な
+2|mandatory|義務的な
+1|organ|臓器、オルガン
+2|contrary|反対の
+1|machinery|機械類
+2|ample|十分な
+1|complexion|顔色
+2|indifferent|無関心な
+1|miracle|奇跡
+1|tropics|熱帯地方
+1|organ transplant|臓器移植
+1|gender|(社会的な)性、性差
+0|simplify|簡単にする
+1|spine|背骨
+2|envious|うらやんで
+1|meadow|牧草地
+1|shareholder|株主
+0|trigger|引き起こす
+1|filter|フィルター
+2|unrealistic|非現実的な
+0|draft|下書きする
+2|evolutionary|進化の
+1|liver|肝臓
+0|discourage|落胆させる、思いとどまらせる
+1|inspector|検査官
+1|taboo|タブー
+1|mammoth|マンモス
+0|confess|告白する、白状する
+2|genetic|遺伝(子)の
+0|equip|備えつける
+2|vigorous|精力的な
+1|flyer|ちらし
+0|assure|保証する、安心させる
+1|specimen|標本
+1|lens|レンズ
+1|household chores|家事
+1|duration|継続期間
+3|politically|政治的に
+1|famine|飢饉
+1|transformation|変化、変容
+1|ultraviolet rays|紫外線
+1|metropolis|大都市
+1|entertainment|娯楽
+1|congestion|混雑
+1|molecule|分子
+1|administration|管理、行政
+0|comply|(規則などに)従う
+2|prestigious|名声のある
+3|abundantly|豊富に
+2|obscure|はっきりしない、無名の
+1|alcohol|アルコール
+1|plague|疫病
+1|hostility|敵意
+2|enthusiastic|熱狂的な、熱心な
+0|prolong|長引かせる
+2|unanimous|満場一致の
+1|assistance|援助
+0|correspond|一致する、文通する
+4|whatsoever|(否定を強めて)まったく
+2|lethal|致死の
+1|status|地位、状態
+3|unanimously|満場一致で
+1|combustion|燃焼
+0|trim|刈り込む
+0|discipline|しつける、訓練する
+2|prominent|著名な、目立つ
+1|nitrogen|窒素
+0|advocate|主張する、擁護する
+2|prospective|見込みのある、将来の
+1|wardrobe|洋服だんす、持ち衣装
+2|subsequent|その後の
+0|reverse|逆にする
+2|dedicated|献身的な、専用の
+0|dispatch|派遣する、発送する
+2|hazardous|危険な
+1|prospect|見込み
+0|sacrifice|犠牲にする
+1|auction|競売
+1|poll|世論調査、投票
+1|finance|財政、金融
+1|parliament|議会
+1|debris|がれき、破片
+1|wholesale|卸売り
+2|wealthy|裕福な
+2|provincial|州の、地方の
+0|lessen|減らす
+0|program|プログラムを組む
+3|emotionally|感情的に
+1|mortgage|住宅ローン
+0|age|年を取る
+2|ignorant|無知な
+1|narrative|物語
+3|abruptly|突然に
+3|barefoot|裸足で
+0|appoint|任命する、指定する
+1|integration|統合
+2|bizarre|奇妙な
+0|address|(問題に)取り組む、話しかける
+1|linguistics|言語学
+2|wasteful|無駄の多い
+2|rigid|厳格な、堅い
+3|predominantly|主に
+1|literacy|読み書きの能力
+1|extension|延長、内線
+1|fuel efficiency|燃費
+1|solitude|(心地よい)孤独
+2|absurd|ばかげた
+0|depict|描く
+0|hinder|妨げる
+1|manufacturing|製造(業)
+4|supposing|もし〜としたら
+2|accustomed|慣れた
+1|physicist|物理学者
+1|disgust|嫌悪
+3|ironically|皮肉なことに
+2|sincere|誠実な
+2|autonomous|自律的な、自治の
+3|anxiously|心配して
+1|corridor|廊下
+3|artificially|人工的に
+0|sting|刺す
+0|tremble|震える
+0|shrink|縮む
+2|invaluable|極めて貴重な
+0|mount|登る、増す、取り付ける
+3|hence|それゆえに
+1|component|構成要素、部品
+1|onlooker|見物人
+1|diplomacy|外交
+3|alternatively|その代わりに
+1|interruption|中断
+1|contractor|請負業者
+1|tenant|賃借人
+1|altitude|高度
+0|allocate|割り当てる
+2|technological|科学技術の
+2|underlying|根本的な
+1|aisle seat|通路側の席
+1|optimism|楽観主義
+2|sole|唯一の
+1|glory|栄光
+2|functional|機能的な
+1|accusation|非難、告発
+1|retail|小売り
+1|carving|彫刻
+1|chamber|会議室、部屋
+1|human rights|人権
+2|liable|〜しがちな、責任がある
+0|deposit|預金する、置く
+0|quarrel|口論する
+2|underdeveloped|発展の遅れた
+1|substitute|代用品、代理人
+1|bulletin board|掲示板
+2|contemporary|現代の、同時代の
+1|racism|人種差別
+0|jeopardize|危険にさらす
+0|assemble|組み立てる、集まる
+0|soar|急上昇する
+1|sermon|説教
+1|consent|同意
+0|reunite|再会させる
+1|treaty|条約
+1|abundance|豊富さ
+1|courtesy|礼儀正しさ
+1|contamination|汚染
+3|noticeably|目立って
+1|pesticide|殺虫剤、農薬
+2|persuasive|説得力のある
+1|methane|メタン
+1|hemisphere|半球
+1|heir|相続人
+1|tapestry|つづれ織り
+1|prescription|処方箋
+1|sensation|感覚、大評判
+1|cathedral|大聖堂
+1|uniqueness|独自性
+0|accuse|非難する、告発する
+1|leisure|余暇
+0|tease|からかう
+0|extract|抜き取る、抽出する
+2|youthful|若々しい
+1|transcript|成績証明書、書き起こし
+2|alien|異質の、外国の
+1|manuscript|原稿
+1|thirst|喉の渇き
+2|nocturnal|夜行性の
+1|expertise|専門知識
+1|cluster|群れ、集団
+2|tempting|魅力的な、誘惑する
+0|contaminate|汚染する
+1|shovel|シャベル
+0|carve|彫る
+1|companion|仲間、連れ
+1|copyright|著作権
+1|vessel|(大型の)船、血管
+3|oddly|奇妙なことに
+1|mill|製粉所、工場
+2|biological|生物学の
+1|fort|とりで
+2|preliminary|予備の
+1|core|中心、核
+3|cautiously|用心深く
+2|offshore|沖合の
+0|poison|毒を入れる
+3|vaguely|漠然と
+0|incline|傾ける、〜する気にさせる
+1|sorrow|悲しみ
+2|comparable|比較できる、匹敵する
+0|irritate|いらいらさせる
+2|static|静的な
+1|corporation|(大)企業
+2|vulnerable|弱い、傷つきやすい
+0|comfort|慰める
+0|eliminate|取り除く
+2|indirect|間接的な
+1|first aid|応急処置
+1|compliment|褒め言葉
+1|monk|修道士、僧
+0|cultivate|耕す、養う
+1|epic|叙事詩
+0|illuminate|照らす
+3|remarkably|著しく、驚くほど
+2|illiterate|読み書きのできない
+0|entitle|資格を与える
+1|unity|統一、結束
+3|vigorously|精力的に
+2|uneasy|不安な
+1|exhaustion|極度の疲労
+0|reconstruct|再建する
+1|merit|長所、価値
+0|bark|ほえる
+1|illustrator|挿絵画家
+1|eyesight|視力
+1|itinerary|旅程(表)
+1|chaos|大混乱
+1|attribute|特性
+2|radical|急進的な、根本的な
+0|deepen|深める
+2|causal|因果関係の
+0|ease|和らげる
+2|indigenous|先住の、土着の
+1|faculty|教授陣、学部、能力
+2|bold|大胆な
+1|abstract|要旨
+0|dip|ちょっと浸す
+0|conquer|征服する
+1|yeast|酵母
+1|bachelor's degree|学士号
+0|frustrate|いらいらさせる
+3|reluctantly|しぶしぶ
+1|lease|賃貸契約
+0|exploit|利用する、搾取する
+0|manufacture|製造する
+1|census|国勢調査
+1|commerce|商業
+2|absolute|絶対的な、完全な
+1|exception|例外
+2|respective|それぞれの
+2|comprehensive|包括的な
+1|correlation|相関関係
+2|vacant|空いている
+1|likelihood|可能性、見込み
+3|sincerely|心から
+1|executive|重役
+3|desperately|必死に、ひどく
+1|ashtray|灰皿
+1|heart disease|心臓病
+2|vicious|悪意のある、残忍な
+1|oil spill|石油流出
+0|constitute|構成する
+1|assembly|集会、組み立て
+2|terrific|すばらしい、ものすごい
+2|repetitive|繰り返しの多い
+2|spontaneous|自発的な
+2|eco-friendly|環境に優しい
+0|disperse|分散させる
+0|cast|投げる、配役する
+1|verse|韻文、詩の一節
+3|admittedly|確かに(〜だが)
+1|psychiatrist|精神科医
+2|infectious|感染性の
+1|adolescent|青年期の若者
+2|hostile|敵意のある
+3|uniquely|独自に
+1|receptionist|受付係
+1|intern|実習生
+2|protective|保護する
+0|utilize|利用する
+1|blood type|血液型
+0|minimize|最小限にする
+0|inherit|受け継ぐ、相続する
+0|cite|引用する
+2|interactive|双方向の
+2|stationary|静止した
+1|demographics|人口統計
+2|unavoidable|避けられない
+2|objective|客観的な
+1|ridge|尾根
+1|bias|偏見
+3|culturally|文化的に
+0|commit|(罪などを)犯す、委ねる
+2|graceful|優雅な
+2|harmonious|調和した
+2|eloquent|雄弁な
+3|simultaneously|同時に
+0|project|投影する、見積もる
+1|pregnancy|妊娠
+3|coincidentally|偶然にも
+1|subtitle|字幕、副題
+2|occupational|職業の
+2|magnificent|壮大な、すばらしい
+1|assumption|仮定、思い込み
+0|kidnap|誘拐する
+3|genuinely|本当に
+1|peninsula|半島
+1|oversight|見落とし、監督
+2|superficial|表面的な
+2|imperial|帝国の
+1|determination|決意
+1|diabetes|糖尿病
+1|crust|地殻、(パンの)皮
+1|mercury|水銀
+2|immune|免疫のある
+1|outer space|宇宙空間
+1|carnivore|肉食動物
+1|quarters|宿舎
+2|distinct|はっきり異なる、明瞭な
+2|widespread|広範囲に及ぶ
+2|furious|激怒した
+2|acute|(痛みが)激しい、急性の
+0|plead|嘆願する
+1|spectrum|スペクトル、範囲
+2|arbitrary|恣意的な
+2|uniform|均一の
+2|infamous|悪名高い
+1|diagnosis|診断
+1|smuggling|密輸
+1|vegetation|植生
+0|suppress|抑える、鎮圧する
+0|march|行進する
+1|offender|違反者
+1|nuisance|迷惑(な行為・もの)
+1|self-esteem|自尊心
+2|explicit|明白な
+1|shoplifter|万引き犯
+2|unreliable|信頼できない
+2|discouraging|がっかりさせる
+0|presume|推定する
+1|milestone|画期的な出来事
+1|orphan|孤児
+1|workforce|労働力
+2|relative|相対的な
+2|systematic|体系的な
+0|upgrade|性能を高める
+1|complexity|複雑さ
+1|decay|腐敗
+1|association|協会、関連
+1|reef|礁
+1|knot|結び目
+2|probable|ありそうな
+1|commitment|約束、献身
+1|consensus|合意
+0|sue|訴える
+1|velocity|速度
+0|shiver|震える
+1|segregation|(人種などの)隔離
+0|dismiss|解雇する、退ける
+1|subscription|定期購読
+3|notably|特に、著しく
+2|subjective|主観的な
+3|potentially|潜在的に、もしかすると
+0|undo|元に戻す
+2|relevant|関連のある
+1|database|データベース
+1|sequel|続編
+3|supposedly|〜とされている、おそらく
+0|unlock|鍵を開ける
+2|controversial|論争を呼ぶ
+1|multiculturalism|多文化主義
+0|rule|支配する、裁定する
+2|prior|前の、優先する
+1|arrogance|傲慢さ
+2|exposed|さらされた
+1|sibling|(男女の別なく)きょうだい
+0|halt|止まる、止める
+1|slope|斜面、坂
+1|fate|運命
+0|confine|限定する、閉じ込める
+1|zoologist|動物学者
+3|tremendously|途方もなく
+1|resemblance|類似
+1|veterinarian|獣医
+0|accelerate|加速する
+0|imprison|投獄する
+1|quotation|引用
+1|supplier|供給業者
+1|infrastructure|社会基盤
+1|jury|陪審
+2|sustainable|持続可能な
+0|decay|腐る、衰える
+2|weird|奇妙な
+2|unpredictable|予測できない
+3|visually|視覚的に
+1|mother tongue|母語
+2|random|無作為の
+1|analysis|分析
+1|dignity|尊厳
+0|deceive|だます
+1|immune system|免疫システム
+2|worthy|値する
+3|solely|単に、もっぱら
+1|bullet|銃弾
+1|involvement|関与
+1|gadget|(小型の)機器
+1|insomnia|不眠症
+1|folklore|民間伝承
+3|exceedingly|極めて
+1|reluctance|気が進まないこと
+1|insight|洞察(力)
+1|robotics|ロボット工学
+2|retail|小売りの
+1|barrier|障壁
+1|investor|投資家
+0|enforce|(法律を)施行する
+1|humiliation|屈辱
+2|inherent|固有の、生来の
+0|lag|遅れる
+2|mutual|相互の
+2|incapable|〜できない
+1|flaw|欠陥
+0|counsel|助言する
+2|epidemic|流行性の
+1|barn|納屋
+0|exceed|超える
+2|variable|変わりやすい
+0|circulate|循環する、流布する
+0|disrupt|混乱させる、中断させる
+1|greed|強欲
+1|respiration|呼吸
+1|bundle|束
+1|chronic disease|慢性疾患
+1|marine biologist|海洋生物学者
+2|colloquial|口語の
+1|funeral|葬式
+2|concise|簡潔な
+2|medieval|中世の
+1|ward|病棟、(都市の)区
+1|transaction|取引
+1|bureaucracy|官僚制度
+0|surpass|上回る
+2|informative|有益な、情報に富む
+1|placebo|偽薬
+1|editorial|社説
+1|cholesterol|コレステロール
+2|horizontal|水平の
+0|exclude|除外する
+2|unforgettable|忘れられない
+1|surplus|余剰、黒字
+2|unemployed|失業した
+1|temptation|誘惑
+0|regulate|規制する、調節する
+2|forthcoming|来たるべき
+1|vigor|活力
+1|dose|(薬の)1回分
+0|terminate|終わらせる
+1|conductor|指揮者、車掌
+2|intentional|意図的な
+1|yield|収穫高
+1|circumstance|状況
+1|analogy|類推
+1|scar|傷跡
+1|magnet|磁石
+0|evacuate|避難させる
+0|ascend|上がる
+1|leash|(犬などの)ひも
+1|empire|帝国
+1|emigration|(外国への)移住
+1|immunity|免疫
+3|scientifically|科学的に
+2|astonishing|驚くべき
+1|genetic engineering|遺伝子工学
+0|anticipate|予期する
+1|resentment|憤り
+2|inferior|劣った
+2|waterproof|防水の
+1|vibration|振動
+1|pedestrian crossing|横断歩道
+1|inflammation|炎症
+1|carbon|炭素
+1|pub|パブ、居酒屋
+0|govern|統治する
+1|grief|深い悲しみ
+1|manual|説明書
+1|membrane|膜
+2|accessible|利用しやすい、行きやすい
+7|in the face of 〜|〜に直面して、〜にもかかわらず
+7|at heart|心の底では
+8|There's no point in doing 〜.|〜しても意味がありません。
+5|face up to 〜|〜に正面から向き合う
+7|under no circumstances|どんなことがあっても〜ない
+8|There must be some mistake.|何かの間違いに違いありません。
+7|at one's disposal|自由に使えて
+7|with a view to doing|〜する目的で
+5|embark on 〜|〜に乗り出す
+5|boast of 〜|〜を自慢する
+7|as follows|次のとおり
+7|as opposed to 〜|〜とは対照的に
+7|on hand|手元に、すぐ使えて
+7|at large|全体としての、逃走中で
+5|drop off 〜|〜を(車から)降ろす、減る
+5|take the plunge|思い切ってやる
+7|safe and sound|無事に
+7|against all odds|困難にもかかわらず
+5|break through 〜|〜を突破する
+5|get by on 〜|〜で何とか暮らす
+7|in the absence of 〜|〜がないときに
+6|be second to none|誰にも劣らない
+6|be to blame for 〜|〜の責任がある
+5|yield to 〜|〜に屈する、道を譲る
+5|think better of 〜|〜を考え直してやめる
+5|take to 〜|〜を好きになる、〜するようになる
+7|beside the point|要点を外れて
+6|be behind bars|服役中である
+8|Not a chance.|絶対に無理です。
+5|pass for 〜|〜として通用する
+8|I can't stand it.|我慢できません。
+6|be confined to 〜|〜に限定されている
+8|I didn't mean to 〜.|〜するつもりはありませんでした。
+5|weigh A against B|AとBを比較検討する
+5|single out 〜|〜を選び出す
+5|settle on 〜|〜に決める
+5|back down|引き下がる
+8|The sooner, the better.|早ければ早いほどよいです。
+5|draw up 〜|(文書など)を作成する
+7|beyond recognition|見分けがつかないほど
+8|I owe you one.|恩に着ます、一つ借りができました。
+5|strike a balance|釣り合いを取る
+5|step in|介入する
+5|let alone 〜|まして〜は言うまでもなく
+5|make for 〜|〜に向かう、役立つ
+5|run for 〜|〜に立候補する
+5|result from 〜|〜から生じる
+6|be beyond 〜|〜の理解を超えている
+7|without question|疑いなく
+7|out of the blue|突然、思いがけなく
+6|be composed of 〜|〜で構成されている
+8|That can't be right.|そんなはずはありません。
+8|Please feel free to 〜.|どうぞご自由に〜してください。
+7|behind the times|時代遅れの
+8|Would you care for 〜?|〜はいかがですか。
+7|to be exact|正確に言えば
+5|go out of business|廃業する
+6|be entitled to 〜|〜の資格・権利がある
+6|be at odds with 〜|〜と対立している
+5|come of age|成人する
+8|I can't make it to 〜.|〜に行けません、間に合いません。
+7|in accordance with 〜|〜に従って
+5|wipe out 〜|〜を全滅させる
+5|set back 〜|〜を遅らせる
+5|die down|(騒ぎ・風などが)静まる
+5|put 〜 on hold|〜を保留にする
+5|phase out 〜|〜を段階的に廃止する
+8|You name it.|何でもあります、何でも言ってください。
+5|cater to 〜|〜の要求に応じる
+5|give 〜 a break|〜を大目に見る
+7|as a last resort|最後の手段として
+5|fill in for 〜|〜の代理を務める
+7|in line with 〜|〜と一致して
+5|dedicate A to B|AをBにささげる
+5|put emphasis on 〜|〜を強調する
+5|put 〜 to use|〜を利用する
+5|cover up 〜|〜を隠す
+8|It serves you right.|自業自得です。
+5|talk 〜 out of doing|〜を説得して…をやめさせる
+5|subject A to B|AをBにさらす、受けさせる
+5|fall back on 〜|(最後の手段として)〜に頼る
+7|under the influence of 〜|〜の影響を受けて
+7|to be sure|確かに
+7|in all likelihood|十中八九、おそらく
+5|abide by 〜|(規則など)に従う
+5|take a toll on 〜|〜に害を与える
+5|clear up|(天気が)晴れる、片づける
+6|be descended from 〜|〜の子孫である
+7|in the course of 〜|〜の間に
+7|in effect|事実上、有効で
+5|stir up 〜|〜を引き起こす、かき立てる
+5|make way for 〜|〜に道を空ける
+7|as it is|実際のところは、そのままで
+5|cling to 〜|〜にしがみつく
+5|live through 〜|〜を生き延びる
+6|be exempt from 〜|〜を免除されている
+5|take back 〜|〜を取り消す、返品する
+5|pull out of 〜|〜から撤退する
+7|beyond doubt|疑いなく
+5|consent to 〜|〜に同意する
+5|look on A as B|AをBと見なす
+5|stand up to 〜|〜に立ち向かう
+7|on the move|移動中で、活動的で
+6|be on good terms with 〜|〜と仲がよい
+5|go into detail|詳しく述べる
+5|correspond to 〜|〜に相当する、一致する
+5|benefit from 〜|〜から利益を得る
+7|only to do|(結果として)結局〜しただけだった
+7|at the height of 〜|〜の絶頂で
+5|fall short of 〜|〜に達しない
+7|hand in hand|手を取り合って、密接に関連して
+5|run in the family|(性質などが)遺伝している
+6|be equipped with 〜|〜を備えている
+5|pay tribute to 〜|〜に敬意を表する
+5|sum up 〜|〜を要約する
+5|hold off 〜|〜を延期する、控える
+8|What brings you here?|どうしてここへいらしたのですか。
+6|be particular about 〜|〜について好みがうるさい
+5|compensate for 〜|〜を埋め合わせる
+5|give 〜 credit for ...|…を〜の功績と認める
+5|run a risk|危険を冒す
+8|Now you're talking.|そうこなくっちゃ。
+7|in the interest of 〜|〜のために
+7|such being the case|そういう事情なので
+8|I'll see what I can do.|何とかやってみます。
+6|be relevant to 〜|〜に関連している
+5|find fault with 〜|〜のあら探しをする
+5|get the picture|状況を理解する
+5|stick up for 〜|〜を弁護する、支持する
+5|take the place of 〜|〜に取って代わる
+5|cut corners|手を抜く
+5|take charge of 〜|〜を担当する、引き受ける
+5|serve as 〜|〜として役立つ
+7|all the more|それだけいっそう
+5|settle for 〜|〜で我慢する
+6|be susceptible to 〜|〜の影響を受けやすい
+7|none the less|それにもかかわらず
+8|It couldn't be better.|最高です。
+7|in one's shoes|〜の立場で
+5|indulge in 〜|〜にふける
+5|meet the deadline|締め切りに間に合う
+7|at work|仕事中で、作用して
+8|It's not worth it.|それだけの価値はありません。
+5|slip one's mind|うっかり忘れる
+7|out of work|失業して
+5|build up 〜|〜を築き上げる、増強する
+5|read between the lines|行間を読む
+6|be keen on 〜|〜に熱心である
+5|correspond with 〜|〜と文通する、一致する
+5|cross one's mind|〜の頭に浮かぶ
+5|make believe (that) 〜|〜というふりをする
+5|identify A with B|AをBと同一視する
+7|more often than not|たいてい、しばしば
+7|when it comes to 〜|〜のことになると
+5|wear off|(効果などが)徐々になくなる
+6|be out of shape|体調が悪い、運動不足である
+8|Could you be more specific?|もう少し具体的に言っていただけますか。
+7|in the wake of 〜|〜の後に続いて、〜の結果として
+5|put up 〜|〜を掲げる、建てる、泊める
+6|be worthy of 〜|〜に値する
+7|leaving aside 〜|〜はさておき
+8|After you.|お先にどうぞ。
+5|play down 〜|〜を軽く扱う
+5|date back to 〜|〜にさかのぼる
+6|be conscious of 〜|〜を意識している
+8|My hands are full.|手がふさがっています、手いっぱいです。
+5|see through 〜|〜を見抜く
+5|get to the point|要点を言う
+5|rip off 〜|〜からぼったくる
+7|something of a 〜|ちょっとした〜
+7|at one's convenience|都合のよいときに
+5|go bankrupt|破産する
+6|be true of 〜|〜に当てはまる
+7|so to speak|いわば
+6|be liable to do|〜しがちである
+5|keep company with 〜|〜と付き合う
+7|out of reach|手の届かない
+7|out of the ordinary|普通ではない
+5|give up on 〜|〜に見切りをつける
+6|be abundant in 〜|〜が豊富である
+5|impose A on B|A(税・義務など)をBに課す
+5|gain access to 〜|〜を利用できるようになる
+7|in due course|やがて、そのうちに
+5|hold on to 〜|〜にしがみつく、〜を手放さない
+7|by and large|概して
+5|substitute A for B|Bの代わりにAを使う
+6|be associated with 〜|〜と関連している
+7|at length|ついに、詳細に
+5|conform to 〜|〜に従う、一致する
+5|attribute A to B|AをBのせいにする、AをBのおかげと考える
+7|as yet|まだ、今までのところ
+5|have yet to do|まだ〜していない
+5|speak out|はっきり意見を言う
+7|by birth|生まれは
+7|short and sweet|簡潔で要を得た
+7|in essence|本質的には
+5|see about 〜|〜を検討する、手配する
+7|to the point|要領を得た、適切な
+5|stand in for 〜|〜の代役を務める
+7|if only 〜|〜でありさえすればなあ
+5|get even with 〜|〜に仕返しをする
+6|be in favor of 〜|〜に賛成している
+5|pass on A to B|AをBに伝える
+7|at issue|論争中の
+7|at a glance|一目で
+6|be reluctant to do|〜するのに気が進まない
+5|get the hang of 〜|〜のこつをつかむ
+5|have second thoughts|考え直す
+7|under way|進行中で
+7|a series of 〜|一連の〜
+7|around the clock|24時間体制で
+7|as good as 〜|〜も同然
+8|First come, first served.|先着順です。
+5|bring down 〜|〜を下げる、倒す
+7|in conclusion|結論として
+5|get around 〜|〜を回避する、歩き回る
+8|Are you available on 〜?|〜はご都合がつきますか。
+7|across the board|全面的に、一律に
+5|put pressure on 〜|〜に圧力をかける
+7|in transit|輸送中に
+5|let on|秘密を漏らす
+5|spell out 〜|〜を詳しく説明する
+7|for all 〜|〜にもかかわらず
+5|go for 〜|〜を選ぶ、目指す
+5|account for 〜|〜を説明する、〜の割合を占める
+5|amount to 〜|総計〜になる
+5|hold true|当てはまる
+5|leave nothing to be desired|申し分ない
+5|make allowances for 〜|〜を考慮する、大目に見る
+7|in quantity|大量に
+6|be ignorant of 〜|〜を知らない
+8|Fair enough.|もっともです、結構です。
+5|feed on 〜|〜を常食とする
+5|break the ice|緊張をほぐす、口火を切る
+7|at ease|気楽に、くつろいで
+7|against one's will|意に反して
+7|not to mention 〜|〜は言うまでもなく
+8|It's a deal.|それで決まりです。
+5|stand up for 〜|〜を擁護する
+5|put forward 〜|〜を提案する
+7|in short supply|不足して
+8|Tell me about it.|まったくそのとおりです、よくわかります。
+5|make much of 〜|〜を重視する
+7|under the circumstances|そういう状況では
+6|be fed up with 〜|〜にうんざりしている
+5|step down|辞任する
+7|on condition that 〜|〜という条件で
+7|around the corner|すぐ近くに、間近に
+7|but for 〜|〜がなければ
+7|over the counter|(薬が)処方箋なしで
+5|pull through 〜|(病気・困難)を切り抜ける
+7|to the full|十分に、心ゆくまで
+5|commit oneself to 〜|〜に専念する、〜を約束する
+8|That's not the point.|それは要点ではありません。
+5|catch on|流行する、理解する
+8|I'm on my way.|今向かっています。
+5|answer for 〜|〜の責任を負う
+7|out of hand|手に負えない
+7|in the way|邪魔になって
+7|if anything|どちらかと言えば
+5|put 〜 at risk|〜を危険にさらす
+5|fall through|失敗に終わる、実現しない
+7|to say the least|控えめに言っても
+7|as a means of 〜|〜の手段として
+5|give rise to 〜|〜を引き起こす
+7|as to 〜|〜に関しては
+7|out of fashion|流行遅れの
+8|Come to think of it, 〜.|そういえば〜です。
+7|on the part of 〜|〜の側の
+5|aim at 〜|〜を目指す、狙う
+5|get the better of 〜|〜に打ち勝つ
+5|hang in there|がんばり続ける
+5|occur to 〜|(考えが)〜の心に浮かぶ
+5|play it safe|安全策を取る
+5|stick out|突き出る、目立つ
+5|take apart 〜|〜を分解する
+5|miss out on 〜|〜の機会を逃す
+7|with the exception of 〜|〜を除いて
+7|on a daily basis|毎日、日常的に
+7|in haste|急いで
+7|up to a point|ある程度まで
+5|get down to 〜|〜に本気で取りかかる
+7|on the house|店のおごりで
+7|second only to 〜|〜に次いで2番目の
+5|keep 〜 to oneself|〜を秘密にしておく
+7|quite a bit of 〜|かなりの量の〜
+5|go under|倒産する、沈む
+5|take down 〜|〜を書き留める、取り壊す
+7|at will|思いのままに
+5|relieve A of B|AからB(苦痛・負担)を取り除く
+5|come into contact with 〜|〜と接触する
+7|per head|1人当たり
+5|put in for 〜|〜を申請する
+6|be devoted to 〜|〜に専念している
+5|come into being|生まれ出る、出現する
+5|derive from 〜|〜に由来する
+5|lose track of 〜|〜がわからなくなる、見失う
+5|wait on 〜|〜に給仕する、仕える
+5|bring in 〜|〜を導入する、(利益)をもたらす
+5|track down 〜|〜を突き止める
+5|make the best of 〜|(不利な状況)を最大限に生かす
+7|at hand|近くに、手元に
+7|to the best of my knowledge|私の知る限りでは
+5|serve one's purpose|目的にかなう
+8|I don't blame you.|無理もありません。
+5|lay out 〜|〜を並べる、設計する
+7|ahead of schedule|予定より早く
+5|long for 〜|〜を切望する
+7|in collaboration with 〜|〜と協力して
+5|pile up|積み重なる、たまる
+5|distinguish A from B|AをBと区別する
+7|in response to 〜|〜に応えて
+7|to a great extent|大いに
+5|make up with 〜|〜と仲直りする
+7|in keeping with 〜|〜と一致して
+5|make a fool of 〜|〜をばかにする
+5|narrow down 〜|〜を絞り込む
+8|It's no use doing 〜.|〜しても無駄です。
+5|take the initiative|主導権を握る
+5|blow up 〜|〜を爆破する、膨らませる
+6|be up to something|何かをたくらんでいる
+6|be attached to 〜|〜に愛着がある、付属している
+5|take hold|定着する
+7|in pursuit of 〜|〜を追求して
+5|burn out|燃え尽きる
+5|back up 〜|〜を支持する、予備を取る
+7|far and wide|至る所に
+7|to date|今日まで
+6|be isolated from 〜|〜から孤立している
+7|once and for all|これを最後にきっぱりと
+5|shut off 〜|〜を止める
+8|Don't take it personally.|個人的に受け取らないでください。
+5|take 〜 by surprise|〜の不意を突く
+5|lie in 〜|〜にある
+7|on the edge of 〜|〜の端に、〜の瀬戸際で
+5|take 〜 into consideration|〜を考慮に入れる
+5|come to light|明るみに出る
+8|Let me sleep on it.|一晩考えさせてください。
+6|be better off|より裕福である、よりよい状態にある
+7|behind the scenes|舞台裏で、ひそかに
+5|make or break 〜|〜の成否を左右する
+5|do justice to 〜|〜を正当に評価する
+5|turn away 〜|〜を追い払う
+5|dispose of 〜|〜を処分する
+5|win over 〜|〜を説得して味方につける
+7|in association with 〜|〜と共同で
+7|to sum up|要約すると
+7|in good shape|体調がよい、良好な状態で
+7|beyond description|言葉では表せないほど
+8|That's news to me.|それは初耳です。
+8|It's about time 〜.|そろそろ〜してもよい頃です。
+5|follow through on 〜|〜を最後までやり遂げる
+5|persist in 〜|〜に固執する
+8|Something came up.|急用ができました。
+5|go along with 〜|〜に賛成する、同調する
+5|withdraw from 〜|〜から撤退する
+5|trade A for B|AをBと交換する
+6|be hard on 〜|〜に厳しい
+5|pay a visit to 〜|〜を訪問する
+6|be prone to 〜|〜になりやすい
+7|none other than 〜|ほかならぬ〜
+8|I beg to differ.|失礼ながら賛成できません。
+8|What makes you think so?|どうしてそう思うのですか。
+5|bear with 〜|〜を我慢する
+6|be true to 〜|〜に忠実である
+5|dispense with 〜|〜なしで済ます
+5|prohibit 〜 from doing|〜が…するのを禁止する
+5|let go of 〜|〜を手放す
+5|reach out to 〜|〜に手を差し伸べる、連絡を取る
+5|speak highly of 〜|〜を褒める
+8|Let me put it this way.|こう言えばわかるでしょうか。
+5|go out of one's way to do|わざわざ〜する
+5|speak ill of 〜|〜の悪口を言う
+7|so much so that 〜|非常にそうなので〜
+7|on the increase|増加中で
+7|all in all|全体としては
+5|resign from 〜|〜を辞任する
+5|hold out|持ちこたえる
+7|with respect to 〜|〜に関して
+5|let up|(雨などが)弱まる
+6|be in for 〜|(嫌なこと)に直面しそうである
+7|at any cost|どんな犠牲を払っても
+5|owe A to B|AはBのおかげである
+5|look up|上向く、好転する
+7|on the spur of the moment|とっさに、思いつきで
+6|be consistent with 〜|〜と一致している
+5|object to 〜|〜に反対する
+6|be acquainted with 〜|〜と知り合いである、〜に精通している
+7|in some respects|いくつかの点で
+8|I'm not feeling well.|体調がよくありません。
+5|think highly of 〜|〜を高く評価する
+5|put oneself in someone's shoes|人の立場になって考える
+5|enter into 〜|(契約・議論など)を始める
+7|by way of 〜|〜を経由して、〜として
+5|take it easy|気楽にやる
+7|word for word|一語一語、逐語的に
+6|be obsessed with 〜|〜に取りつかれている
+7|in the making|発達中の、進行中の
+7|on a large scale|大規模に
+8|I could use 〜.|〜があるとありがたいです。
+5|set in|(悪天候などが)始まる
+5|stick with 〜|〜を続ける
+5|make light of 〜|〜を軽視する
+5|lose face|面目を失う
+7|in harmony with 〜|〜と調和して
+7|in a rush|大急ぎで
+5|turn one's back on 〜|〜に背を向ける
+5|wind up doing|結局〜することになる
+5|stand a chance of 〜|〜の見込みがある
+5|coincide with 〜|〜と同時に起こる、一致する
+8|Don't get me wrong.|誤解しないでください。
+5|come in handy|役に立つ
+7|worse still|さらに悪いことに
+5|refrain from doing|〜するのを控える
+7|a far cry from 〜|〜とはまったく違うもの
+6|be unaware of 〜|〜に気づいていない
+5|keep abreast of 〜|〜に遅れずについていく
+5|come off|取れる、外れる、うまくいく
+5|talk 〜 into doing|〜を説得して…させる
+7|on and on|延々と
+7|for the better|よい方向へ
+5|cast light on 〜|〜を解明する、〜に光を当てる
+8|I'd rather not.|遠慮しておきます。
+7|in connection with 〜|〜に関連して
+5|come to terms with 〜|(つらいこと)を受け入れる
+6|be destined to do|〜する運命にある
+5|turn a blind eye to 〜|〜を見て見ぬふりをする
+7|out of curiosity|好奇心から
+7|first and foremost|何よりもまず
+6|be obliged to do|〜する義務がある、〜せざるを得ない
+5|make a point of doing|必ず〜することにしている
+5|step up 〜|〜を強化する
+7|needless to say|言うまでもなく
+5|go so far as to do|〜さえする
+5|come under attack|攻撃・非難を受ける
+7|in view of 〜|〜を考慮して
+7|by leaps and bounds|飛躍的に
+5|keep one's word|約束を守る
+5|set foot in 〜|〜に足を踏み入れる
+5|throw up|吐く
+7|so as to do|〜するために
+5|draw on 〜|〜を利用する、頼る
+7|out of breath|息を切らして
+7|in one's own right|それ自体で、自分の力で
+5|speak up|大きな声で話す
+5|side with 〜|〜の味方をする
+5|get across 〜|(考えなど)を伝える
+5|pass out|気を失う
+5|have no choice but to do|〜せざるを得ない
+8|I can't afford it.|それを買う余裕がありません。
+7|in support of 〜|〜を支持して
+5|get one's own way|思いどおりにする
+5|do 〜 good|〜のためになる
+7|a wide range of 〜|幅広い〜
+5|tear down 〜|〜を取り壊す
+6|be compatible with 〜|〜と両立する、互換性がある
+7|in excess of 〜|〜を超えて
+6|be subject to 〜|〜を受けやすい、〜の対象となる
+5|jump to conclusions|早合点する
+5|hand over 〜|〜を引き渡す
+7|down to earth|現実的な
+5|dwell on 〜|〜をくよくよ考える
+5|lose touch with 〜|〜と連絡が途絶える
+5|cheat on 〜|〜で不正をする、〜を裏切る
+7|in the event of 〜|〜の場合には
+5|die out|絶滅する
+5|take sides|(一方の)味方をする
+5|fit in with 〜|〜に溶け込む、調和する
+6|be superior to 〜|〜より優れている
+5|go to great lengths to do|〜するためにどんな苦労もいとわない
+5|beat around the bush|遠回しに言う
+5|wrap up 〜|〜を終える、まとめる
+5|have a point|(意見が)一理ある
+6|be apt to do|〜しがちである
+7|in the short run|短期的には
+8|It slipped my mind.|うっかり忘れていました。
+7|to a certain extent|ある程度は
+8|I'm afraid we're out of stock.|申し訳ありませんが在庫切れです。
+5|send for 〜|〜を呼びにやる
+5|take measures|対策を講じる
+8|Give me a break.|勘弁してください、いいかげんにしてよ。
+5|believe in 〜|〜の存在・価値を信じる
+5|brush up on 〜|〜を(学び直して)磨きをかける
+5|bear 〜 in mind|〜を心に留めておく
+5|get into the habit of doing|〜する習慣がつく
+5|pick on 〜|〜をいじめる
+8|Can I get back to you on that?|その件は後ほどお返事してもよろしいですか。
+7|in a nutshell|手短に言えば
+6|be exposed to 〜|〜にさらされている
+6|be sensitive to 〜|〜に敏感である
+6|be characterized by 〜|〜が特徴である
+5|sort out 〜|〜を整理する、解決する
+7|for the most part|大部分は
+7|out of touch with 〜|〜と接触がなくて、〜に疎くて
+7|at the expense of 〜|〜を犠牲にして
+7|in proportion to 〜|〜に比例して
+5|boil down to 〜|要するに〜ということになる
+8|That's a relief.|ほっとしました。
+7|on principle|主義として
+7|to say nothing of 〜|〜は言うまでもなく
+5|get it over with|(嫌なこと)を済ませてしまう
+5|take the trouble to do|わざわざ〜する
+8|Let's call it a day.|今日はここまでにしましょう。
+5|root out 〜|〜を根絶する
+5|carry over 〜|〜を持ち越す、繰り越す
+6|be cut out for 〜|〜に向いている
+7|on the side|副業として
+5|work one's way through 〜|働きながら〜を出る
+7|by degrees|徐々に
+5|attend to 〜|〜に注意を払う、対応する
+6|be peculiar to 〜|〜に特有である
+5|make oneself understood|自分の考えを相手にわからせる
+7|speaking of 〜|〜と言えば
+5|fall on 〜|(日付が)〜に当たる
+5|come up|(問題などが)生じる、近づく
+7|at stake|危機にひんして、懸かって
+5|take 〜 seriously|〜を真剣に受け止める
+5|pull oneself together|気を取り直す
+5|resort to 〜|(手段)に訴える
+7|on the tip of one's tongue|(言葉が)喉まで出かかって
+5|cut in|割り込む
+5|keep up 〜|〜を維持する、続ける
+7|for lack of 〜|〜が不足しているため
+5|gain ground|優勢になる、広まる
+5|pick out 〜|〜を選び出す
+5|lose heart|落胆する
+5|tell off 〜|〜を叱る
+5|come down with 〜|(病気)にかかる
+7|by virtue of 〜|〜のおかげで
+5|get carried away|調子に乗る、我を忘れる
+5|keep pace with 〜|〜と歩調を合わせる
+5|go on strike|ストライキをする
+5|expose A to B|AをBにさらす
+5|part with 〜|(しぶしぶ)〜を手放す
+7|without notice|予告なしに
+5|make off with 〜|〜を持ち逃げする
+5|set 〜 free|〜を解放する
+7|on impulse|衝動的に
+7|on the brink of 〜|〜の寸前で
+7|beyond repair|修理できないほど
+5|fall for 〜|〜にだまされる、ほれ込む
+7|in the name of 〜|〜の名において
+5|have a say in 〜|〜に発言権がある
+5|come up against 〜|(困難など)にぶつかる
+7|in bulk|大量に、まとめて
+7|as it were|いわば
+7|in charge|担当して
+7|every now and then|ときどき
+7|a matter of time|時間の問題
+5|shed light on 〜|〜を解明する
+5|put an end to 〜|〜を終わらせる
+5|confine A to B|AをBに限定する
+7|out of one's mind|正気を失って
+5|deal in 〜|〜を商う
+5|take office|就任する
+5|run down 〜|〜をけなす、(車が)〜をはねる
+5|take 〜 for ...|〜を…と思い込む
+8|What do you say to doing 〜?|〜するのはどうですか。
+6|be indifferent to 〜|〜に無関心である
+5|set an example|手本を示す
+7|for the benefit of 〜|〜のために
+7|in full|全部、省略せずに
+5|take effect|効力を生じる
+7|for what it's worth|参考までに
+7|a handful of 〜|少数の〜、一握りの〜
+7|in the presence of 〜|〜のいる前で
+7|on the grounds that 〜|〜という理由で
+7|on the rise|上昇中で、増加中で
+6|be inclined to do|〜したい気がする、〜する傾向がある
+6|be bound to do|きっと〜する
+5|have 〜 in common|〜を共通に持つ
+8|What's the point of 〜?|〜に何の意味があるのですか。
+6|be well off|裕福である
+7|a bunch of 〜|たくさんの〜、一束の〜
+6|be addicted to 〜|〜の中毒である、〜に夢中である
+7|in hand|手元に、制御して
+5|persuade 〜 to do|〜を説得して…させる
+5|eat up 〜|〜を食べ尽くす、消費する
+7|in succession|連続して
+7|in relation to 〜|〜に関連して
+5|adhere to 〜|〜に固執する、〜を守る
+5|pull off 〜|〜をうまくやり遂げる
+7|in light of 〜|〜を考慮して、〜に照らして
+7|to the contrary|それと反対に
+7|up in the air|未決定で
+5|get at 〜|〜をほのめかす、〜に届く
+5|get away with 〜|〜をしても罰せられずに済む
+7|few and far between|ごくまれな
+5|live with 〜|〜を受け入れて暮らす
+5|save face|面目を保つ
+5|follow suit|先例に倣う
+5|make do with 〜|〜で間に合わせる
+5|comply with 〜|〜に従う
+5|head off 〜|〜を阻止する
+7|for all I know|よくは知らないが、たぶん
+7|on end|続けて
+6|be inferior to 〜|〜より劣っている
+5|make ends meet|収支を合わせる、やりくりする
+8|You have a point.|一理あります。
+5|touch on 〜|〜に軽く触れる
+6|be preoccupied with 〜|〜で頭がいっぱいである
+7|at the cost of 〜|〜を犠牲にして
+5|make a fortune|大もうけする
+5|call it a day|(仕事などを)切り上げる
+7|so as not to do|〜しないように
+5|bring out 〜|〜を引き出す、世に出す
+5|pass up 〜|(機会など)を逃す、見送る
+</script>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const all = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+/* ---------- 単語 ---------- */
+const KINDS = ["動詞","名詞","形容詞","副詞","前置詞・接続詞など","動詞の熟語","be動詞の熟語","副詞・前置詞などの熟語","会話表現"];
+const LEVELS = { "3":"3級", "p2":"準2級", "2":"2級" };
+const ORDER = ["3","p2","2"];
+const CHUNK = 50;
+const WORDS = {};
+ORDER.forEach(lv => {
+  WORDS[lv] = $("data-" + lv).textContent.trim().split(/\r?\n/).map(line => {
+    const a = line.split("|"), k = +a[0];
+    return { k, en:a[1], ja:a[2], id:k + a[1], type:k < 5 ? "w" : "p" };
+  });
+});
+
+/* ---------- 保存 ---------- */
+const SET_KEY = "eitangoflash-settings-v1", REC_KEY = "eitangoflash-record-v1";
+const DEFAULTS = { mode:"flash", dir:"ej", range:"all", numType:"w", chunk:0, kind:"0", count:"10", ansSec:"2", nextSec:"2", limit:"0", voice:"on", sound:"on" };
+const SEC = ["1","2","3","4","5"];
+const ALLOWED = { mode:["flash","quiz"], dir:["ej","je"], range:["all","num","kind"], numType:["w","p"], kind:KINDS.map((_, i) => String(i)),
+  count:["10","20","30","50"], ansSec:SEC, nextSec:SEC, limit:["0","5","10"], voice:["on","off"], sound:["on","off"] };
+function load(key){ try{ const o = JSON.parse(localStorage.getItem(key)); return o && typeof o === "object" ? o : {}; }catch(e){ return {}; } }
+function save(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){} }
+const set = Object.assign({}, DEFAULTS);
+(() => {
+  const o = load(SET_KEY);
+  Object.keys(ALLOWED).forEach(k => { if(ALLOWED[k].includes(o[k])) set[k] = o[k]; });
+  if(Number.isInteger(o.chunk) && o.chunk >= 0) set.chunk = o.chunk;
+})();
+// 記録：1単語 = [続けて正解した回数(0〜2), にがて(0/1), 覚えた(0/1)]
+let rec = {};
+function loadRec(){
+  const o = load(REC_KEY);
+  rec = {};
+  ORDER.forEach(lv => { rec[lv] = o[lv] && typeof o[lv] === "object" ? o[lv] : {}; });
+}
+loadRec();
+const getRec = (lv, w) => Array.isArray(rec[lv][w.id]) ? rec[lv][w.id] : [0,0,0];
+function putRec(lv, w, r){ rec[lv][w.id] = r; save(REC_KEY, rec); }
+// 4択の最初の答えを記録する
+function recordAnswer(lv, w, ok){
+  const r = getRec(lv, w).slice();
+  if(ok){ r[0] = Math.min(2, r[0] + 1); if(r[0] === 2){ r[1] = 0; r[2] = 1; } }
+  else { r[0] = 0; r[1] = 1; }
+  putRec(lv, w, r);
+}
+const nigateList = lv => WORDS[lv].filter(w => getRec(lv, w)[1]);
+const learned = lv => WORDS[lv].filter(w => getRec(lv, w)[2]).length;
+
+/* ---------- 島の育ち方 ---------- */
+const GIFTS = ["ヤシの木","ハイビスカス","カメ","ウクレレ","小屋","サーファー","イルカ","フラダンサー","虹","花火"];
+const steps = lv => [10,30,60,100,200,400,700,1000,1500,WORDS[lv].length];
+const stageOf = (lv, n) => steps(lv).filter(s => n >= s).length;
+function nextText(lv, n){
+  const s = stageOf(lv, n);
+  return s >= GIFTS.length ? "ぜんぶ覚えた！" : "あと" + (steps(lv)[s] - n) + "個で" + GIFTS[s];
+}
+
+/* ---------- 島の絵 ---------- */
+function flower(x, y, r, c){
+  let s = "";
+  for(let i = 0; i < 5; i++){ const a = i * 72 * Math.PI / 180; s += `<circle cx="${(x + Math.sin(a) * r).toFixed(1)}" cy="${(y - Math.cos(a) * r).toFixed(1)}" r="${r * .75}" fill="${c}"/>`; }
+  return s + `<circle cx="${x}" cy="${y}" r="${r * .5}" fill="#ffd94a"/>`;
+}
+function burst(x, y, r, c){
+  let s = "";
+  for(let i = 0; i < 12; i++){ const a = i * Math.PI / 6, p = q => `${(x + Math.cos(a) * r * q).toFixed(1)} ${(y + Math.sin(a) * r * q).toFixed(1)}`; s += `<path d="M${p(.35)}L${p(1)}" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`; }
+  return s;
+}
+const LAND = {
+  "3": `<path d="M70 132Q110 104 165 112T255 132Z" fill="#f3d391"/>`,
+  "p2": `<path d="M52 134Q84 66 116 88Q146 34 180 72Q214 62 268 134Z" fill="#3fae72"/><path d="M116 88Q146 34 180 72Q166 80 160 96Q140 82 116 88Z" fill="#62c98d"/><path d="M160 96Q196 92 214 134H120Q136 104 160 96Z" fill="#2f9560"/>`,
+  "2": `<path d="M58 134Q112 116 138 50H182Q208 116 264 134Z" fill="#8a5a4a"/><path d="M138 50H182L178 60Q160 66 142 60Z" fill="#ff7a3c"/><path d="M152 60Q156 84 148 104Q158 100 163 82Q166 96 174 100Q168 80 170 61Z" fill="#ff9a4a"/><path d="M58 134Q96 122 116 100Q134 126 160 118Q192 126 206 100Q226 124 264 134Z" fill="#3fa36b"/><g fill="#fff" opacity=".85"><circle cx="156" cy="38" r="8"/><circle cx="167" cy="30" r="10"/><circle cx="181" cy="22" r="7"/></g>`
+};
+const ITEMS = [
+  // ヤシの木
+  `<path d="M88 134Q92 100 78 74" stroke="#9a6a3c" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="none" stroke="#1f9a58" stroke-width="7" stroke-linecap="round"><path d="M78 72Q62 58 46 70"/><path d="M78 72Q58 74 52 90"/><path d="M78 72Q74 52 60 48"/><path d="M78 72Q92 52 108 60"/><path d="M78 72Q98 70 106 86"/></g><circle cx="76" cy="77" r="4" fill="#7a4a24"/><circle cx="83" cy="78" r="4" fill="#7a4a24"/>`,
+  // ハイビスカス
+  `<ellipse cx="116" cy="135" rx="19" ry="9" fill="#2c9a5e"/>` + flower(106, 131, 4.6, "#ff4f7b") + flower(119, 127, 4.6, "#ff8a3c") + flower(128, 135, 4.6, "#ff4f7b"),
+  // カメ
+  `<g fill="#7cc26a"><circle cx="223" cy="147" r="5"/><ellipse cx="197" cy="153" rx="5" ry="3"/><ellipse cx="213" cy="153" rx="5" ry="3"/></g><path d="M191 151Q194 137 206 137T220 151Z" fill="#3d8b4f"/><path d="M200 150L203 141H209L212 150" stroke="#a9dd97" stroke-width="1.6" fill="none"/><circle cx="225" cy="146" r="1" fill="#123"/>`,
+  // ウクレレ
+  `<g transform="rotate(24 152 134)"><rect x="149.5" y="104" width="5" height="24" fill="#6d4022"/><rect x="147.5" y="99" width="9" height="8" rx="2" fill="#4c2a14"/><circle cx="152" cy="130" r="7.5" fill="#d98a3d"/><circle cx="152" cy="141" r="10" fill="#d98a3d"/><circle cx="152" cy="134" r="3.4" fill="#4c2a14"/><path d="M151 106V143M153 106V143" stroke="#fff" stroke-width=".7"/></g>`,
+  // 小屋
+  `<rect x="218" y="112" width="34" height="24" fill="#c98f55"/><rect x="230" y="119" width="10" height="17" fill="#6d4022"/><path d="M210 114L235 92L260 114Z" fill="#e9c46a"/><path d="M216 112L235 95L254 112" stroke="#b98f33" stroke-width="2" fill="none"/>`,
+  // サーファー
+  `<path d="M262 172Q274 148 300 154Q290 158 294 172Z" fill="#fff" opacity=".9"/><path d="M262 169Q282 175 306 163" stroke="#ff5a5f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M280 167L284 157L278 148M284 157L291 166M279 150L268 147M279 150L291 145" stroke="#a5663a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="278" cy="142" r="4.4" fill="#a5663a"/><path d="M273.6 141a4.4 4.4 0 0 1 8.8 0Z" fill="#3a2312"/>`,
+  // イルカ
+  `<path d="M10 164Q16 134 42 138Q52 140 56 148Q48 146 43 148Q26 148 20 166Z" fill="#4b7fc4"/><path d="M27 140L25 129L36 138Z" fill="#3f6fb0"/><path d="M8 170L10 160L22 166Z" fill="#3f6fb0"/><circle cx="45" cy="143" r="1.4" fill="#fff"/><path d="M4 172Q14 164 26 171" stroke="#fff" stroke-width="3" fill="none"/>`,
+  // フラダンサー
+  `<path d="M180 118L168 112M180 118L193 109" stroke="#b9774a" stroke-width="3.4" stroke-linecap="round"/><path d="M176 142V148M184 142V148" stroke="#b9774a" stroke-width="3.4" stroke-linecap="round"/><rect x="175" y="114" width="10" height="13" rx="3" fill="#ff5a7a"/><path d="M174 126H186L191 143H169Z" fill="#58b368"/><path d="M175 128L172 142M180 128V142M185 128L188 142" stroke="#2f8a48" stroke-width="1.4"/><path d="M174 104Q172 116 176 119H184Q188 116 186 104Z" fill="#3a2312"/><circle cx="180" cy="107" r="5.4" fill="#c98457"/><path d="M174.5 105a5.6 5.6 0 0 1 11 0Q180 101 174.5 105Z" fill="#3a2312"/>` + flower(185, 102, 2, "#ff4f7b"),
+  // 虹
+  `<g fill="none" stroke-width="5"><path d="M30 136A130 112 0 0 1 290 136" stroke="#ff6b6b"/><path d="M35 136A125 107 0 0 1 285 136" stroke="#ffb04a"/><path d="M40 136A120 102 0 0 1 280 136" stroke="#ffe45c"/><path d="M45 136A115 97 0 0 1 275 136" stroke="#5fd08a"/><path d="M50 136A110 92 0 0 1 270 136" stroke="#5aa9ff"/></g>`,
+  // 花火
+  burst(42, 34, 22, "#ff3f7f") + burst(278, 32, 22, "#ff8a00") + burst(110, 22, 14, "#7a4dff") + burst(226, 20, 13, "#e0218a")
+];
+function islandSVG(lv, stage, from){
+  const g = i => i < stage ? `<g${from !== undefined && i >= from ? ' class="new"' : ""}>${ITEMS[i]}</g>` : "";
+  return `<svg viewBox="0 0 320 186" aria-hidden="true"><rect width="320" height="186" fill="#c8eefb"/><circle cx="292" cy="24" r="13" fill="#ffd94a"/>`
+    + g(8) + g(9) + `<rect y="128" width="320" height="58" fill="#29b3cf"/><path d="M0 134Q20 128 40 134T80 134T120 134T160 134T200 134T240 134T280 134T320 134V128H0Z" fill="#7fdcea"/>`
+    + `<ellipse cx="160" cy="144" rx="128" ry="19" fill="#8fe3ec"/>` + LAND[lv] + `<ellipse cx="160" cy="141" rx="116" ry="15" fill="#fbe3a8"/>`
+    + g(4) + g(0) + g(1) + g(3) + g(7) + g(2) + `<path d="M0 178Q20 170 40 178T80 178T120 178T160 178T200 178T240 178T280 178T320 178V186H0Z" fill="#1793b5"/>` + g(5) + g(6) + `</svg>`;
+}
+
+/* ---------- 問題えらび ---------- */
+function shuffle(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const chunkCount = (lv, type) => Math.ceil(WORDS[lv].filter(w => w.type === type).length / CHUNK);
+function poolOf(lv, s){
+  const ws = WORDS[lv];
+  if(s.range === "num") return ws.filter(w => w.type === s.numType).slice(s.chunk * CHUNK, (s.chunk + 1) * CHUNK);
+  if(s.range === "kind") return ws.filter(w => w.k === +s.kind);
+  return ws;
+}
+// 4択：半分くらいを「あと1回」と「にがて」から、残りを新しい単語から。足りなければほかで補う
+function pickQuiz(lv, pool, count){
+  const near = [], fresh = [], rest = [];
+  shuffle(pool).forEach(w => { const r = getRec(lv, w); (r[1] || r[0] === 1 ? near : r[2] ? rest : fresh).push(w); });
+  const n = Math.min(count, pool.length), out = near.splice(0, Math.floor(n / 2));
+  [fresh, near, rest].forEach(a => { while(out.length < n && a.length) out.push(a.pop()); });
+  return shuffle(out);
+}
+
+/* ---------- 4択の選択肢（正解が2つにならないようにする） ---------- */
+// 漢字がちがっても意味がほぼ同じ言葉の組
+const SAME = [["買","購入"],["始ま","始め","開始","着手"],["終わ","終え","終了"],["怒","激怒","憤"],["おびえ","怖","恐","ぞっと"],["わくわく","興奮"],["とても大き","巨大","とてつもな","広大","計り知れ","途方もな","莫大"],
+  ["とても小さ","ささい","わずか"],["すばらし","優れ","傑出","壮大","すてき"],["たぶん","おそらく","もしかす","かもしれ","もしかし"],["すぐに","まもなく","即座","ただちに"],["ついに","最後に","結局","最終"],["ときどき","時折","たまに","断続"],["しばしば","頻繁","たいてい","よくある"],
+  ["奇妙","変な","不思議"],["かなり","相当","非常に","極めて","とても","極度","大いに","著し","途方も"],["突然","急に","思いがけな","とっさ"],["したがって","それゆえ","その結果","それに応じ"],["その上","さらに"],["〜だけれども","〜ではある","にもかかわらず","それでも"],
+  ["〜について","〜に関し","〜に関連"],["もし〜","仮に","仮定","条件"],["〜以来","〜なので","〜だから","からには","のために","が原因","という理由"],["探","検索","捜"],["たたく","打つ","殴"],["つなぐ","結び","接続"],["つかむ","握"],["隠","ひそか","秘密"],["助","手伝","援","支"],["許","承認","認め","許可"],
+  ["やめ","中止","停止","あきらめ","断念"],["使","利用","活用"],["勇敢","大胆"],["賢","知能","優秀"],["愚か","ばか"],["ひどい","恐ろしい","悲惨"],["疲"],["会社","企業","法人"],["店員","販売員"],["医者","医師","内科医"],["ごみ","廃棄物","くず"],["小道","通路","廊下","路"],["浴室","トイレ"],["お金","現金","資金","金"],["給料","賃金","収入","所得"],["旅","遠足"],
+  ["我慢","耐え","忍"],["まねる","写す"],["ふりをする","見せかけ"],["からかう","ばかにする"],["いらいら","悩ませ","迷惑"],["心配","不安"],["幸","運"],["金持","裕福"],["正直","率直","誠実"],["明らか","明白","はっきり","明確"],["もちろん","そのとおり","いいですよ"],["どういたしまして","問題ありません","かまいません"],["お気の毒","残念"],["どうした","何が起き"],["いかがですか","どうですか","しませんか","しましょうか"],["わかりません","知りません"],["まさか","冗談","とんでもな"],
+  ["少々お待ち","切らずに","ちょっと待"],["ご自由","どうぞ","お好き"],["していただけ","もらえますか","いただけると"],["ようだ","ように見え","ように聞こえ","ように思わ","らしい"],["ほとんど〜ない","めったに","かろうじて"],["ほとんど","もう少しで","およそ","おおよそ"],["決して","まったく","少しも"],["なる","変わ"],["持ち上げ","上げる"],["かむ","食べ"],["泣","涙"],["叫","大声","悲鳴"],["見つけ","発見","気づ"],["休","くつろ"],["行う","実行","実施"],["〜の中","内側"],["外","屋外"],["〜の下","真下"],["〜の上","越え"],["そば","近く","隣","並んで"],
+  ["だれか","だれも","みんな"],["何か","何も"],["自由に","思いのまま"],["たくさん","多く","多数","大量","数多","いくつか","無数","豊富"],["少し","少数","2、3"],["すること","するのを"],["広がる","広げ","拡大"],["なくなる","消え","見えなく"],["適切","適し","ふさわし","ちょうどよ"],["きれい","美し"],["故意","わざと","意図"],["偶然","たまたま","誤って"],["つまり","すなわち","言い換え","要する","手短","要約"],["今","現在","最近","近頃"],["借り","賃借"],["仲間","同僚","相手"],["ひも","ロープ"],["布","織物"],["財布","ハンドバッグ"],["包","小包"],["同じ","等し","同等"],["〜まで","までに"]
+];
+const IGNORE = "的性者人物事";
+const infoCache = new Map();
+function info(w){
+  let v = infoCache.get(w);
+  if(!v){
+    const toks = w.ja.replace(/\([^)]*\)/g, "").split(/[、。\/]/).map(t => t.replace(/[〜….!?？！\s]/g, "")).filter(Boolean);
+    const kan = w.ja.replace(/\([^)]*\)/g, "").match(/[一-龠]/g) || [];
+    v = { toks, kan:new Set(kan.filter(c => !IGNORE.includes(c))), grp:new Set() };
+    SAME.forEach((g, i) => { if(g.some(x => w.ja.includes(x))) v.grp.add(i); });
+    infoCache.set(w, v);
+  }
+  return v;
+}
+function tooClose(a, b, loose){
+  if(a.en.toLowerCase() === b.en.toLowerCase() || a.ja === b.ja) return true;
+  const x = info(a), y = info(b);
+  if(x.toks.some(s => y.toks.some(t => s === t || (s.length > 1 && t.length > 1 && (s.includes(t) || t.includes(s)))))) return true;
+  for(const g of x.grp) if(y.grp.has(g)) return true;
+  if(!loose) for(const c of x.kan) if(y.kan.has(c)) return true;
+  return false;
+}
+function makeChoices(lv, w){
+  const out = [w];
+  const cands = shuffle(WORDS[lv].filter(o => o.k === w.k && o !== w));
+  // まず漢字の重なりも避け、足りなければ少しゆるめ、それでも足りなければ同じ級のほかの種類から
+  const others = () => shuffle(WORDS[lv].filter(o => o.type === w.type && o.k !== w.k));
+  [[cands, false], [cands, true], [null, true]].forEach(([list, loose]) => {
+    if(out.length === 4) return;
+    for(const o of list || others()){
+      if(out.length === 4) break;
+      if(!out.includes(o) && !out.some(p => tooClose(p, o, loose))) out.push(o);
+    }
+  });
+  return shuffle(out);
+}
+
+/* ---------- 英語の音声 ---------- */
+const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+let utter = null, voiceBad = !canSpeak;
+function speechText(w){
+  let t = w.en;
+  if(w.k !== 8) t = t.replace(/\bA\b/g, "ay").replace(/\bB\b/g, "bee");
+  return t.replace(/〜|\.\.\./g, " ").replace(/[()]/g, "").replace(/\s+/g, " ").replace(/\s+([,.?!])/g, "$1").replace(/,\s*([.?!])/g, "$1").trim();
+}
+function showVoiceNote(){ all(".js-voice-note").forEach(e => { e.hidden = !(voiceBad && set.voice === "on"); }); }
+function setVoiceBad(b){ if(voiceBad !== b){ voiceBad = b; showVoiceNote(); } }
+function enVoice(){
+  const vs = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
+  return vs.find(v => /^en[-_]US/i.test(v.lang) && v.default) || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs[0] || null;
+}
+function checkVoices(){ if(canSpeak && speechSynthesis.getVoices().length) setVoiceBad(!enVoice()); }
+function stopSpeech(){ utter = null; if(canSpeak && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); }
+function speak(w){
+  if(!canSpeak || set.voice !== "on") return;
+  stopSpeech();
+  const v = enVoice();
+  if(!v && speechSynthesis.getVoices().length){ setVoiceBad(true); return; }
+  const u = utter = new SpeechSynthesisUtterance(speechText(w));
+  u.lang = v ? v.lang.replace("_", "-") : "en-US"; if(v) u.voice = v; u.rate = 1;
+  u.onstart = () => setVoiceBad(false);
+  u.onerror = e => { if(utter === u && !/interrupted|canceled|not-allowed/.test(e.error)) setVoiceBad(true); };
+  let started = false;
+  u.addEventListener("start", () => { started = true; });
+  // 声の一覧が空のまま、少し待っても読み始めないときは「使えない」とみなす
+  setTimeout(() => { if(!started && utter === u && !speechSynthesis.getVoices().length) setVoiceBad(true); }, 900);
+  speechSynthesis.speak(u);
+}
+if(canSpeak){ checkVoices(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", checkVoices); }
+
+/* ---------- 効果音（ウクレレ風の弦の音をその場で作る） ---------- */
+let ac = null;
+const strings = {};
+function initAudio(){
+  try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if(ac.state === "suspended") ac.resume(); }catch(e){ ac = null; }
+}
+document.addEventListener("pointerdown", initAudio, true);
+document.addEventListener("keydown", initAudio, true);
+function stringBuf(f){
+  if(strings[f]) return strings[f];
+  const sr = ac.sampleRate, n = Math.floor(sr * 1.1), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0), p = Math.round(sr / f);
+  let last = 0;
+  for(let i = 0; i < p; i++){ last = last * .5 + (Math.random() * 2 - 1) * .5; d[i] = last; }
+  for(let i = p; i < n; i++) d[i] = (d[i - p] + d[Math.max(0, i - p - 1)]) * .5 * .994;
+  for(let i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / (sr * .2));
+  return strings[f] = b;
+}
+function pluck(notes, vol){
+  if(!ac || set.sound !== "on") return;
+  notes.forEach(([f, t]) => { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = stringBuf(f); g.gain.value = vol; s.connect(g).connect(ac.destination); s.start(ac.currentTime + t); });
+}
+const SND = {
+  ok:() => pluck([[392,0],[523.25,.05],[659.25,.1],[1046.5,.15]], .34),
+  ng:() => pluck([[196,0],[164.81,.16]], .4),
+  start:() => pluck([[392,0],[523.25,.07],[659.25,.14]], .26),
+  gift:() => pluck([[523.25,0],[659.25,.12],[784,.24],[1046.5,.36],[784,.5],[1046.5,.62]], .36)
+};
+
+/* ---------- 時計（一時停止できる） ---------- */
+let timer = null;
+function startTimer(ms, fn){ stopTimer(); timer = { left:ms, fn, id:0, at:0 }; resumeTimer(); }
+function resumeTimer(){ if(timer && !timer.id){ timer.at = performance.now(); const t = timer; t.id = setTimeout(() => { if(timer === t){ timer = null; t.fn(); } }, t.left); } }
+function pauseTimer(){ if(timer && timer.id){ clearTimeout(timer.id); timer.id = 0; timer.left = Math.max(0, timer.left - (performance.now() - timer.at)); } }
+function stopTimer(){ if(timer) clearTimeout(timer.id); timer = null; }
+
+/* ---------- 画面 ---------- */
+let level = "3", game = null;
+function show(name){
+  all(".screen").forEach(e => e.classList.toggle("active", e.id === "scr-" + name));
+  window.scrollTo(0, 0);
+}
+function drawHome(){
+  $("islands").innerHTML = ORDER.map(lv => {
+    const n = learned(lv);
+    return `<button class="isle" type="button" data-lv="${lv}"><div class="pic">${islandSVG(lv, stageOf(lv, n))}</div><div><div class="isle-name">${LEVELS[lv]}の島</div><div class="isle-num">覚えた ${n}個</div><div class="isle-next">${nextText(lv, n)}</div></div></button>`;
+  }).join("");
+}
+function goHome(){ drawHome(); show("home"); }
+function nigButton(b){ const n = nigateList(level).length; b.hidden = !n; b.textContent = "にがてだけ練習 " + n + "個"; }
+function drawSetup(){
+  $("setup-name").textContent = LEVELS[level] + "の島";
+  const type = set.numType, total = WORDS[level].filter(w => w.type === type).length, max = chunkCount(level, type);
+  if(set.chunk >= max) set.chunk = max - 1;
+  $("sel-chunk").innerHTML = Array.from({ length:max }, (_, i) => `<option value="${i}">${i * CHUNK + 1}〜${Math.min(total, (i + 1) * CHUNK)}番</option>`).join("");
+  $("sel-chunk").value = String(set.chunk);
+  all("#scr-setup .opts").forEach(o => all("button", o).forEach(b => b.setAttribute("aria-pressed", String(set[o.dataset.key] === b.dataset.val))));
+  $("sub-num").hidden = set.range !== "num";
+  $("sub-kind").hidden = set.range !== "kind";
+  all(".js-flash").forEach(e => { e.hidden = set.mode !== "flash"; });
+  all(".js-quiz").forEach(e => { e.hidden = set.mode !== "quiz"; });
+  const n = poolOf(level, set).length;
+  $("range-note").textContent = n < +set.count ? "この範囲は" + n + "個なので、" + n + "問になります" : "";
+  nigButton($("btn-nig"));
+  showVoiceNote();
+}
+function goSetup(){ drawSetup(); show("setup"); }
+
+// 文字がはみ出さない大きさにする
+function fit(el, max, min, boxH){
+  let s = max; el.style.fontSize = s + "px";
+  while(s > min && (el.scrollWidth > el.clientWidth + 1 || el.offsetHeight > boxH || longWord(el))){ s -= 2; el.style.fontSize = s + "px"; }
+}
+const measure = document.createElement("canvas").getContext("2d");
+function longWord(el){
+  const cs = getComputedStyle(el); measure.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+  return el.textContent.split(" ").some(p => /[a-z]/i.test(p) && measure.measureText(p).width > el.clientWidth - 4);
+}
+function fitCard(){
+  const c = $("card"), H = c.clientHeight, W = c.clientWidth, flash = game && game.mode === "flash";
+  fit($("word"), Math.min(120, W * .15 + 8), 18, Math.max(30, flash ? (H - 110) * .52 : H - 105));
+  if(flash) fit($("answer"), Math.min(84, W * .1 + 6), 16, Math.max(26, (H - 110) * .46));
+}
+
+/* ---------- 出題 ---------- */
+function startGame(nigOnly){
+  const count = +set.count, pool = nigOnly ? nigateList(level) : poolOf(level, set);
+  if(!pool.length){ goSetup(); return; }
+  game = { mode:set.mode, dir:set.dir, nigOnly, list:set.mode === "quiz" && !nigOnly ? pickQuiz(level, pool, count) : shuffle(pool).slice(0, count),
+    i:0, retry:false, missed:[], result:[], before:stageOf(level, learned(level)), paused:false, state:"" };
+  const quiz = game.mode === "quiz";
+  $("choices").hidden = $("judge").hidden = !quiz;
+  $("flash-ctrl").hidden = quiz; $("answer").hidden = quiz;
+  $("timebar").hidden = !(quiz && set.limit !== "0");
+  show("play"); showVoiceNote(); SND.start();
+  ask();
+}
+function ask(){
+  const g = game, w = g.w = g.list[g.i], ej = g.dir === "ej";
+  g.state = "ask";
+  $("progress").textContent = (g.retry ? "もう一度 " : "") + (g.i + 1) + " / " + g.list.length;
+  $("pos").textContent = KINDS[w.k];
+  $("word").textContent = ej ? w.en : w.ja; $("word").lang = ej ? "en" : "ja";
+  $("answer").textContent = ej ? w.ja : w.en; $("answer").lang = ej ? "ja" : "en"; $("answer").classList.remove("on");
+  $("btn-hear").classList.toggle("off", !ej || set.voice !== "on");
+  $("judge").textContent = ""; $("judge").className = "judge";
+  if(g.mode === "quiz"){
+    g.opts = makeChoices(level, w);
+    $("choices").innerHTML = g.opts.map((o, i) => `<button class="choice" type="button" data-i="${i}"><b>${i + 1}</b><span lang="${ej ? "ja" : "en"}">${esc(ej ? o.ja : o.en)}</span></button>`).join("");
+  }
+  fitCard();
+  if(ej) speak(w); else stopSpeech();
+  if(g.mode === "flash") startTimer(+set.ansSec * 1000, reveal);
+  else if(set.limit !== "0"){ startTimer(+set.limit * 1000, () => answer(-1)); drawBar(); }
+}
+function drawBar(){
+  if(!game || game.mode !== "quiz" || game.state !== "ask" || !timer) return;
+  const left = timer.id ? timer.left - (performance.now() - timer.at) : timer.left;
+  $("timebar").firstElementChild.style.transform = "scaleX(" + Math.max(0, left / (+set.limit * 1000)) + ")";
+  requestAnimationFrame(drawBar);
+}
+function reveal(){
+  const g = game; g.state = "shown";
+  $("answer").classList.add("on");
+  if(g.dir === "je"){ $("btn-hear").classList.toggle("off", set.voice !== "on"); speak(g.w); }
+  startTimer(+set.nextSec * 1000, next);
+}
+function answer(i){
+  const g = game;
+  if(!g || g.mode !== "quiz" || g.state !== "ask") return;
+  stopTimer();
+  const w = g.w, ok = g.opts[i] === w;
+  if(!g.retry){ recordAnswer(level, w, ok); g.result.push({ w, ok }); if(!ok) g.missed.push(w); }
+  all(".choice").forEach((b, k) => { b.classList.add(g.opts[k] === w ? "right" : k === i ? "miss" : "dim"); });
+  (ok ? SND.ok : SND.ng)();
+  if(g.dir === "je"){ $("btn-hear").classList.toggle("off", set.voice !== "on"); speak(w); }
+  if(ok){
+    g.state = "right"; $("judge").textContent = "正解！"; $("judge").classList.add("ok");
+    startTimer(g.dir === "je" ? 1600 : 900, next);
+  }else{
+    g.state = "wait"; g.waitFrom = performance.now();
+    $("judge").textContent = (i < 0 ? "時間切れ" : "ざんねん") + "。画面を押すと次へ"; $("judge").classList.add("ng");
+  }
+}
+function next(){
+  const g = game; stopTimer(); g.i++;
+  if(g.i < g.list.length){ ask(); return; }
+  if(g.mode === "quiz" && !g.retry && g.missed.length){ g.retry = true; g.list = shuffle(g.missed); g.i = 0; ask(); return; }
+  finish();
+}
+function togglePause(){
+  const g = game; if(!g || g.mode !== "flash") return;
+  g.paused = !g.paused;
+  if(g.paused) pauseTimer(); else resumeTimer();
+  $("btn-pause").textContent = g.paused ? "再開" : "一時停止";
+}
+function leaveGame(){ stopTimer(); stopSpeech(); game = null; $("btn-pause").textContent = "一時停止"; }
+function finish(){
+  const g = game, n = learned(level), stage = stageOf(level, n), quiz = g.mode === "quiz";
+  leaveGame();
+  $("end-title").textContent = quiz ? g.result.length + "問中 " + g.result.filter(r => r.ok).length + "問 正解！" : "おつかれさま！";
+  $("end-isle").innerHTML = islandSVG(level, stage, g.before);
+  $("end-gain").textContent = stage > g.before ? GIFTS.slice(g.before, stage).join("と") + "が島に増えた！" : "";
+  $("end-num").textContent = "覚えた " + n + "個　" + nextText(level, n);
+  if(stage > g.before) setTimeout(SND.gift, 250);
+  const rows = quiz ? g.result : g.list.map(w => ({ w }));
+  $("list").innerHTML = "<h3>今回の単語</h3>" + rows.map((r, i) =>
+    `<div class="item">${quiz ? `<div class="mk" style="color:${r.ok ? "var(--leaf)" : "var(--coral)"}">${r.ok ? "○" : "×"}</div>` : ""}<div class="tx"><div class="en" lang="en">${esc(r.w.en)}</div><div class="ja">${esc(r.w.ja)}</div></div>${quiz ? "" : `<button type="button" data-i="${i}"></button>`}</div>`).join("");
+  endWords = rows.map(r => r.w); undo = {};
+  drawNigMarks(); drawEndButtons();
+  show("end");
+}
+let endWords = [], undo = {};
+function drawEndButtons(){
+  nigButton($("btn-nig2"));
+}
+function drawNigMarks(){
+  all("#list .item button").forEach(b => { const on = !!getRec(level, endWords[+b.dataset.i])[1]; b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "✓ にがて" : "にがてに入れる"; });
+}
+
+/* ---------- 操作 ---------- */
+all('[data-key="ansSec"],[data-key="nextSec"]').forEach(o => { o.innerHTML = SEC.map(s => `<button type="button" data-val="${s}">${s}秒</button>`).join(""); });
+$("opts-kind").innerHTML = KINDS.map((k, i) => `<button type="button" data-val="${i}">${k}</button>`).join("");
+$("islands").addEventListener("click", e => { const b = e.target.closest(".isle"); if(b){ level = b.dataset.lv; goSetup(); } });
+$("scr-setup").addEventListener("click", e => {
+  const b = e.target.closest(".opts button"); if(!b) return;
+  const key = b.parentNode.dataset.key;
+  if(key === "numType" && set.numType !== b.dataset.val) set.chunk = 0;
+  set[key] = b.dataset.val; save(SET_KEY, set); drawSetup();
+});
+$("sel-chunk").addEventListener("change", e => { set.chunk = +e.target.value; save(SET_KEY, set); drawSetup(); });
+$("btn-back").addEventListener("click", goHome);
+$("btn-start").addEventListener("click", () => startGame(false));
+$("btn-nig").addEventListener("click", () => startGame(true));
+$("btn-nig2").addEventListener("click", () => startGame(true));
+$("btn-again").addEventListener("click", () => startGame(false));
+$("btn-home").addEventListener("click", goHome);
+$("btn-quit").addEventListener("click", e => { e.stopPropagation(); leaveGame(); goSetup(); });
+$("btn-pause").addEventListener("click", e => { togglePause(); e.currentTarget.blur(); });
+$("btn-hear").addEventListener("click", e => { e.stopPropagation(); if(game) speak(game.w); e.currentTarget.blur(); });
+$("scr-play").addEventListener("click", e => {
+  if(!game || game.mode !== "quiz") return;
+  if(e.target.closest(".js-sound,.js-fs")) return;
+  if(game.state === "wait"){ if(performance.now() - game.waitFrom > 350) next(); return; }
+  const b = e.target.closest(".choice"); if(b) answer(+b.dataset.i);
+});
+document.addEventListener("keydown", e => {
+  if(!game || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+  if(game.mode === "flash"){ if(e.code === "Space"){ e.preventDefault(); togglePause(); } return; }
+  if(game.state === "wait"){ if((e.code === "Space" || e.key === "Enter") && performance.now() - game.waitFrom > 350){ e.preventDefault(); next(); } return; }
+  const n = "1234１２３４".indexOf(e.key);
+  if(e.key.length === 1 && n >= 0){ e.preventDefault(); answer(n % 4); }
+});
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const w = endWords[+b.dataset.i], r = getRec(level, w);
+  if(r[1]) putRec(level, w, undo[w.id] || [0, 0, r[2]]);
+  else { undo[w.id] = r.slice(); putRec(level, w, [0, 1, r[2]]); }
+  drawNigMarks(); drawEndButtons();
+});
+$("btn-reset").addEventListener("click", () => { $("modal").hidden = false; $("reset-no").focus(); });
+$("reset-no").addEventListener("click", () => { $("modal").hidden = true; });
+$("reset-yes").addEventListener("click", () => { try{ localStorage.removeItem(REC_KEY); }catch(e){} ORDER.forEach(lv => { rec[lv] = {}; }); $("modal").hidden = true; drawHome(); });
+function drawSound(){ all(".js-sound").forEach(b => { const on = set.sound === "on"; b.textContent = b.classList.contains("js-short") ? (on ? "♪" : "♪ ×") : "効果音 " + (on ? "オン" : "オフ"); b.setAttribute("aria-label", "効果音 " + (on ? "オン" : "オフ")); }); }
+all(".js-sound").forEach(b => b.addEventListener("click", () => { set.sound = set.sound === "on" ? "off" : "on"; save(SET_KEY, set); drawSound(); if(set.sound === "on") SND.start(); b.blur(); }));
+const root = document.documentElement, fsOK = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+all(".js-fs").forEach(b => { b.hidden = !fsOK; b.addEventListener("click", () => {
+  b.blur();
+  try{
+    const p = document.fullscreenElement || document.webkitFullscreenElement ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+    if(p && p.catch) p.catch(() => {});
+  }catch(e){}
+}); });
+document.addEventListener("visibilitychange", () => {
+  if(!game) return;
+  if(game.mode === "flash"){ if(document.hidden && !game.paused) togglePause(); }
+  else if(document.hidden) pauseTimer(); else resumeTimer();
+});
+window.addEventListener("resize", () => { if(game) fitCard(); });
+window.addEventListener("pageshow", e => { if(e.persisted && !game){ loadRec(); drawHome(); } });
+drawSound(); drawHome();
+</script>
+</body>
+</html>
