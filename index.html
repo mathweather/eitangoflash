@@ -10625,7 +10625,7 @@ function answer(i){
   if(g.dir === "je"){ $("btn-hear").classList.toggle("off", set.voice !== "on"); speak(w); }
   if(ok){
     g.state = "right"; $("judge").textContent = "正解！"; $("judge").classList.add("ok");
-    startTimer(g.dir === "je" ? 1600 : 900, next);
+    startTimer(2000, next); // 正解のあと、絵を見る時間
   }else{
     g.state = "wait"; g.waitFrom = performance.now();
     $("judge").textContent = (i < 0 ? "時間切れ" : "ざんねん") + "。画面を押すと次へ"; $("judge").classList.add("ng");
