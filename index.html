@@ -151,11 +151,12 @@ select{width:100%;min-height:48px;margin-top:8px;border:2px solid #b9dbe4;border
 .ill.on{visibility:visible;animation:pop .28s ease-out}
 .ill svg,.emo{display:block;width:100%;height:100%}
 .emo{display:flex;align-items:center;justify-content:center;border-radius:17%;background:#e2f4f9;font-style:normal;font-weight:400;font-size:calc(var(--s)*.6);line-height:1}
-.choice .ill{--s:46px;margin:-3px -4px -3px auto;visibility:visible}
+#qill{position:absolute;top:50%;margin-top:calc(var(--s)/-2)}
+.card.duo .pos{white-space:nowrap}
+@media (max-width:699px){.card.duo .pos{font-size:12px;padding:2px 9px}}
+.card.tight{gap:2px;padding-top:4px;padding-bottom:4px} .card.tight .hear{min-height:36px;padding:2px 16px} .card.tight .pos{font-size:13px;padding:0 12px}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 .card.low .ill{position:absolute;left:14px;top:50%;margin-top:calc(var(--s)/-2)}
-@media (min-width:700px){.choice .ill{--s:clamp(56px,calc(13vh - 15px),115px)}}
-@media (max-height:520px){.choice .ill{--s:30px}}
 @media (prefers-reduced-motion:reduce){.ill.on{animation:none}}
 </style>
 </head>
@@ -229,6 +230,7 @@ select{width:100%;min-height:48px;margin-top:8px;border:2px solid #b9dbe4;border
     <div class="word" id="word"></div>
     <button class="hear" id="btn-hear" type="button">🔊 もう一度</button>
     <div class="ans" id="ans"><div class="ill" id="ill"></div><div class="answer" id="answer"></div></div>
+    <div class="ill" id="qill"></div>
   </div>
   <div class="judge" id="judge" role="status"></div>
   <div class="choices" id="choices"></div>
@@ -10525,15 +10527,35 @@ function picOf(w){
   if(p[0] === "@") return PIC.draw(p.slice(1));
   return canShow(p) ? `<i class="emo" aria-hidden="true">${p}</i>` : "";
 }
+// 4択で答えたあと：問題を左、絵をその右横に大きく並べる（2つを合わせて中央に置く）
+function fitQuizPic(c, H){
+  const w = $("word"), q = $("qill"), W = c.clientWidth, edge = 12, gap = Math.max(10, Math.min(48, W * .035));
+  const size = parseFloat(w.style.fontSize); let s = Math.floor(Math.min(H - 16, W * .46));
+  c.classList.add("duo");
+  for(;;){
+    c.style.paddingLeft = edge + "px"; c.style.paddingRight = edge + s + gap + "px";
+    fit(w, size, 14, Math.max(30, H - 105));
+    if(parseFloat(w.style.fontSize) >= 17 || s <= 116) break; // 文字が小さくなりすぎるときは絵を少し小さくする
+    s -= 14;
+  }
+  q.style.setProperty("--s", s + "px");
+  const r = document.createRange(); r.selectNodeContents(w);
+  const left = Math.max(r.getBoundingClientRect().width + 6, $("pos").offsetWidth, $("btn-hear").offsetWidth), side = Math.max(edge, Math.floor((W - left - gap - s) / 2));
+  c.style.paddingLeft = side + "px"; c.style.paddingRight = side + s + gap + "px"; q.style.right = side + "px";
+}
 function fitCard(){
   const c = $("card"), ans = $("ans"), ill = $("ill"), flash = game && game.mode === "flash", pic = !!(flash && ill.firstChild);
   const H = c.clientHeight, low = pic && H < 320 && c.offsetWidth > H * 1.6; // low = スマホ横向き。絵を左側に大きく置く
   let s = low ? Math.min(H - 20, c.offsetWidth * .3) : 0;
-  c.style.paddingLeft = low ? s + 26 + "px" : ""; c.classList.toggle("low", low);
+  c.style.paddingRight = ""; c.style.paddingLeft = low ? s + 26 + "px" : ""; c.classList.toggle("low", low); c.classList.remove("tight", "duo");
   const W = c.clientWidth - (low ? s : 0), room = H - 110, side = pic && !low && W > H * 1.15;
   ans.className = "ans" + (side ? " side" : "");
   fit($("word"), Math.min(120, W * .15 + 8), 18, Math.max(30, !flash ? H - 105 : pic && !low ? room * (side ? .4 : .3) : room * .52));
-  if(!flash) return;
+  if(!flash){
+    if($("qill").firstChild) fitQuizPic(c, H);
+    if(c.scrollHeight > c.clientHeight) c.classList.add("tight");
+    return;
+  }
   if(pic && !low) s = Math.max(48, side ? Math.min(room * .58, W * .34) : Math.min(room * .43, W * .8));
   const need = () => [$("pos"), $("word"), $("btn-hear"), ans].reduce((t, e) => t + e.offsetHeight, 0) + 3 * parseFloat(getComputedStyle(c).rowGap) + 15;
   for(;;){
@@ -10566,6 +10588,7 @@ function ask(){
   $("word").textContent = ej ? w.en : w.ja; $("word").lang = ej ? "en" : "ja";
   $("answer").textContent = ej ? w.ja : w.en; $("answer").lang = ej ? "ja" : "en"; $("answer").classList.remove("on");
   $("ill").innerHTML = g.mode === "flash" ? picOf(w) : ""; $("ill").classList.remove("on");
+  $("qill").innerHTML = ""; $("qill").classList.remove("on");
   $("btn-hear").classList.toggle("off", !ej || set.voice !== "on");
   $("judge").textContent = ""; $("judge").className = "judge";
   if(g.mode === "quiz"){
@@ -10596,8 +10619,8 @@ function answer(i){
   const w = g.w, ok = g.opts[i] === w;
   recordAnswer(level, w, ok); g.result.push({ w, ok });
   all(".choice").forEach((b, k) => { b.classList.add(g.opts[k] === w ? "right" : k === i ? "miss" : "dim"); });
-  const pic = picOf(w), right = document.querySelectorAll(".choice")[g.opts.indexOf(w)];
-  if(pic) right.insertAdjacentHTML("beforeend", `<div class="ill on">${pic}</div>`);
+  const pic = picOf(w);
+  if(pic){ $("qill").innerHTML = pic; $("qill").classList.add("on"); fitCard(); }
   (ok ? SND.ok : SND.ng)();
   if(g.dir === "je"){ $("btn-hear").classList.toggle("off", set.voice !== "on"); speak(w); }
   if(ok){
